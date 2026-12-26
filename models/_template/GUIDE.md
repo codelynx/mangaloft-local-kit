@@ -1,0 +1,30 @@
+# MODEL NAME
+
+One sentence: what it is good at, and its main weakness.
+
+**Official page:**
+**Licence of the model:**
+**Tried on:** computer, memory, seconds per picture, date
+
+## What it does well
+
+## What it does badly, and how to live with it
+
+| Limit | Living with it |
+|---|---|
+
+## Writing prompts
+
+Tags or sentences? The order that works, one full example, and the framing words it understands.
+
+## The seed
+
+What stays the same when you keep it and change a word?
+
+## Stories that suit it
+
+---
+
+Also fill in `model.json` (file name, steps, sizes, words to add or avoid). If the model needs other ComfyUI nodes,
+replace `workflow.json`: in ComfyUI, export the workflow in its API format, then put `{{prompt}}`, `{{avoid}}`,
+`{{width}}`, `{{height}}` and `{{seed}}` where they belong. Any other key in `model.json` can be used the same way.

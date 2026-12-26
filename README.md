@@ -1,0 +1,44 @@
+# MangaLoft Local Kit (experimental)
+
+Make a one-page manga with an image model on your own computer, an AI agent, and [MangaLoft](https://mangaloft.org).
+
+- **The agent** (your "harness": Codex, Claude Code, or another) plans the page and runs the scripts.
+- **The local model** draws the pictures, through ComfyUI. No picture leaves your computer.
+- **MangaLoft** holds the page: panels, pictures, balloons and words stay separate, so you can keep editing.
+
+This kit is for trying things. It has limits, and it says so. If you want the smoother way, use the
+[MangaLoft Production Kit](https://github.com/codelynx/mangaloft-production-kit) with ChatGPT.
+
+## What you need
+
+| | Tried with |
+|---|---|
+| A Mac with Apple silicon | M4 Pro, 64 GB: about 90 seconds a picture. **Smaller Macs aren't tested yet.** |
+| [ComfyUI](https://github.com/comfyanonymous/ComfyUI), running | 0.34.0 |
+| A model it can use | [Animagine XL 4.0](https://huggingface.co/cagliostrolab/animagine-xl-4.0), the "opt" file, 6.9 GB, in ComfyUI's `models/checkpoints` |
+| MangaLoft for Mac, with AI agent access switched on in its Settings | 1.4.0 |
+| [uv](https://docs.astral.sh/uv/) and Python 3 | for the scripts |
+| An agent that can read files and run commands | see [HARNESSES.md](HARNESSES.md) |
+
+## Make your first page
+
+Open this folder in your agent and paste:
+
+```
+Read AGENTS.md and make a one-page manga with me.
+Suggest three stories that suit the model, and wait for me to choose.
+Show me the wordless rough before you draw final pictures.
+```
+
+## Make it yours
+
+- **Tune a model:** edit `models/<model>/model.json`. No programming.
+- **Add a model:** copy `models/_template`, then fill in its `model.json`, `workflow.json` and `GUIDE.md`.
+- **Change how the agent works:** edit `AGENTS.md`. It is plain text.
+- **Go your own way:** fork it.
+
+`examples/sneezing-witch` is a real page made this way, including the version that failed.
+
+## Licence
+
+Scripts and settings: MIT. Guides and examples: CC BY 4.0. See [LICENSE.md](LICENSE.md).

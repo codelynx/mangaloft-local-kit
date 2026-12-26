@@ -1,0 +1,13 @@
+{
+  "direction": "rtl",
+  "rows": [
+    {"height": 1, "panels": [
+      {"image": "p1.jpg", "focus": 0.35, "add": [{"image": "cat.png", "x": 0.2, "bottom": 0.66, "height": 0.45}]}]},
+    {"height": 1, "panels": [{"image": "p2.jpg", "focus": 1}, {"image": "p3.jpg"}]},
+    {"height": 1, "panels": [
+      {"image": "p4.jpg", "focus": 1, "add": [{"image": "cat.png", "x": 0.14, "bottom": 1.01, "height": 0.52}]},
+      {"image": "p5.jpg", "focus": 1}]},
+    {"height": 1, "panels": [
+      {"image": "p6.jpg", "focus": 0.3, "add": [{"image": "cat-pink.png", "x": 0.27, "bottom": 0.71, "height": 0.47}]}]}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "YOUR MODEL",
+  "checkpoint": "your-model.safetensors",
+  "steps": 28,
+  "cfg": 5.0,
+  "sampler": "euler_ancestral",
+  "scheduler": "normal",
+  "add": "",
+  "avoid": "",
+  "sizes": {
+    "square": [1024, 1024],
+    "panel": [1216, 832],
+    "wide": [1344, 768],
+    "strip": [1536, 640],
+    "tall": [832, 1216]
+  }
+}
