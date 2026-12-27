@@ -3,7 +3,7 @@
 [日本語](TIPS.ja.md)
 
 An image model draws one beautiful picture and then forgets it. The next picture starts from your words alone, so
-**anything small, detailed or hard to describe will change.** Most tips here follow from that. They come from two real
+**anything small, detailed or hard to describe will change.** Most tips here follow from that. They come from three real
 pages made with Animagine XL 4.0; other models differ, so add what you learn to `models/<model>/GUIDE.md`.
 
 ## Design characters the model can repeat
@@ -34,6 +34,11 @@ held up in all five panels. The kitten's tabby stripes changed; a plain kitten w
 - No plot that depends on a small detail, a map, a letter or a sign.
 - Changes can be part of the story: magic, a dream, another day, a disguise.
 
+- Hiding a character, under snow or a blanket? Leave a gap that shows its own color. A cat covered completely in snow just
+  looked like a white cat; with black fur showing around the eyes, it was the same black cat:
+
+![Covered completely, and with a gap](examples/snow-day-cat/covered.jpg)
+
 ## Keep the same person
 
 - Keep a fixed list of words for each character and paste it unchanged into every prompt.
@@ -58,6 +63,11 @@ Ask for two characters at once and their features mix. Do this instead:
 - Words for one character leak into the other. "Angry cat, frown" also took away the girl's smile. Name both feelings,
   and put the wrong one in `--avoid`.
 - Only one spot is wrong? Put that spot back from the collage with a soft edge, instead of redrawing everything.
+- `cutout.py` removes white, so it can also remove white parts of the character. Check the cut-out on a dark color. Here
+  the snow on the cat's head disappeared and had to be put back from the original drawing:
+
+![Drawn, cut out, repaired](examples/snow-day-cat/white-on-white.jpg)
+
 - Draw an animal once for each feeling, on white: bored, smug, angry. It becomes a character.
 
 ## Fix, or leave it?
@@ -81,6 +91,26 @@ Ask for two characters at once and their features mix. Do this instead:
 
 Words, balloons, sound effects, surprise marks and panel borders. The model can't spell, and in MangaLoft you can still
 move and edit them.
+
+## Optional: a sound effect as a picture
+
+Start with ordinary text in MangaLoft. If a big sound effect needs more punch, the model can add the texture, but not the
+letters:
+
+![Letters from code, lightly redrawn, cut out with a white edge](examples/snow-day-cat/sound-effect.jpg)
+
+1. Ask the agent to draw the letters with code, in a heavy font, on a plain green background. Not white: white letters or
+   snow would disappear with it. If the letters are green, use another color.
+2. Redraw lightly with `--from` and `--strength 0.42`. Describe the material, not the word: `blue ice, thick white snow on
+   top, (green background:1.3)`.
+3. Read every letter again. Here the small ッ was damaged and was put back from step 1.
+4. Remove the green, also inside the letters and along their edges, add a white edge, and place it in MangaLoft as its
+   own object. `cutout.py` only removes white, so the agent has to write this step itself.
+
+In a heavy Japanese font, the two marks on ブ almost close up, and with snow on top it read as フ. Have the marks drawn
+larger and clear of the letter.
+
+You can move and resize it, but no longer edit the letters. Keep the ordinary text on a hidden layer.
 
 ## Work with the agent
 
