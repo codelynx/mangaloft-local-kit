@@ -43,10 +43,10 @@ claude
 ```
 Read ~/mangaloft-local-kit/AGENTS.md and make a one-page manga with me.
 Suggest three stories that suit the model, and wait for me to choose.
-Show me the character sheet and the storyboard before you draw any panels.
+Show me the storyboard and the character sheet before you draw any panels.
 ```
 
-You approve each step: story, character sheet, storyboard, wordless rough, final pictures. Then you finish the page in MangaLoft.
+You approve each step: story, storyboard, characters, panels without words, final pictures. Then you finish the page in MangaLoft.
 
 ## What a manga folder looks like
 
@@ -60,8 +60,8 @@ my-first-manga/
   characters.json   each character's fixed words, colors and chosen drawings
   storyboard.json   panels, poses and balloons
   page.json         which picture goes in which panel
-  1-characters/     faces, expressions, the character sheet
-  2-storyboard/     the storyboard
+  1-storyboard/     the storyboard
+  2-characters/     faces, expressions, the character sheet
   3-panels/         test pictures and the wordless rough
   4-final/          the final pictures
   5-page/           the MangaLoft document

@@ -45,10 +45,12 @@ def main():
     p.add_argument("--from", dest="source", help="redraw this picture instead of starting from nothing; it keeps its size")
     p.add_argument("--strength", type=float, default=0.3, help="with --from: 0.2 changes little, 0.5 changes a lot")
     p.add_argument("--seeds", type=int, nargs="+", default=[202, 505])
+    p.add_argument("--steps", type=int, help="fewer is faster and rougher; the default is in model.json")
     p.add_argument("--server", default="http://127.0.0.1:8188", help="ComfyUI's address")
     a = p.parse_args()
     folder = ROOT / "models" / a.model
     model = json.loads((folder / "model.json").read_text())
+    model["steps"] = a.steps or model["steps"]
     workflow = json.loads((folder / ("redraw.json" if a.source else "workflow.json")).read_text())
     if a.source and not pathlib.Path(a.source).is_file():
         sys.exit(f"No picture at {a.source}")

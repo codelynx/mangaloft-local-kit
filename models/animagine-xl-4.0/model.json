@@ -7,6 +7,12 @@
   "scheduler": "normal",
   "add": ", safe, masterpiece, high score, great score, absurdres",
   "avoid": "nsfw, lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry",
+  "sketch": {
+    "add": ", sketch, rough sketch, pencil sketch, monochrome, greyscale, traditional media, lineart, simple shading",
+    "avoid": "color, multiple views, chibi, doll",
+    "steps": 20,
+    "strength": 0.9
+  },
   "sizes": {
     "square": [1024, 1024],
     "panel": [1216, 832],

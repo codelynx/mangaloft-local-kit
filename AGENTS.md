@@ -20,30 +20,40 @@ scipy); a new environment for each script can hang for minutes on a Mac.
 
 ## The steps
 
-| Step | You make | The person |
+| Step | You make | Done when the person approves |
 |---|---|---|
-| 1. Story | `story.md` | chooses one of three |
-| 2. Character sheet | `1-characters/sheet-1.png` | approves the face and the expressions |
-| 3. Storyboard | `2-storyboard/storyboard-1.png` | approves the story, the layout and the words |
-| 4. Panels and wordless rough | `3-panels/rough-1.png` | says whether the pictures alone tell the story |
-| 5. Final pictures | `4-final/` | approves them all |
-| 6. Page | `5-page/` | edits it in MangaLoft |
+| 1. Story | `story.md` | what happens, and why it is worth telling |
+| 2. Storyboard | `1-storyboard/` | the structure, the layout and the words |
+| 3. Characters | `2-characters/` | who they are and how they look |
+| 4. Panels | `3-panels/` | that the pictures alone tell the story |
+| 5. Final pictures | `4-final/` | every picture |
+| 6. Page | `5-page/` | the page, which they finish in MangaLoft |
 
-Tick each approval in `story.md` only after the person says yes, and write down what they decided. A later agent must be able
-to open the folder and know where things stand.
+Every step works the same way:
 
-## 1. Folder and story
+- **Loop:** make it quickly, look at it yourself, show it, ask what to change, make the next number. Never overwrite.
+- **Whole before parts:** fix what the reader wouldn't understand first, details last.
+- **Go back, don't patch:** a problem belongs to the step that caused it. If the story fails in the panels, return to the storyboard.
+  Then check the later steps again.
+- **Write it down:** tick the approval in `story.md` only after the person says yes, with what they decided. If you go back, untick it. A later agent must
+  be able to open the folder and know where things stand.
+
+The person may bring their own story, storyboard or characters. Use them, and start at the first step that is still open.
+
+## 1. Story
+
+**Purpose:** agree on what happens before anything is drawn.
 
     kit new
 
 Run this in the new, empty folder where the person started you. If they started you in the kit's folder, ask where the manga
 should go, make a folder there named date first (`2027-01-15-my-story`), and work in it from then on. A folder that already
-has a `story.md` is a manga in progress: carry on from its first unticked step.
+has a `story.md` is a manga in progress: carry on from its first unticked step, and keep its folder names if they differ from these.
 
 `kit new` makes the same places every time. Put pictures only in the numbered folders, and scripts you write yourself
-in `scripts/`. Improve a picture by making a new one with the next number; never overwrite.
+in `scripts/`.
 
-Offer three stories that suit the model (its guide says which do), and let the person choose. Good first stories have:
+If the person has no story yet, offer three that suit the model (its guide says which do), and let the person choose. Good first stories have:
 
 - one or two characters that nobody can mix up, such as a girl and a cat, both in panel 1;
 - one thing that changes, once per step, with the cause shown in the picture;
@@ -52,32 +62,53 @@ Offer three stories that suit the model (its guide says which do), and let the p
 
 Write the story in `story.md`, one line per panel: who is in it and what we see.
 
-## 2. The character sheet
+## 2. Storyboard
+
+**Purpose:** see the story as a whole and shape its structure, layout and pace, by trial and error while changes are cheap.
+The image model sketches the page in rough pencil. It is a guideline for the panels, not finished art.
+
+Fill in `storyboard.json` from `story.md` (its settings are explained by `kit storyboard -h`), then sketch the page:
+
+    kit storyboard storyboard.json 1-storyboard/storyboard-1.png
+
+It takes about a minute a panel the first time, so tell the person first. Later pages redraw only the panels you changed. **Show the person sketched
+pages only.** The guide shapes in `storyboard.json` are for the model; don't show them or talk about them.
+
+Look at the whole first: does the story read from start to end, is anything missing or repeated, does the space given to
+each moment match its weight? Then the parts: is everybody introduced, is the cause of each change visible, does everything the
+story needs appear, is there room for the words in reading order? Move words and tails
+off the faces; that takes a second. Fix what fails before you show it.
+
+Show it, say in one or two sentences what you were trying to do, and ask what to change. Change the structure first (add, drop,
+merge or reorder panels), then the sizes, then the poses. Faces, clothes and small things will differ from panel to panel; that is settled in the next
+step, so redraw a panel only if a reader would misunderstand it.
+
+When there is a real choice, show versions together instead of describing them. A story of several pages is shown the same
+way, all pages in order, and approved as a whole:
+
+    kit storyboard a.json b.json 1-storyboard/compare-1.png
+
+**Done when** the person approves the story, the layout and the words. Write down what they chose in `story.md`.
+
+## 3. Characters
+
+**Purpose:** settle how each character looks, and draw what the storyboard needs. List the feelings and views it uses first; draw only those.
 
 Choose two or three big, simple marks (hair shape, one bright piece of clothing). No badges, buckles, patterns or small
 accessories: the model can't repeat them. If the person wants one, say so before drawing. Write the marks as a fixed list of
 words in `characters.json`, and use that list unchanged in every prompt.
 
-Draw four faces with different seeds; the person picks one. With its seed, draw every other feeling the storyboard will need.
+Draw four faces with different seeds; the person picks one. With its seed, draw every other feeling the storyboard uses.
 Draw animals once per feeling, alone: on white, or on green (`(green background:1.3)`) if they are white themselves. Add the pictures to `characters.json` and build the sheet:
 
-    kit sheet characters.json 1-characters/sheet-1.png
+    kit sheet characters.json 2-characters/sheet-1.png
 
 **The sheet is for people, not for the model.** The model only reads words and can't look at the sheet. Use it to agree on the
 character, to check every panel against, and as a store of drawings to cut out and paste.
 
-## 3. The storyboard: before drawing any panel
+## 4. Panels
 
-Fill in `storyboard.json` (its settings are explained at the top of `kit storyboard`) and draw it. It takes a second, so
-change it as often as needed:
-
-    kit storyboard storyboard.json 2-storyboard/storyboard-1.png
-
-Check: is everybody in panel 1; can you see the cause of each change; does the size of the figures change from panel to panel; is
-there room for the balloons, first speaker first in reading order; does the last panel look different from the first? Show it to the person, and
-don't draw panels until they approve it.
-
-## 4. Panels and the wordless rough: don't skip this
+**Purpose:** draw each panel of the storyboard, and check that the pictures tell the story without words. Don't skip the check.
 
     kit draw --out 3-panels --name p1 --size strip --prompt "..." --seeds 202 505
 
@@ -95,9 +126,11 @@ is at the top of `kit rough`) and build the page with no words:
 
 Ask someone who doesn't know the story: how many characters are there, and what happens in each panel? The person you
 work with, a friend, or a fresh agent that sees only the picture. You know the story, so your own opinion doesn't
-count. Fix the story here, while it is cheap. Go on when the person says they can follow it.
+count. If they can't follow it, go back to the storyboard. Go on when the person says they can follow it.
 
-## 5. Final pictures: paste, then lightly redraw
+## 5. Final pictures
+
+**Purpose:** make each panel one finished picture.
 
 A pasted cat looks like a sticker. Paste it, then let the model redraw the whole panel a little; faces and poses stay,
 and light, shadows and edges become one picture:
@@ -106,12 +139,14 @@ and light, shadows and edges become one picture:
     kit draw --from 4-final/collages/panel-1.png --strength 0.3 --out 4-final --name p1 --prompt "..." --seeds 202
 
 Name everything in the panel in the prompt, the pasted things too. A redraw takes as long as a new picture. Start at 0.3. Go to 0.45 for crude shapes such as a
-quick cloud. Paste very small things after the redraw. A redraw can soften an expression or add something odd in the
+quick cloud. A white character pasted into a dark scene stays too white: tint the cut-out with the scene's light first. Paste very small things after the redraw. A redraw can soften an expression or add something odd in the
 background, so compare it closely with the collage, faces first. If only one spot is wrong, put that spot back from the
 collage with `kit patch`. When nothing was pasted, use the picture as it is. Show the person
 all the final pictures before you build the page.
 
-## 6. Build the page in MangaLoft
+## 6. Page
+
+**Purpose:** build the page in MangaLoft, with everything still movable.
 
 Start with an empty folder, so the document stays in the project:
 
@@ -126,8 +161,6 @@ direction), panels, one picture layer and one lettering layer per panel, balloon
 - A redrawn panel is one picture. Keep a character on its own layer only if the person wants to move it later.
 - Add surprise marks and sound effects in MangaLoft, not in the picture.
 - Balloons go near the speaker with a short tail, and never over a face.
-
-## 7. Review
 
 Render the page and every panel up close. Check: can it be followed; one hairstyle per person; the reading order;
 spelling; the smallest words; nothing important cut off. Tell the person plainly what is wrong, what you fixed, and

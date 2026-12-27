@@ -15,9 +15,9 @@ One sentence: what happens, and why is it fun?
 ## Approved by the person
 
 - [ ] Story
-- [ ] Character sheet
 - [ ] Storyboard
-- [ ] Wordless rough
+- [ ] Characters
+- [ ] Panels, without words
 - [ ] Final pictures
 - [ ] Page
 

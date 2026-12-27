@@ -8,6 +8,9 @@ This five-panel page was made on 2026-12-26 with Codex, Animagine XL 4.0 and Man
 M4 Pro. It took a little under two hours from the first faces to the finished page. The person chose and commented; the
 agent did the rest. You won't get the same pictures, and you don't need to. Use your own story.
 
+**The kit has changed since.** The image model now sketches the storyboard in pencil, before the characters. Your agent
+follows the new order by itself; where this page differs, go by the agent.
+
 Read right to left. Boxes marked **Say** are what you type to your agent. **Behind it** shows what the agent runs, in
 case you want to do it by hand.
 

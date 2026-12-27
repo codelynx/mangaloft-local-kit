@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Put a character on one sheet: the chosen face, the other expressions, the colors and the fixed words.
 
-kit sheet characters.json 1-characters/sheet-1.png
+kit sheet characters.json 2-characters/sheet-1.png
 
 characters.json (paths are relative to it). The first picture is shown large:
 [{"name": "Girl", "words": "1girl, solo, ...", "marks": ["red kimono", "black ponytail"],
   "colors": {"kimono": "#c0392b", "hair": "#222222"},
-  "pictures": [{"image": "1-characters/smile-202.png", "label": "happy"}]}]
+  "pictures": [{"image": "2-characters/smile-202.png", "label": "happy"}]}]
 """
 import json, pathlib, sys
 from PIL import Image, ImageDraw, ImageOps

@@ -21,10 +21,13 @@ def layout(page):
     y, number = MARGIN, 0
     for row in rows:
         h, count = round(unit * row.get("height", 1)), len(row["panels"])
-        w = (W - 2 * MARGIN - GAP * (count - 1)) // count
-        for i, panel in enumerate(row["panels"]):
+        room = W - 2 * MARGIN - GAP * (count - 1)
+        total, x = sum(p.get("width", 1) for p in row["panels"]), MARGIN
+        for panel in row["panels"]:
             number += 1
-            yield number, panel, (MARGIN + (i if ltr else count - 1 - i) * (w + GAP), y, w, h)
+            w = int(room * panel.get("width", 1) / total)
+            yield number, panel, (x if ltr else W - x - w, y, w, h)
+            x += w + GAP
         y += h + GAP
 
 
