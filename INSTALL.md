@@ -54,15 +54,18 @@ and `check.py`.
 Read the [model's page](https://huggingface.co/cagliostrolab/animagine-xl-4.0) and its licence first. Then download one
 file, `animagine-xl-4.0-opt.safetensors` (6.94 GB), either from the page's **Files** tab or with:
 
-    curl -L -C - -o ~/ComfyUI/models/checkpoints/animagine-xl-4.0-opt.safetensors \
+    curl -L -C - -o ~/ComfyUI/models/checkpoints/animagine-xl-4.0-opt.safetensors.part \
       https://huggingface.co/cagliostrolab/animagine-xl-4.0/resolve/main/animagine-xl-4.0-opt.safetensors
 
 It belongs in `~/ComfyUI/models/checkpoints`. Expect 15 minutes or more, and keep the Mac awake.
 If the download stops, run the same command again; it continues. To check that the file is complete:
 
-    shasum -a 256 ~/ComfyUI/models/checkpoints/animagine-xl-4.0-opt.safetensors
+    shasum -a 256 ~/ComfyUI/models/checkpoints/animagine-xl-4.0-opt.safetensors.part
 
-The answer should start with `6327eca98bfb6538`.
+The answer should start with `6327eca98bfb6538`. Then take `.part` off the name. ComfyUI doesn't see the file until
+you do, so a half-finished download can't be used by mistake:
+
+    cd ~/ComfyUI/models/checkpoints && mv -n animagine-xl-4.0-opt.safetensors.part animagine-xl-4.0-opt.safetensors
 
 ## 4. MangaLoft
 

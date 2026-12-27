@@ -46,14 +46,16 @@ Appleシリコン（M1以降）を搭載したMacが対象です。空き容量�
 
 先に[モデルのページ](https://huggingface.co/cagliostrolab/animagine-xl-4.0)とライセンスを読んでください。ダウンロードするのは`animagine-xl-4.0-opt.safetensors`（6.94 GB）の1ファイルだけです。モデルのページの**Files**タブからでも、次のコマンドでもダウンロードできます。
 
-    curl -L -C - -o ~/ComfyUI/models/checkpoints/animagine-xl-4.0-opt.safetensors \
+    curl -L -C - -o ~/ComfyUI/models/checkpoints/animagine-xl-4.0-opt.safetensors.part \
       https://huggingface.co/cagliostrolab/animagine-xl-4.0/resolve/main/animagine-xl-4.0-opt.safetensors
 
 保存先は`~/ComfyUI/models/checkpoints`です。15分以上かかるので、その間Macをスリープさせないでください。途中で止まったら、同じコマンドをもう一度実行すると続きから再開します。ファイルが壊れていないかは、次のコマンドで確認できます。
 
-    shasum -a 256 ~/ComfyUI/models/checkpoints/animagine-xl-4.0-opt.safetensors
+    shasum -a 256 ~/ComfyUI/models/checkpoints/animagine-xl-4.0-opt.safetensors.part
 
-結果が`6327eca98bfb6538`で始まっていれば正常です。
+結果が`6327eca98bfb6538`で始まっていれば正常です。最後に、ファイル名の`.part`を外します。外すまでComfyUIには見えないので、途中のファイルを使ってしまうことはありません。
+
+    cd ~/ComfyUI/models/checkpoints && mv -n animagine-xl-4.0-opt.safetensors.part animagine-xl-4.0-opt.safetensors
 
 ## 4. MangaLoft
 

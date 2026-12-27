@@ -29,8 +29,10 @@ Check these and show one short list: ready, or missing and how big it is.
 2. **uv:** the official installer in INSTALL.md, step 1. Use `~/.local/bin/uv` until a new Terminal window finds it.
 3. **ComfyUI** (about 2 GB): INSTALL.md, step 2.
 4. **The image model** (6.94 GB): show the model's page and say that it has its own licence. Then INSTALL.md, step 3.
-   Download in the background, tell them how far it is now and then, and continue the same file if it stops.
+   Download in the background. Once it is running, measure the speed and tell them about how long is left, that the
+   Mac must stay awake, and that they can ask you how far it is. Continue the same file if it stops.
    Check the whole SHA-256: `6327eca98bfb6538dd7a4edce22484a1bbc57a8cff6b11d075d40da1afb847ac`.
+   Only then take `.part` off its name. Until then `kit check` must not say Ready.
 5. **MangaLoft:** they get it from the App Store themselves.
 6. **The kit's own tools** (about 30 MB): `uv sync` in the kit's folder.
 
