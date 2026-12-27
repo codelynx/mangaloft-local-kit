@@ -63,7 +63,8 @@ and light, shadows and edges become one picture:
 
 Name everything in the panel in the prompt, the pasted things too. A redraw takes as long as a new picture. Start at 0.3. Go to 0.45 for crude shapes such as a
 quick cloud. Paste very small things after the redraw. A redraw can soften an expression or add something odd in the
-background, so compare it closely with the collage. When nothing was pasted, use the picture as it is. Show the person
+background, so compare it closely with the collage, faces first. If only one spot is wrong, put that spot back from the
+collage with a soft edge. When nothing was pasted, use the picture as it is. Show the person
 all the final pictures before you build the page.
 
 ## 6. Build the page in MangaLoft

@@ -28,7 +28,7 @@ high, low = px.max(2), px.min(2)
 near = (low > 232) & (high - low < 16)
 if not a.keep_shadow:
     rows = np.arange(px.shape[0])[:, None] > px.shape[0] * 0.8
-    near |= (low > 120) & (px[..., 2] >= px[..., 0]) & (high - low < 45) & rows
+    near |= (low > 120) & (px[..., 2] >= px[..., 0]) & (high - low < 90) & rows
 label, count = nd.label(near)
 size = np.bincount(label.ravel())
 size[0] = 0

@@ -44,7 +44,8 @@ Show me the wordless rough before you draw final pictures.
 - **Change how the agent works:** edit `AGENTS.md`. It is plain text.
 - **Go your own way:** fork it.
 
-`examples/a-little-rain` is a finished page. `examples/sneezing-witch` shows one that failed, and why.
+`examples/a-little-rain` is a finished page. `examples/sneezing-witch` shows one
+story made twice: the version that failed, why, and the version that works.
 
 ## Licence
 

@@ -1,6 +1,6 @@
 # The Sneezing Witch 『くしゃみの魔女』
 
-Made with Animagine XL 4.0 on 2026-12-26. **Not finished:** this is the rough of version 2.
+The same story made twice with Animagine XL 4.0, on 2026-12-26: once wrong, once right.
 
 ## Version 1 failed
 
@@ -12,7 +12,7 @@ balloons and final pictures were done.
 
 ## Version 2: one girl, one cat, one color that moves
 
-![The wordless rough](rough.jpg)
+![Version 2](version-2.jpg)
 
 1. The witch studies. Her cat is bored.
 2. The cat's tail tickles her nose.
@@ -24,8 +24,23 @@ balloons and final pictures were done.
 Her hat is different in nearly every panel. We kept it: readers still see the same girl. Her hairstyle changing did
 confuse them, so now only the color changes.
 
+## What we learned on the way
+
 An earlier rough gave the cat long pink twin tails. It was funnier, but it looked like a different cat.
 
-Still rough: the tail in panel 2 and the cloud in panel 5 are quick paint-overs made outside the kit's scripts.
+The cat got its own face in every panel: bored, smug, looking away, shocked, angry. Each was drawn alone on white with
+the same words, only the feeling changed. That turned it from a prop into a character.
+
+All six panels were pasted together and lightly redrawn (strength 0.25 to 0.5). Three redraws had a mistake: an extra cat
+in a window, a smile turned into a frown, and this:
+
+![A cat's nose on the witch](redraw-mistake.jpg)
+
+## The wordless rough
+
+This is the rough we approved, before the cat had its faces. The tail in panel 2 and the cloud in panel 5 are quick
+paint-overs made outside the kit's scripts.
+
+![The wordless rough](rough.jpg)
 
 Build it yourself: `uv run scripts/rough.py examples/sneezing-witch/page.json my-rough.png`

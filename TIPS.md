@@ -51,7 +51,12 @@ Ask for two characters at once and their features mix. Do this instead:
 - Name the pasted thing in the prompt, or it may be painted away.
 - A light redraw doesn't change the weather or the time of day. For that, draw a new picture.
 - Very small things get lost in a redraw. Redraw first, then paste them. The tiny kitten in panel 1 was done this way.
-- Compare with the collage afterwards. Ours once added a strange little face on a shelf.
+- Compare with the collage afterwards, faces first. Three of our six witch panels had a mistake: an extra cat in a window,
+  a cat's nose on the witch, and a smile turned into a frown.
+- Words for one character leak into the other. "Angry cat, frown" also took away the girl's smile. Name both feelings,
+  and put the wrong one in `--avoid`.
+- Only one spot is wrong? Put that spot back from the collage with a soft edge, instead of redrawing everything.
+- Draw an animal once for each feeling, on white: bored, smug, angry. It becomes a character.
 
 ## Fix, or leave it?
 
