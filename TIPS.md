@@ -1,5 +1,7 @@
 # Tips and tricks
 
+[日本語](TIPS.ja.md)
+
 An image model draws one beautiful picture and then forgets it. The next picture starts from your words alone, so
 **anything small, detailed or hard to describe will change.** Most tips here follow from that. They come from two real
 pages made with Animagine XL 4.0; other models differ, so add what you learn to `models/<model>/GUIDE.md`.

@@ -1,5 +1,7 @@
 # Tutorial: make "A Little Rain"
 
+[日本語](TUTORIAL.ja.md)
+
 ![The finished page](examples/a-little-rain/finished.jpg)
 
 This five-panel page was made on 2026-12-26 with Codex, Animagine XL 4.0 and MangaLoft 1.4.0, on a Mac mini with an

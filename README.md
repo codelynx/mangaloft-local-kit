@@ -1,5 +1,7 @@
 # MangaLoft Local Kit (experimental)
 
+[日本語](README.ja.md)
+
 Make a one-page manga with an image model on your own computer, an AI agent, and [MangaLoft](https://mangaloft.org).
 
 - **The agent** (your "harness": Codex, Claude Code, or another) plans the page and runs the scripts.

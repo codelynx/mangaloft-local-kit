@@ -1,5 +1,7 @@
 # Install
 
+[日本語](INSTALL.ja.md)
+
 For a Mac with Apple silicon (M1 or later). Allow about 10 GB of free disk space: about 7 GB for the image model and
 2 GB for ComfyUI. It takes about half an hour, most of it waiting for the model.
 

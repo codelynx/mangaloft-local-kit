@@ -1,5 +1,7 @@
 # The Sneezing Witch 『くしゃみの魔女』
 
+[日本語](README.ja.md)
+
 The same story made twice with Animagine XL 4.0, on 2026-12-26: once wrong, once right.
 
 ## Version 1 failed
