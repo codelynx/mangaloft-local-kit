@@ -1,7 +1,4 @@
 #!/usr/bin/env python3
-# /// script
-# dependencies = ["pillow"]
-# ///
 """Build a page without words, to check that the story can be followed.
 
 uv run scripts/rough.py my-manga/page.json my-manga/rough-1.png

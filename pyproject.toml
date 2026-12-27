@@ -1,0 +1,9 @@
+# One shared environment (.venv) for every script, including the ones an agent writes for a page.
+[project]
+name = "mangaloft-local-kit"
+version = "0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy", "pillow", "scipy"]
+
+[tool.uv]
+package = false

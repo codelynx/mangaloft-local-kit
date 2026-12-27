@@ -68,13 +68,15 @@ The answer should start with `6327eca98bfb6538`.
 
 Get [MangaLoft](https://mangaloft.org) for Mac, open it, and switch on AI agent access in its Settings.
 
-## 5. Check
+## 5. Script tools and check
 
 Go to this kit's folder (`cd `, then drag it into the window) and run:
 
+    uv sync
     python3 scripts/check.py
 
-It lists what is ready and what is missing, and changes nothing. When it says **Ready**, go to [TUTORIAL.md](TUTORIAL.md).
+The first line downloads the three packages the scripts share, about 30 MB. The second lists what is ready and what is
+missing, and changes no settings. The first check can take a few minutes, because macOS inspects the new packages. When it says **Ready**, go to [TUTORIAL.md](TUTORIAL.md).
 
 ## Remove it
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that everything the kit needs is ready. Changes nothing.
+"""Check that everything the kit needs is ready. Installs nothing and changes no settings.
 
 python3 scripts/check.py
 """
@@ -27,6 +27,13 @@ if platform.system() == "Darwin":
     memory = int(subprocess.run(["sysctl", "-n", "hw.memsize"], capture_output=True, text=True).stdout or 0) // 2**30
     report(platform.machine() == "arm64", "Mac", f"{platform.machine()}, {memory} GB of memory")
 report(bool(shutil.which("uv")), "uv", shutil.which("uv") or "see INSTALL.md, step 1")
+python = ROOT / ".venv/bin/python"
+if python.exists():
+    print("...      checking the script tools (the first time can take a few minutes)", flush=True)
+    tools = subprocess.run([str(python), "-c", "import numpy, PIL, scipy.ndimage"], capture_output=True, text=True)
+    report(tools.returncode == 0, "Script tools", "ready" if tools.returncode == 0 else "run `uv sync` in the kit folder")
+else:
+    report(False, "Script tools", "run `uv sync` in the kit folder (INSTALL.md, step 5)")
 try:
     version = ask(a.server + "/api/system_stats")["system"].get("comfyui_version", "unknown version")
     report(True, "ComfyUI", f"{version} at {a.server}")

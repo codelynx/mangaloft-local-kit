@@ -11,6 +11,10 @@ Never overwrite a picture, never publish or upload anything, and ask before down
 
 Before you begin, run `python3 scripts/check.py`. If something is missing, help with `INSTALL.md`.
 
+Run every command from this kit's folder, and give the project's paths in full. If you write a small script of your own,
+run it with `uv run` too. It then shares the kit's environment (numpy, pillow, scipy); a new environment for each script
+can hang for minutes on a Mac.
+
 ## 1. Folder and story
 
 Make a project folder outside this kit, named date first: `2027-01-15-my-story`. Offer three stories that suit the

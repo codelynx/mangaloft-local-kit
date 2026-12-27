@@ -1,7 +1,4 @@
 #!/usr/bin/env python3
-# /// script
-# dependencies = ["pillow", "numpy", "scipy"]
-# ///
 """Cut one character out of a plain white background, and optionally recolor its dark parts.
 
 uv run scripts/cutout.py cat.png cat-cut.png
