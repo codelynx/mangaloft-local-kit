@@ -11,15 +11,9 @@ case you want to do it by hand.
 
 ## Before you start
 
-1. Install what [README.md](README.md#what-you-need) lists.
-2. Start ComfyUI. Open <http://127.0.0.1:8188>; you should see its page.
-3. Open MangaLoft and switch on AI agent access in its Settings.
-4. In the kit folder, check both connections. The first line should draw a cat, the second should list tools:
+Follow [INSTALL.md](INSTALL.md). Then, with ComfyUI and MangaLoft open, run this in the kit folder. It should say **Ready**:
 
-```
-python3 scripts/draw.py --out ../my-test --name cat --prompt "no humans, solo, black cat, sitting, white background" --seeds 1
-python3 scripts/mangaloft.py tools
-```
+    python3 scripts/check.py
 
 ## 1. Choose a story
 

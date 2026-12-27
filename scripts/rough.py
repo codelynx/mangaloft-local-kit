@@ -64,5 +64,6 @@ for row in rows:
         sheet.paste(ImageOps.fit(art.convert("RGB"), (w, h), Image.LANCZOS, centering=(0.5, panel.get("focus", 0.5))), (x, y))
         pen.rectangle((x, y, x + w, y + h), outline="black", width=7)
     y += h + GAP
+target.parent.mkdir(parents=True, exist_ok=True)
 sheet.save(target)
 print(target)

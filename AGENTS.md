@@ -9,6 +9,8 @@ props. Redraw only when a reader would **misunderstand the story**.
 Read first: `TIPS.md`, `models/<model>/GUIDE.md`, and `examples/sneezing-witch/README.md` for what goes wrong.
 Never overwrite a picture, never publish or upload anything, and ask before downloading or installing.
 
+Before you begin, run `python3 scripts/check.py`. If something is missing, help with `INSTALL.md`.
+
 ## 1. Folder and story
 
 Make a project folder outside this kit, named date first: `2027-01-15-my-story`. Offer three stories that suit the
@@ -59,7 +61,7 @@ and light, shadows and edges become one picture:
     uv run scripts/rough.py page.json rough-2.png collages
     python3 scripts/draw.py --from collages/panel-1.png --strength 0.3 --out final --name p1 --prompt "..." --seeds 202
 
-Name everything in the panel in the prompt, the pasted things too. Start at 0.3. Go to 0.45 for crude shapes such as a
+Name everything in the panel in the prompt, the pasted things too. A redraw takes as long as a new picture. Start at 0.3. Go to 0.45 for crude shapes such as a
 quick cloud. Paste very small things after the redraw. A redraw can soften an expression or add something odd in the
 background, so compare it closely with the collage. When nothing was pasted, use the picture as it is. Show the person
 all the final pictures before you build the page.

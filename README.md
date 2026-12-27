@@ -11,10 +11,12 @@ This kit is for trying things. It has limits, and it says so. If you want the sm
 
 ## What you need
 
+Step by step: [INSTALL.md](INSTALL.md).
+
 | | Tried with |
 |---|---|
-| A Mac with Apple silicon | M4 Pro, 64 GB: about 90 seconds a picture. **Smaller Macs aren't tested yet.** |
-| [ComfyUI](https://github.com/comfyanonymous/ComfyUI), running | 0.34.0 |
+| A Mac with Apple silicon | M4 Pro, 64 GB: about 90 seconds a picture. M1 Max, 32 GB: about 75 seconds, with no lag in other apps. **16 GB or less isn't tested, and may struggle.** |
+| [ComfyUI](https://github.com/comfyanonymous/ComfyUI), running | 0.34.0 and 0.50.0 |
 | A model it can use | [Animagine XL 4.0](https://huggingface.co/cagliostrolab/animagine-xl-4.0), the "opt" file, 6.9 GB, in ComfyUI's `models/checkpoints` |
 | MangaLoft for Mac, with AI agent access switched on in its Settings | 1.4.0 |
 | [uv](https://docs.astral.sh/uv/) and Python 3 | for the scripts |

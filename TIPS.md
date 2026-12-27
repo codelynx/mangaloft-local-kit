@@ -49,6 +49,7 @@ Ask for two characters at once and their features mix. Do this instead:
 - `--strength 0.3` blends and keeps faces. About `0.45` turns a crude shape, such as a flat cloud, into a painting, and
   changes more of the rest.
 - Name the pasted thing in the prompt, or it may be painted away.
+- A light redraw doesn't change the weather or the time of day. For that, draw a new picture.
 - Very small things get lost in a redraw. Redraw first, then paste them. The tiny kitten in panel 1 was done this way.
 - Compare with the collage afterwards. Ours once added a strange little face on a shelf.
 

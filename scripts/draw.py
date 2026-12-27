@@ -30,7 +30,7 @@ def upload(server, path):
     edge, name = uuid.uuid4().hex, f"mangaloft-kit-{uuid.uuid4().hex[:8]}{path.suffix.lower()}"
     head = f'--{edge}\r\nContent-Disposition: form-data; name="image"; filename="{name}"\r\nContent-Type: application/octet-stream\r\n\r\n'
     body = head.encode() + path.read_bytes() + f"\r\n--{edge}--\r\n".encode()
-    request = urllib.request.Request(server + "/upload/image", body, {"Content-Type": f"multipart/form-data; boundary={edge}"})
+    request = urllib.request.Request(server + "/api/upload/image", body, {"Content-Type": f"multipart/form-data; boundary={edge}"})
     return json.load(urllib.request.urlopen(request, timeout=60))["name"]
 
 
@@ -59,7 +59,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
 
     def get(path):
-        return urllib.request.urlopen(a.server + path, timeout=30)
+        return urllib.request.urlopen(a.server + "/api" + path, timeout=30)
 
     try:
         get("/system_stats")
@@ -76,7 +76,7 @@ def main():
             image = upload(a.server, pathlib.Path(a.source))
         graph = fill(workflow, {**model, "prompt": a.prompt + model["add"], "avoid": avoid, "width": width, "height": height, "seed": seed, "image": image, "strength": a.strength})
         started = time.time()
-        request = urllib.request.Request(a.server + "/prompt", json.dumps({"prompt": graph}).encode(), {"Content-Type": "application/json"})
+        request = urllib.request.Request(a.server + "/api/prompt", json.dumps({"prompt": graph}).encode(), {"Content-Type": "application/json"})
         try:
             job = json.load(urllib.request.urlopen(request, timeout=30))["prompt_id"]
         except urllib.error.HTTPError as error:

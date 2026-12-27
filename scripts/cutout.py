@@ -49,5 +49,6 @@ if a.recolor:
     mixed = px * (1 - mask[..., None]) + (shadow * (1 - tone) + light * tone) * mask[..., None]
     im = Image.fromarray(mixed.clip(0, 255).astype("uint8"))
 im.putalpha(Image.fromarray((figure * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(0.8)))
+pathlib.Path(a.target).parent.mkdir(parents=True, exist_ok=True)
 im.crop(im.getchannel("A").getbbox()).save(a.target)
 print(a.target)

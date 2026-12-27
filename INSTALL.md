@@ -1,0 +1,82 @@
+# Install
+
+For a Mac with Apple silicon (M1 or later). Allow about 10 GB of free disk space: about 7 GB for the image model and
+2 GB for ComfyUI. It takes about half an hour, most of it waiting for the model.
+
+> **Tried on 2026-12-26** on a MacBook Pro (M1 Max, 32 GB) that already had Apple's tools and Homebrew: no problems, 20
+> minutes plus reading. A brand-new Mac hasn't been tried. If a step fails, please tell us which.
+
+You can type these into Terminal yourself, or ask your agent: *"Read INSTALL.md and install what is missing. Ask me
+before each download."*
+
+**New to Terminal?** It is an app: press Command-Space, type *Terminal*, press Return. Paste one block at a time and press
+Return. A command has finished when the line ending in `%` comes back. To go to a folder, type `cd ` with a space after
+it, drag the folder from Finder into the window, and press Return.
+
+## 1. Tools
+
+Apple's command line tools give you `git` and `python3`. If they are missing, this opens Apple's installer:
+
+    xcode-select --install
+
+[uv](https://docs.astral.sh/uv/getting-started/installation/) runs the kit's Python scripts:
+
+    curl -LsSf https://astral.sh/uv/install.sh | sh
+
+Close Terminal and open it again.
+
+## 2. ComfyUI, the program that runs the model
+
+    git clone --depth 1 https://github.com/Comfy-Org/ComfyUI.git ~/ComfyUI
+    cd ~/ComfyUI
+    uv venv --python 3.12
+    uv pip install torch torchvision torchaudio
+    uv pip install -r requirements.txt
+
+Start it, now and every time you want to draw:
+
+    cd ~/ComfyUI && .venv/bin/python main.py
+
+The first start takes about a minute. Yellow warnings are normal, even one that says "assuming Nvidia". When it says to
+open <http://127.0.0.1:8188>, it is ready.
+
+**Leave that window open, and open a new one (Command-N) for everything else.** Commands typed into ComfyUI's window do
+nothing. Press Control-C there to stop it. After a restart of the Mac, start it again with the same line.
+
+*Prefer an ordinary app?* [Comfy Desktop](https://docs.comfy.org/installation/desktop/macos) is easier to install, but
+we haven't tried it with this kit. If its address isn't `http://127.0.0.1:8188`, add `--server ADDRESS` to `draw.py`
+and `check.py`.
+
+## 3. The image model
+
+Read the [model's page](https://huggingface.co/cagliostrolab/animagine-xl-4.0) and its licence first. Then download one
+file, `animagine-xl-4.0-opt.safetensors` (6.94 GB), either from the page's **Files** tab or with:
+
+    curl -L -C - -o ~/ComfyUI/models/checkpoints/animagine-xl-4.0-opt.safetensors \
+      https://huggingface.co/cagliostrolab/animagine-xl-4.0/resolve/main/animagine-xl-4.0-opt.safetensors
+
+It belongs in `~/ComfyUI/models/checkpoints`. Expect 15 minutes or more, and keep the Mac awake.
+If the download stops, run the same command again; it continues. To check that the file is complete:
+
+    shasum -a 256 ~/ComfyUI/models/checkpoints/animagine-xl-4.0-opt.safetensors
+
+The answer should start with `6327eca98bfb6538`.
+
+## 4. MangaLoft
+
+Get [MangaLoft](https://mangaloft.org) for Mac, open it, and switch on AI agent access in its Settings.
+
+## 5. Check
+
+Go to this kit's folder (`cd `, then drag it into the window) and run:
+
+    python3 scripts/check.py
+
+It lists what is ready and what is missing, and changes nothing. When it says **Ready**, go to [TUTORIAL.md](TUTORIAL.md).
+
+## Remove it
+
+Delete `~/ComfyUI`; the model is inside it. `uv cache clean` removes the packages uv kept. `uv` itself can stay.
+
+Light redraws (`draw.py --from`) leave copies of your pictures in `~/ComfyUI/input`, named `mangaloft-kit-…`. Delete them
+whenever you like.
