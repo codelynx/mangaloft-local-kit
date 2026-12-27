@@ -1,0 +1,20 @@
+{
+  "title": "Title",
+  "direction": "rtl",
+  "cast": {
+    "girl": {"kind": "person", "color": "#c0392b", "hair": "#222222"},
+    "cat": {"kind": "animal", "color": "#222222", "ears": "pointed"}
+  },
+  "rows": [
+    {"height": 1.2, "panels": [
+      {"happens": "Everybody in the story is here.", "back": "#dfe9f5",
+       "things": [{"name": "sun", "shape": "circle", "color": "#ffe27a", "x": 0.15, "y": 0.25, "size": 0.3}],
+       "who": [{"name": "girl", "x": 0.6, "bottom": 1.1, "height": 0.95, "look": "left", "feeling": "happy"},
+               {"name": "cat", "x": 0.3, "bottom": 1, "height": 0.5, "look": "right", "feeling": "calm"}],
+       "say": [{"text": "Hello!", "x": 0.85, "y": 0.3, "by": "girl"}]}]},
+    {"height": 1, "panels": [
+      {"happens": "One thing changes, and we see why.", "who": [{"name": "cat", "x": 0.5, "bottom": 1.2, "height": 1, "feeling": "angry"}],
+       "sound": [{"text": "!", "x": 0.85, "y": 0.25, "size": 1.5}]},
+      {"happens": "A close-up of the feeling.", "who": [{"name": "girl", "x": 0.5, "bottom": 2, "height": 1.9, "feeling": "surprised"}]}]}
+  ]
+}

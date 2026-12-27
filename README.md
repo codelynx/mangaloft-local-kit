@@ -31,13 +31,44 @@ Step by step: [INSTALL.md](INSTALL.md).
 New to this? Follow [TUTORIAL.md](TUTORIAL.md), which shows how the page above was made. [TIPS.md](TIPS.md) says what
 to avoid.
 
-Open this folder in your agent and paste:
+Make an empty folder for your manga, and start your agent there:
 
 ```
-Read AGENTS.md and make a one-page manga with me.
-Suggest three stories that suit the model, and wait for me to choose.
-Show me the wordless rough before you draw final pictures.
+mkdir -p ~/Documents/my-first-manga && cd ~/Documents/my-first-manga
+claude
 ```
+
+(With Codex, open that folder in the app.) Then paste this, with the place where you put the kit:
+
+```
+Read ~/mangaloft-local-kit/AGENTS.md and make a one-page manga with me.
+Suggest three stories that suit the model, and wait for me to choose.
+Show me the character sheet and the storyboard before you draw any panels.
+```
+
+You approve each step: story, character sheet, storyboard, wordless rough, final pictures. Then you finish the page in MangaLoft.
+
+## What a manga folder looks like
+
+The agent fills it in with `kit new`. The kit stays outside and isn't changed. Next time, just open this folder: its
+`AGENTS.md` tells any agent where the kit is and to carry on where you stopped.
+
+```
+my-first-manga/
+  AGENTS.md         where the kit is, for the agent (CLAUDE.md points to it)
+  story.md          the story, the words, what you approved
+  characters.json   each character's fixed words, colors and chosen drawings
+  storyboard.json   panels, poses and balloons
+  page.json         which picture goes in which panel
+  1-characters/     faces, expressions, the character sheet
+  2-storyboard/     the storyboard
+  3-panels/         test pictures and the wordless rough
+  4-final/          the final pictures
+  5-page/           the MangaLoft document
+  scripts/          anything the agent wrote for this page only
+```
+
+Every picture also has a `.json` beside it with its exact recipe, so it can be drawn again.
 
 ## Make it yours
 

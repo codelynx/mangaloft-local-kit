@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Girl",
+    "words": "1girl, solo, HAIR, EYES, plain CLOTHES",
+    "marks": ["one bright, plain piece of clothing", "a simple hair shape"],
+    "colors": {"clothes": "#c0392b", "hair": "#222222"},
+    "pictures": []
+  },
+  {
+    "name": "Animal",
+    "words": "no humans, solo, ANIMAL, plain FUR, EYES",
+    "marks": ["one color"],
+    "colors": {"fur": "#ffffff"},
+    "pictures": []
+  }
+]

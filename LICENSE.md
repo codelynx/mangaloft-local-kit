@@ -4,8 +4,8 @@
 
 | Files | Licence |
 |---|---|
-| `scripts/`, and every `.json` file in `models/` | MIT ([LICENSES/MIT.txt](LICENSES/MIT.txt)) |
-| The blank model guide, `models/_template/GUIDE.md` | CC0 1.0 Universal ([LICENSES/CC0-1.0.txt](LICENSES/CC0-1.0.txt)) |
+| `kit`, `scripts/`, `pyproject.toml`, `uv.lock`, and every `.json` file in `models/` | MIT ([LICENSES/MIT.txt](LICENSES/MIT.txt)) |
+| The blank files: `models/_template/GUIDE.md` and `templates/` | CC0 1.0 Universal ([LICENSES/CC0-1.0.txt](LICENSES/CC0-1.0.txt)) |
 | Everything else: the instructions, guides and `examples/` | Creative Commons Attribution 4.0 International ([LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt)) |
 
 The image models, ComfyUI and MangaLoft are not part of this kit and have their own terms. The pictures in `examples/`

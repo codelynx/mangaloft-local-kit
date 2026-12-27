@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Draw pictures with a local model through ComfyUI. Needs only Python 3.
 
-python3 scripts/draw.py --out my-manga/panels --name p1 --size strip --prompt "1girl, solo, ..." --seeds 202 505
+kit draw --out panels --name p1 --size strip --prompt "1girl, solo, ..." --seeds 202 505
 
 Lightly redraw a picture, for example to blend a pasted cat into the scene:
 
-python3 scripts/draw.py --from collage.png --strength 0.3 --out my-manga/final --name p1 --prompt "..." --seeds 202
+kit draw --from collage.png --strength 0.3 --out final --name p1 --prompt "..." --seeds 202
 
 Never overwrites: a picture that exists is skipped. A .json with the exact recipe is saved beside every picture.
 """

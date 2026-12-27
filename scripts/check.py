@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that everything the kit needs is ready. Installs nothing and changes no settings.
 
-python3 scripts/check.py
+kit check
 """
 import argparse, json, pathlib, platform, shutil, subprocess, sys, urllib.request
 

@@ -3,7 +3,7 @@
 [日本語](TIPS.ja.md)
 
 An image model draws one beautiful picture and then forgets it. The next picture starts from your words alone, so
-**anything small, detailed or hard to describe will change.** Most tips here follow from that. They come from three real
+**anything small, detailed or hard to describe will change.** Most tips here follow from that. They come from four real
 pages made with Animagine XL 4.0; other models differ, so add what you learn to `models/<model>/GUIDE.md`.
 
 ## Design characters the model can repeat
@@ -39,6 +39,9 @@ held up in all five panels. The kitten's tabby stripes changed; a plain kitten w
 
 ![Covered completely, and with a gap](examples/snow-day-cat/covered.jpg)
 
+- Before and after? Draw both from the same seed and nearly the same words: "smile" and "surprised". The place and pose stay
+  almost the same, so the reader's eye goes to the one thing that changed.
+
 ## Keep the same person
 
 - Keep a fixed list of words for each character and paste it unchanged into every prompt.
@@ -62,12 +65,14 @@ Ask for two characters at once and their features mix. Do this instead:
   a cat's nose on the witch, and a smile turned into a frown.
 - Words for one character leak into the other. "Angry cat, frown" also took away the girl's smile. Name both feelings,
   and put the wrong one in `--avoid`.
-- Only one spot is wrong? Put that spot back from the collage with a soft edge, instead of redrawing everything.
+- Only one spot is wrong? Put that spot back from the collage with `patch.py`, instead of redrawing everything.
 - `cutout.py` removes white, so it can also remove white parts of the character. Check the cut-out on a dark color. Here
   the snow on the cat's head disappeared and had to be put back from the original drawing:
 
 ![Drawn, cut out, repaired](examples/snow-day-cat/white-on-white.jpg)
 
+- Something far away, such as the moon, must go **behind** the trees, fence and posts. Pasted on top, it looks like a
+  ball in front of them. Have the agent paste it only where the sky shows, and choose a view with enough sky.
 - Draw an animal once for each feeling, on white: bored, smug, angry. It becomes a character.
 
 ## Fix, or leave it?
@@ -105,7 +110,7 @@ letters:
    top, (green background:1.3)`.
 3. Read every letter again. Here the small ッ was damaged and was put back from step 1.
 4. Remove the green, also inside the letters and along their edges, add a white edge, and place it in MangaLoft as its
-   own object. `cutout.py` only removes white, so the agent has to write this step itself.
+   own object. Use `cutout.py --green --rim 8`.
 
 In a heavy Japanese font, the two marks on ブ almost close up, and with snow on top it read as フ. Have the marks drawn
 larger and clear of the letter.

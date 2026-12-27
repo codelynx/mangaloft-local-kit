@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Talk to MangaLoft's agent interface. Needs only Python 3 and MangaLoft with AI agent access switched on.
 
-python3 scripts/mangaloft.py tools                              list the tools
-python3 scripts/mangaloft.py help add_balloon                   one tool in full
-python3 scripts/mangaloft.py call list_documents
-python3 scripts/mangaloft.py call add_image '{"documentId": "...", "layerUID": 1, "rect": {...}}' --image panel-1.jpg
-python3 scripts/mangaloft.py call render_page '{"documentId": "...", "index": 0}' --save page.png
+kit mangaloft tools                              list the tools
+kit mangaloft help add_balloon                   one tool in full
+kit mangaloft call list_documents
+kit mangaloft call add_image '{"documentId": "...", "layerUID": 1, "rect": {...}}' --image panel-1.jpg
+kit mangaloft call render_page '{"documentId": "...", "index": 0}' --save page.png
 
 --image FILE fills imageBase64 for add_image and replace_image (PNG or JPEG, at most 700 KB).
 A harness with its own MCP connection can use that instead; --image is still the easy way to place pictures.
