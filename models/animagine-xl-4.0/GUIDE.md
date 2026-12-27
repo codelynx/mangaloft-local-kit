@@ -16,7 +16,8 @@ Faces and expressions, hair, costumes, night and candlelight, rooms full of thin
 | Clothes and hats change between pictures | Rely on two or three big marks. Say "plain". Let buckles and badges vary |
 | Hair gets streaks it shouldn't have | `(black hair:1.3)`, and `--avoid "two-tone hair, streaked hair, blonde hair"` |
 | It doesn't remember a person | Reuse the seed and the exact words. Prefer close-ups. Reuse, crop or recolor a good picture |
-| Two people in one picture swap features | Draw one at a time and put them together in MangaLoft |
+| Two characters in one picture swap features | Draw them apart, paste them together, then redraw lightly: `draw.py --from collage.png --strength 0.3` |
+| Hair is the wrong color | Draw it again. Don't paint over it: it turns into a flat black shape |
 | An animal with human hair becomes a girl and some cats | Ask for simpler things, draw several, pick |
 | Hands holding small things | Hide them, crop them, or choose another pose |
 | Words in the picture | Always add words in MangaLoft |

@@ -20,7 +20,12 @@ This kit is for trying things. It has limits, and it says so. If you want the sm
 | [uv](https://docs.astral.sh/uv/) and Python 3 | for the scripts |
 | An agent that can read files and run commands | see [HARNESSES.md](HARNESSES.md) |
 
+![A Little Rain](examples/a-little-rain/finished.jpg)
+
 ## Make your first page
+
+New to this? Follow [TUTORIAL.md](TUTORIAL.md), which shows how the page above was made. [TIPS.md](TIPS.md) says what
+to avoid.
 
 Open this folder in your agent and paste:
 
@@ -37,7 +42,7 @@ Show me the wordless rough before you draw final pictures.
 - **Change how the agent works:** edit `AGENTS.md`. It is plain text.
 - **Go your own way:** fork it.
 
-`examples/sneezing-witch` is a real page made this way, including the version that failed.
+`examples/a-little-rain` is a finished page. `examples/sneezing-witch` shows one that failed, and why.
 
 ## Licence
 

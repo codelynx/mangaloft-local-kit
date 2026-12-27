@@ -1,0 +1,82 @@
+# Tips and tricks
+
+An image model draws one beautiful picture and then forgets it. The next picture starts from your words alone, so
+**anything small, detailed or hard to describe will change.** Most tips here follow from that. They come from two real
+pages made with Animagine XL 4.0; other models differ, so add what you learn to `models/<model>/GUIDE.md`.
+
+## Design characters the model can repeat
+
+**Would a child recognize the character from three crayon colors?** Then the model can probably repeat it.
+
+| Choose | Avoid | Why |
+|---|---|---|
+| One plain, bright piece of clothing: a yellow raincoat | Badges, buckles, logos, brooches, embroidery | They move, change or vanish in the next picture |
+| Solid colors | Stripes, checks, flowers, lace | The pattern is different every time |
+| A simple hair shape: a black bob | Braids, hairpins, two-color hair | Strands, pins and streaks come and go |
+| A plain animal: all black, all white | Tabby stripes, spots, patches | Markings move around |
+| Things the model knows: umbrella, book, bench | Invented gadgets, a special pendant | You can't describe them the same way twice |
+| Nothing in the hands | Small things being held | Hands and small objects break together |
+
+- Two or three marks per character are enough. Say **"plain"** in the prompt: `plain yellow raincoat`.
+- Give two characters different shapes *and* colors: a girl in yellow and an orange kitten, not two girls.
+- If the story needs one special object, give it one big close-up, and keep it out of the other panels.
+
+*From our pages:* the witch's hat had a buckle, a badge, a jewel or nothing, depending on the panel. The yellow raincoat
+held up in all five panels. The kitten's tabby stripes changed; a plain kitten would have been easier.
+
+## Choose a story that forgives
+
+- One or two characters, all in panel 1.
+- Change **one thing at a time**, and show what caused it. A new color *and* length *and* dress looks like a new person.
+- The last panel should look clearly different from the first: another pose, face and light.
+- No plot that depends on a small detail, a map, a letter or a sign.
+- Changes can be part of the story: magic, a dream, another day, a disguise.
+
+## Keep the same person
+
+- Keep a fixed list of words for each character and paste it unchanged into every prompt.
+- Same seed, same size, one or two words changed: often the same face, room and pose. Best for before and after.
+- Draw the sad, happy and surprised faces before you decide on a face.
+- Prefer close-ups for feelings and views from behind or far away for places.
+- Reuse a good picture: crop it, flip it, zoom in. Panels 1 and 2 of *A Little Rain* come from one drawing.
+
+## Put two characters together: paste, then redraw
+
+Ask for two characters at once and their features mix. Do this instead:
+
+![Drawn alone, pasted, lightly redrawn](examples/a-little-rain/paste-and-redraw.jpg)
+
+- `--strength 0.3` blends and keeps faces. About `0.45` turns a crude shape, such as a flat cloud, into a painting, and
+  changes more of the rest.
+- Name the pasted thing in the prompt, or it may be painted away.
+- Very small things get lost in a redraw. Redraw first, then paste them. The tiny kitten in panel 1 was done this way.
+- Compare with the collage afterwards. Ours once added a strange little face on a shelf.
+
+## Fix, or leave it?
+
+**Redraw only if a reader would misunderstand the story.**
+
+| Leave it | Redraw it |
+|---|---|
+| Another button, buckle or stripe | Another hairstyle: looks like another person |
+| Hair a little browner in sunlight | A sad face where the story needs a smile |
+| A slightly different bench | A stray shape that looks like an object |
+
+- Two pictures per panel, pick one, move on.
+- Wrong hair color: draw it again with stronger words, `(black hair:1.3)`. Painting over it looks flat:
+
+![Painted over, and drawn again](examples/a-little-rain/hair.jpg)
+
+- Add the unwanted thing to `--avoid`: `two-tone hair, streaked hair, buckle, badge`.
+
+## Leave these to MangaLoft
+
+Words, balloons, sound effects, surprise marks and panel borders. The model can't spell, and in MangaLoft you can still
+move and edit them.
+
+## Work with the agent
+
+- Decide one thing at a time, and look at every picture yourself.
+- Say what is wrong and what may stay: "Small differences in the stripes are fine." Otherwise it will polish for hours.
+- Describe the result, not the method. We asked for "plain black hair", and the agent painted it flat black.
+- Show the wordless rough to someone who doesn't know the story. You can't judge it yourself any more.

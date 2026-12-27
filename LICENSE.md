@@ -4,7 +4,7 @@
 
 | Files | Licence |
 |---|---|
-| `scripts/`, and every `model.json` and `workflow.json` in `models/` | MIT ([LICENSES/MIT.txt](LICENSES/MIT.txt)) |
+| `scripts/`, and every `.json` file in `models/` | MIT ([LICENSES/MIT.txt](LICENSES/MIT.txt)) |
 | The blank model guide, `models/_template/GUIDE.md` | CC0 1.0 Universal ([LICENSES/CC0-1.0.txt](LICENSES/CC0-1.0.txt)) |
 | Everything else: the instructions, guides and `examples/` | Creative Commons Attribution 4.0 International ([LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt)) |
 

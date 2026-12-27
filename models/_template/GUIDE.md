@@ -25,6 +25,8 @@ What stays the same when you keep it and change a word?
 
 ---
 
+For light redraws (`draw.py --from`), `redraw.json` also uses `{{image}}` and `{{strength}}`.
+
 Also fill in `model.json` (file name, steps, sizes, words to add or avoid). If the model needs other ComfyUI nodes,
 replace `workflow.json`: in ComfyUI, export the workflow in its API format, then put `{{prompt}}`, `{{avoid}}`,
 `{{width}}`, `{{height}}` and `{{seed}}` where they belong. Any other key in `model.json` can be used the same way.
