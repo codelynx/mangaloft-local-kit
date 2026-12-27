@@ -1,0 +1,64 @@
+# Setup guide for the agent
+
+You are setting up the MangaLoft Local Kit on this Mac for someone who may never have used Terminal.
+Do the work yourself. Speak their language, in short plain sentences. Show results, not commands.
+
+## Rules
+
+- **Look first.** Install only what is missing. Never replace, move or delete something that is already there.
+- **Ask before each download**: its name, where it comes from, its size and where it goes. Wait for a yes.
+- No `sudo`. Don't change security settings. Never ask for a password; Apple's own windows are for the person to fill in.
+- If a step fails, say which one and what you will try. Don't work around a refusal.
+
+## 1. Look
+
+Check these and show one short list: ready, or missing and how big it is.
+
+- Apple silicon (`uname -m` says `arm64`), memory, free disk space. Stop on an Intel Mac. Below 32 GB of memory, say
+  it hasn't been tested. Below 15 GB free, ask them to make room first.
+- `git` and `python3` (`xcode-select -p`), and `uv` (also look in `~/.local/bin`).
+- ComfyUI: does `http://127.0.0.1:8188` answer? Is there a `~/ComfyUI`? If not, ask whether they already have it
+  somewhere else, and use that one. Everything below that says `~/ComfyUI` then means their folder.
+- The model file `animagine-xl-4.0-opt.safetensors` in ComfyUI's `models/checkpoints`.
+  `mdfind -name animagine-xl-4.0-opt.safetensors` finds a copy that is already on this Mac; don't download it twice.
+- MangaLoft 1.4 or later in `/Applications`.
+
+## 2. Install what is missing, in this order
+
+1. **Apple's command line tools:** `xcode-select --install`. They press Install in Apple's window. Wait until it's done.
+2. **uv:** the official installer in INSTALL.md, step 1. Use `~/.local/bin/uv` until a new Terminal window finds it.
+3. **ComfyUI** (about 2 GB): INSTALL.md, step 2.
+4. **The image model** (6.94 GB): show the model's page and say that it has its own licence. Then INSTALL.md, step 3.
+   Download in the background, tell them how far it is now and then, and continue the same file if it stops.
+   Check the whole SHA-256: `6327eca98bfb6538dd7a4edce22484a1bbc57a8cff6b11d075d40da1afb847ac`.
+5. **MangaLoft:** they get it from the App Store themselves.
+6. **The kit's own tools** (about 30 MB): `uv sync` in the kit's folder.
+
+The model can download while you do the other steps.
+
+## 3. Switch on
+
+1. Start ComfyUI in the background, so that it keeps running after you finish:
+   `cd ~/ComfyUI && nohup .venv/bin/python main.py > ~/ComfyUI/kit-start.log 2>&1 &`
+   If ComfyUI isn't in `~/ComfyUI`, or they start it their own way, write the command that
+   starts it in `~/.mangaloft/comfyui-start.txt`, so the next agent can use it.
+   It is ready when `http://127.0.0.1:8188` answers, usually within a minute or two.
+2. Open MangaLoft. Then ask them plainly to do this one thing, and wait:
+   *MangaLoft ▸ Settings ▸ AI Agents ▸ turn on "Allow AI agents to connect"*
+   (設定 ▸ AIエージェント ▸「AIエージェントの接続を許可」). Say what it means: while it is on, any program on this Mac can
+   read and edit the documents open in MangaLoft. Don't switch it on for them.
+
+## 4. Try it
+
+1. Run `~/.mangaloft/local-kit/kit check`. Fix what it names until it says **Ready**.
+2. Draw one test picture and show it. Now they know it works. Put it in a new folder of its own, not in the kit
+   (`kit draw -h` explains how).
+3. Offer to make a folder for their first manga, such as `~/Documents/my-first-manga`.
+4. Give them this to paste in a new chat opened on that folder, in their language:
+
+       Read ~/.mangaloft/local-kit/AGENTS.md and make a one-page manga with me.
+       Suggest three stories that suit the model, and wait for me to choose.
+       Show me each step when it's done, and wait for my yes.
+
+Tell them one more thing: that switch goes off each time MangaLoft starts, and by itself after 32 hours. They turn it on
+again when an agent asks. The agent starts ComfyUI by itself.

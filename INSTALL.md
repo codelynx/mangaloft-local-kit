@@ -8,7 +8,7 @@ For a Mac with Apple silicon (M1 or later). Allow about 10 GB of free disk space
 > **Tried on 2026-12-26** on a MacBook Pro (M1 Max, 32 GB) that already had Apple's tools and Homebrew: no problems, 20
 > minutes plus reading. A brand-new Mac hasn't been tried. If a step fails, please tell us which.
 
-You can type these into Terminal yourself, or ask your agent: *"Read INSTALL.md and install what is missing. Ask me
+You can type these into Terminal yourself, or ask your agent: *"Read SETUP.md and install what is missing. Ask me
 before each download."*
 
 **New to Terminal?** It is an app: press Command-Space, type *Terminal*, press Return. Paste one block at a time and press

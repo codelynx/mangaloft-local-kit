@@ -29,7 +29,8 @@ def rpc(server, method, params=None, reply=True):
     except urllib.error.HTTPError as error:
         sys.exit(f"MangaLoft answered {error.code}: {error.read().decode()[:1500]}")
     except OSError:
-        sys.exit(f"MangaLoft isn't answering at {server}. Open it and switch on AI agent access in its Settings.")
+        sys.exit(f"MangaLoft isn't answering at {server}. Open it, then ask the person to turn on "
+                 "Settings > AI Agents > Allow AI agents to connect. It goes off each time MangaLoft starts.")
     session = answer.headers.get("Mcp-Session-Id") or session
     text = answer.read().decode()
     if not reply or not text.strip():

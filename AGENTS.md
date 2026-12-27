@@ -9,7 +9,16 @@ props. Redraw only when a reader would **misunderstand the story**.
 Read first: `TIPS.md`, `models/<model>/GUIDE.md`, and `examples/sneezing-witch/README.md` for what goes wrong.
 Never overwrite a picture, never publish or upload anything, and ask before downloading or installing.
 
-Before you begin, run `kit check`. If something is missing, help with `INSTALL.md`.
+Before you begin, run `kit check`, and put these right first:
+
+- **ComfyUI isn't answering:** if it is installed, start it yourself in the background and wait until it answers
+  (`SETUP.md`, step 3 has the command). If `~/.mangaloft/comfyui-start.txt` exists, use the
+  command written there instead.
+- **MangaLoft isn't answering:** open it, then ask the person plainly, as a question of its own, to turn on *MangaLoft ▸
+  Settings ▸ AI Agents ▸ Allow AI agents to connect* (設定 ▸ AIエージェント ▸「AIエージェントの接続を許可」). Don't switch it on
+  for them. It goes off each time MangaLoft starts, and by itself after 32 hours. You need it only for step 6, so go on
+  with the story meanwhile, and ask again before step 6 if it is still off.
+- **Something isn't installed:** follow `SETUP.md`.
 
 **Two folders.** This kit is the toolbox: read it, don't change it. Each manga has its own folder, and you work there. In the
 commands below, `kit` means the file `kit` in this kit's folder, for example `~/mangaloft-local-kit/kit`. Run it from the

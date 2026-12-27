@@ -13,7 +13,8 @@ This kit is for trying things. It has limits, and it says so. If you want the sm
 
 ## What you need
 
-Step by step: [INSTALL.md](INSTALL.md).
+Let your agent do it: *"Read SETUP.md in this kit and set it up on this Mac. Ask me before each download."*
+By hand, step by step: [INSTALL.md](INSTALL.md).
 
 | | Tried with |
 |---|---|
