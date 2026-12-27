@@ -23,7 +23,7 @@
 | [uv](https://docs.astral.sh/uv/)とPython 3 | スクリプトの実行に使います |
 | AIエージェント | ファイルを読み、コマンドを実行できるもの。試したものは[HARNESSES.md](HARNESSES.md)（英語）にあります |
 
-![A Little Rain](examples/a-little-rain/finished.jpg)
+![『月をかじったうさぎ』](examples/moon-rabbit/finished.jpg)
 
 ## 最初の1ページを作る
 
@@ -74,7 +74,7 @@ my-first-manga/
 - **エージェントの進め方を変える：** `AGENTS.md`を編集します。普通のテキストで、日本語に書き換えても構いません。
 - **大きく作り変える：** フォークして自由に使ってください。
 
-`examples/a-little-rain`は完成したページの例です。[『くしゃみの魔女』](examples/sneezing-witch/README.ja.md)では、同じ話を2回作り、失敗した版と直した版を並べています。
+`examples/moon-rabbit`と`examples/a-little-rain`は完成したページの例です。[『くしゃみの魔女』](examples/sneezing-witch/README.ja.md)では、同じ話を2回作り、失敗した版と直した版を並べています。
 
 ## ライセンス
 

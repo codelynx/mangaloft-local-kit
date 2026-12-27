@@ -43,4 +43,4 @@
 
 同じラフは次のコマンドで作れます。
 
-    uv run scripts/rough.py examples/sneezing-witch/page.json my-rough.png
+    ./kit rough examples/sneezing-witch/page.json my-rough.png

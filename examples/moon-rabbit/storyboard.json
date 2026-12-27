@@ -1,0 +1,34 @@
+{
+  "title": "月をかじったうさぎ",
+  "direction": "rtl",
+  "cast": {
+    "girl": {"kind": "person", "color": "#c0392b", "hair": "#222222"},
+    "rabbit": {"kind": "animal", "color": "#ffffff", "ears": "long"}
+  },
+  "rows": [
+    {"height": 1.25, "panels": [
+      {"happens": "お月見の夜。女の子は満月を見て上機嫌。うさぎはお団子を見ている。", "back": "#8fa3cc",
+       "things": [{"name": "満月", "shape": "circle", "color": "#fff3b0", "x": 0.17, "y": 0.27, "size": 0.42}, {"name": "お団子", "shape": "circle", "color": "#ffffff", "x": 0.43, "y": 0.88, "size": 0.16}],
+       "who": [{"name": "girl", "x": 0.68, "bottom": 1.12, "height": 0.95, "look": "left", "feeling": "happy"},
+               {"name": "rabbit", "x": 0.27, "bottom": 1, "height": 0.45, "look": "right", "feeling": "calm"}],
+       "say": [{"text": "いい\n月だね", "x": 0.92, "y": 0.3, "by": "girl"}]}]},
+    {"height": 1, "panels": [
+      {"happens": "女の子が気づく。お団子はあげない。", "back": "#d9c7a8",
+       "who": [{"name": "girl", "x": 0.45, "bottom": 1.75, "height": 1.65, "look": "front", "feeling": "angry"}],
+       "say": [{"text": "お団子は\nだめ！", "x": 0.87, "y": 0.35, "by": "girl"}]},
+      {"happens": "うさぎは月を見て、にやり。", "back": "#8fa3cc",
+       "things": [{"name": "", "shape": "circle", "color": "#fff3b0", "x": 0.2, "y": 0.22, "size": 0.34}],
+       "who": [{"name": "rabbit", "x": 0.58, "bottom": 1.15, "height": 1, "look": "left", "feeling": "smug"}]}]},
+    {"height": 0.85, "panels": [
+      {"happens": "急に暗くなる。女の子が驚く。", "back": "#2b3350",
+       "who": [{"name": "girl", "x": 0.3, "bottom": 1.75, "height": 1.65, "look": "right", "feeling": "surprised"}],
+       "sound": [{"text": "がぶっ", "x": 0.74, "y": 0.5, "size": 2.2}],
+       "say": [{"text": "えっ？", "x": 0.08, "y": 0.35, "by": "girl"}]}]},
+    {"height": 1.25, "panels": [
+      {"happens": "月が大きくかじられている。うさぎは口いっぱいで知らん顔。お団子はそのまま。", "back": "#5b6b99",
+       "things": [{"name": "", "shape": "circle", "color": "#fff3b0", "x": 0.42, "y": 0.34, "size": 0.58, "bite": true, "behind": "#5b6b99"}, {"name": "お団子", "shape": "circle", "color": "#ffffff", "x": 0.43, "y": 0.9, "size": 0.16}],
+       "who": [{"name": "girl", "x": 0.75, "bottom": 1.15, "height": 0.9, "look": "left", "feeling": "surprised"},
+               {"name": "rabbit", "x": 0.17, "bottom": 1.02, "height": 0.62, "look": "left", "feeling": "full"}],
+       "say": [{"text": "そっち!?", "x": 0.94, "y": 0.3, "by": "girl"}]}]}
+  ]
+}
