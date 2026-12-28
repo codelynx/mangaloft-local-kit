@@ -7,6 +7,10 @@ Lightly redraw a picture, for example to blend a pasted cat into the scene:
 
 kit draw --from collage.png --strength 0.3 --out final --name p1 --prompt "..." --seeds 202
 
+Draw a person from their picture, with a model that can look at pictures (its GUIDE.md says so):
+
+kit draw --model flux-2-klein-4b --like nao.png toma.png --out panels --name p6 --size wide --prompt "The woman from image 1 and ..."
+
 Never overwrites: a picture that exists is skipped. A .json with the exact recipe is saved beside every picture.
 """
 import argparse, json, pathlib, sys, time, urllib.error, urllib.parse, urllib.request, uuid
@@ -34,6 +38,19 @@ def upload(server, path):
     return json.load(urllib.request.urlopen(request, timeout=60))["name"]
 
 
+def add_references(graph, folder, names):
+    """Repeat the model's reference.json once for each picture, one after the other. Returns where the words end up."""
+    ends = {"positive": ["4", 0], "negative": ["5", 0]}
+    for number, name in enumerate(names, 1):
+        part = json.loads((folder / "reference.json").read_text())
+        rename = {key: f"like{number}-{key}" for key in part}
+        for key, node in fill(part, {**ends, "image": name}).items():
+            node["inputs"] = {k: [rename.get(v[0], v[0]), v[1]] if isinstance(v, list) else v for k, v in node["inputs"].items()}
+            graph[rename[key]] = node
+        ends = {side: [rename[side], 0] for side in ends}
+    return ends
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--model", default="animagine-xl-4.0", help="a folder name in models/")
@@ -43,6 +60,7 @@ def main():
     p.add_argument("--avoid", default="", help="more words to avoid, for this picture only")
     p.add_argument("--size", default="panel", help="a size name from model.json")
     p.add_argument("--from", dest="source", help="redraw this picture instead of starting from nothing; it keeps its size")
+    p.add_argument("--like", nargs="+", default=[], metavar="PICTURE", help="pictures to look at; the prompt calls them image 1, image 2 ...")
     p.add_argument("--strength", type=float, default=0.3, help="with --from: 0.2 changes little, 0.5 changes a lot")
     p.add_argument("--seeds", type=int, nargs="+", default=[202, 505])
     p.add_argument("--steps", type=int, help="fewer is faster and rougher; the default is in model.json")
@@ -54,6 +72,14 @@ def main():
     workflow = json.loads((folder / ("redraw.json" if a.source else "workflow.json")).read_text())
     if a.source and not pathlib.Path(a.source).is_file():
         sys.exit(f"No picture at {a.source}")
+    if a.like and not model.get("references"):
+        sys.exit(f"{model['name']} can't look at pictures; it only reads words. Leave out --like, or choose another --model.")
+    if len(a.like) > model.get("references", 0):
+        sys.exit(f"{model['name']} takes at most {model['references']} pictures.")
+    if missing := [x for x in a.like if not pathlib.Path(x).is_file()]:
+        sys.exit(f"No picture at {missing[0]}")
+    if a.avoid and "{{avoid}}" not in json.dumps(workflow):
+        sys.exit(f"{model['name']} has no --avoid. Say what you want in the prompt instead.")
     if a.size not in model["sizes"]:
         sys.exit(f"Unknown size '{a.size}'. This model has: {', '.join(model['sizes'])}")
     width, height = model["sizes"][a.size]
@@ -67,16 +93,20 @@ def main():
         get("/system_stats")
     except OSError:
         sys.exit(f"ComfyUI isn't answering at {a.server}. Start it, then run this again.")
-    image = None
+    image, likes = None, None
     for seed in a.seeds:
         target = out / f"{a.name}-{seed}.png"
         if target.exists():
             print("exists, skipped:", target)
             continue
-        avoid = ", ".join(x for x in (model["avoid"], a.avoid) if x)
+        avoid = ", ".join(x for x in (model.get("avoid", ""), a.avoid) if x)
         if a.source and not image:
             image = upload(a.server, pathlib.Path(a.source))
-        graph = fill(workflow, {**model, "prompt": a.prompt + model["add"], "avoid": avoid, "width": width, "height": height, "seed": seed, "image": image, "strength": a.strength})
+        if likes is None:
+            likes = [upload(a.server, pathlib.Path(x)) for x in a.like]
+        graph = {}
+        ends = add_references(graph, folder, likes)
+        graph |= fill(workflow, {**model, **ends, "prompt": a.prompt + model["add"], "avoid": avoid, "width": width, "height": height, "seed": seed, "image": image, "strength": a.strength})
         started = time.time()
         request = urllib.request.Request(a.server + "/api/prompt", json.dumps({"prompt": graph}).encode(), {"Content-Type": "application/json"})
         try:

@@ -27,6 +27,24 @@ manga's folder.
 Run small scripts of your own with `kit run scripts/my-script.py`. They then share the kit's environment (numpy, pillow,
 scipy); a new environment for each script can hang for minutes on a Mac.
 
+## Which model
+
+| | Animagine XL 4.0, the default | FLUX.2 klein 4B |
+|---|---|---|
+| Choose it for | light, magic, mood; one character, or one and an animal | the same people in the same clothes; two people talking |
+| It reads | tags | sentences, and pictures of the characters |
+
+If both are installed, recommend one for the story and let the person choose. If the person has only one, use that; don't make
+them download another. Write the choice in `story.md`. The commands below use Animagine. **For klein, add `--model flux-2-klein-4b` to every
+`kit check`, `kit storyboard` and `kit draw`,** read its guide, and follow these differences:
+
+- **Storyboard:** write each `draw` as a sentence.
+- **Characters:** draw each one standing, arms down, calm, on white: two seeds, and the person picks. That picture is the
+  character's **reference**. Draw the other views and feelings from it, one at a time, with `--like`, then make the sheet.
+- **Panels:** draw every panel with `--like` and the references of everybody in it, also when there are two. No cutting out and
+  pasting. The reference carries the face and clothes, so the prompt is about pose, feeling, framing and place.
+- **Final pictures:** nothing was pasted, so no light redraw. Fix a mistake as the guide says, and compare with the picture before.
+
 ## The steps
 
 | Step | You make | Done when the person approves |
@@ -112,7 +130,7 @@ Draw animals once per feeling, alone: on white, or on green (`(green background:
 
     kit sheet characters.json 2-characters/sheet-1.png
 
-**The sheet is for people, not for the model.** The model only reads words and can't look at the sheet. Use it to agree on the
+**The sheet is for people, not for the model.** Animagine only reads words and can't look at the sheet; klein is given the reference, not the sheet. Use it to agree on the
 character, to check every panel against, and as a store of drawings to cut out and paste.
 
 ## 4. Panels

@@ -1,0 +1,24 @@
+{
+  "name": "FLUX.2 klein 4B",
+  "files": [
+    {"node": "UNETLoader", "input": "unet_name", "file": "flux-2-klein-4b.safetensors"},
+    {"node": "CLIPLoader", "input": "clip_name", "file": "qwen_3_4b.safetensors"},
+    {"node": "VAELoader", "input": "vae_name", "file": "flux2-vae.safetensors"}
+  ],
+  "references": 4,
+  "steps": 4,
+  "add": " One single continuous picture that fills the whole image to the edges. No frame, no border, no text.",
+  "sketch": {
+    "add": ". Rough black and white pencil sketch for a manga storyboard, loose lines, simple light shading, no color.",
+    "avoid": "",
+    "steps": 8,
+    "strength": 0.9
+  },
+  "sizes": {
+    "square": [1024, 1024],
+    "panel": [1216, 832],
+    "wide": [1344, 768],
+    "strip": [1536, 640],
+    "tall": [832, 1216]
+  }
+}

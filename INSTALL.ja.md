@@ -57,6 +57,18 @@ Appleシリコン（M1以降）を搭載したMacが対象です。空き容量�
 
     cd ~/ComfyUI/models/checkpoints && mv -n animagine-xl-4.0-opt.safetensors.part animagine-xl-4.0-opt.safetensors
 
+### 任意：キャラクターを保てる2つ目のモデル
+
+[FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B)は、キャラクターの絵を見て、同じ人物を別のポーズや場所で描けます（[ガイド](models/flux-2-klein-4b/GUIDE.md)は英語）。ファイルは3つで、空き容量がさらに16 GB必要です。
+
+| ファイル | サイズ | 入手先 | 保存先（`~/ComfyUI/models/`の中） | SHA-256の先頭 |
+|---|---|---|---|---|
+| `flux-2-klein-4b.safetensors` | 7.75 GB | [モデルのページ](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/tree/main) | `diffusion_models` | `ec3d4e733a771f61` |
+| `qwen_3_4b.safetensors` | 8.04 GB | [Comfy-Org](https://huggingface.co/Comfy-Org/flux2-klein-4B/tree/main/split_files/text_encoders) | `text_encoders` | `6c671498573ac2f7` |
+| `flux2-vae.safetensors` | 0.34 GB | [Comfy-Org](https://huggingface.co/Comfy-Org/flux2-klein-4B/tree/main/split_files/vae) | `vae` | `868fe7b343cc8f3a` |
+
+それぞれ`shasum -a 256`で確認し、ComfyUIを再起動してから`./kit check --model flux-2-klein-4b`を実行します。
+
 ## 4. MangaLoft
 
 Mac版の[MangaLoft](https://mangaloft.org)を入れて開き、設定でAIエージェントの接続を許可します。

@@ -33,6 +33,7 @@ Check these and show one short list: ready, or missing and how big it is.
    Mac must stay awake, and that they can ask you how far it is. Continue the same file if it stops.
    Check the whole SHA-256: `6327eca98bfb6538dd7a4edce22484a1bbc57a8cff6b11d075d40da1afb847ac`.
    Only then take `.part` off its name. Until then `kit check` must not say Ready.
+   FLUX.2 klein (16 GB, three files) is optional: mention it once, and install it only if they want it (INSTALL.md, step 3).
 5. **MangaLoft:** they get it from the App Store themselves.
 6. **The kit's own tools** (about 30 MB): `uv sync` in the kit's folder.
 

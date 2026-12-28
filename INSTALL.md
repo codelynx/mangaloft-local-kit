@@ -67,6 +67,19 @@ you do, so a half-finished download can't be used by mistake:
 
     cd ~/ComfyUI/models/checkpoints && mv -n animagine-xl-4.0-opt.safetensors.part animagine-xl-4.0-opt.safetensors
 
+### Optional: a second model that keeps characters the same
+
+[FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) can look at a picture of your character and
+draw the same person again ([its guide](models/flux-2-klein-4b/GUIDE.md)). It needs 16 GB more disk space, in three files:
+
+| File | Size | From | Into `~/ComfyUI/models/` | SHA-256 starts with |
+|---|---|---|---|---|
+| `flux-2-klein-4b.safetensors` | 7.75 GB | [the model's page](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/tree/main) | `diffusion_models` | `ec3d4e733a771f61` |
+| `qwen_3_4b.safetensors` | 8.04 GB | [Comfy-Org](https://huggingface.co/Comfy-Org/flux2-klein-4B/tree/main/split_files/text_encoders) | `text_encoders` | `6c671498573ac2f7` |
+| `flux2-vae.safetensors` | 0.34 GB | [Comfy-Org](https://huggingface.co/Comfy-Org/flux2-klein-4B/tree/main/split_files/vae) | `vae` | `868fe7b343cc8f3a` |
+
+Check each one with `shasum -a 256`, restart ComfyUI, then run `./kit check --model flux-2-klein-4b`.
+
 ## 4. MangaLoft
 
 Get [MangaLoft](https://mangaloft.org) for Mac, open it, and switch on AI agent access in its Settings.
@@ -85,5 +98,5 @@ missing, and changes no settings. The first check can take a few minutes, becaus
 
 Delete `~/ComfyUI`; the model is inside it. `uv cache clean` removes the packages uv kept. `uv` itself can stay.
 
-Light redraws (`draw.py --from`) leave copies of your pictures in `~/ComfyUI/input`, named `mangaloft-kit-…`. Delete them
+Light redraws (`draw.py --from`) and reference pictures (`--like`) leave copies of your pictures in `~/ComfyUI/input`, named `mangaloft-kit-…`. Delete them
 whenever you like.

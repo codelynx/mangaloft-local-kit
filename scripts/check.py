@@ -37,10 +37,11 @@ else:
 try:
     version = ask(a.server + "/api/system_stats")["system"].get("comfyui_version", "unknown version")
     report(True, "ComfyUI", f"{version} at {a.server}")
-    wanted = json.loads((ROOT / "models" / a.model / "model.json").read_text())["checkpoint"]
-    found = ask(a.server + "/api/object_info/CheckpointLoaderSimple")["CheckpointLoaderSimple"]["input"]["required"]["ckpt_name"]
-    names = found[0] if isinstance(found[0], list) else found[1].get("options", [])
-    report(wanted in names, "Image model", wanted if wanted in names else f"ComfyUI doesn't see {wanted}; see INSTALL.md, step 3")
+    model = json.loads((ROOT / "models" / a.model / "model.json").read_text())
+    for need in model.get("files") or [{"node": "CheckpointLoaderSimple", "input": "ckpt_name", "file": model["checkpoint"]}]:
+        found = ask(f"{a.server}/api/object_info/{need['node']}")[need["node"]]["input"]["required"][need["input"]]
+        names = found[0] if isinstance(found[0], list) else found[1].get("options", [])
+        report(need["file"] in names, "Image model", need["file"] if need["file"] in names else f"ComfyUI doesn't see {need['file']}; see INSTALL.md, step 3")
 except OSError:
     report(False, "ComfyUI", f"no answer at {a.server}; start it (INSTALL.md, step 2)")
 answer = subprocess.run([sys.executable, str(ROOT / "scripts/mangaloft.py"), "call", "list_documents"], capture_output=True, text=True)

@@ -71,7 +71,7 @@ def sketch(page, number, panel, w, h):
     name = f"p{number}-{hashlib.sha256(recipe.encode()).hexdigest()[:6]}"
     # The same panel under another number is still the same sketch.
     if ready := sorted(folder.glob(f"p*-{name.split('-')[1]}-{seed}.png")):
-        return Image.open(ready[0])
+        return ImageOps.grayscale(Image.open(ready[0]))
     hidden = folder / f"{name}.guide.png"
     guide.save(hidden)
     done = subprocess.run([sys.executable, HERE / "draw.py", "--model", a.model, "--server", a.server, "--from", hidden,
@@ -80,7 +80,7 @@ def sketch(page, number, panel, w, h):
     hidden.unlink()
     if done.returncode:
         sys.exit(done.returncode)
-    return Image.open(folder / f"{name}-{seed}.png")
+    return ImageOps.grayscale(Image.open(folder / f"{name}-{seed}.png"))
 
 
 art = [[sketch(page, number, panel, w, h) for number, panel, (_, _, w, h) in layout(page)] for page in pages]

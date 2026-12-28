@@ -1,0 +1,7 @@
+{
+  "image": {"class_type": "LoadImage", "inputs": {"image": "{{image}}"}},
+  "size": {"class_type": "ImageScaleToTotalPixels", "inputs": {"image": ["image", 0], "upscale_method": "lanczos", "megapixels": 1.0, "resolution_steps": 16}},
+  "encode": {"class_type": "VAEEncode", "inputs": {"pixels": ["size", 0], "vae": ["3", 0]}},
+  "positive": {"class_type": "ReferenceLatent", "inputs": {"conditioning": "{{positive}}", "latent": ["encode", 0]}},
+  "negative": {"class_type": "ReferenceLatent", "inputs": {"conditioning": "{{negative}}", "latent": ["encode", 0]}}
+}

@@ -4,7 +4,8 @@
 
 An image model draws one beautiful picture and then forgets it. The next picture starts from your words alone, so
 **anything small, detailed or hard to describe will change.** Most tips here follow from that. They come from four real
-pages made with Animagine XL 4.0; other models differ, so add what you learn to `models/<model>/GUIDE.md`.
+pages made with Animagine XL 4.0. FLUX.2 klein can look at a picture of the character, so much of this is easier with it: see
+[its guide](models/flux-2-klein-4b/GUIDE.md). Other models differ too, so add what you learn to `models/<model>/GUIDE.md`.
 
 ## Design characters the model can repeat
 
