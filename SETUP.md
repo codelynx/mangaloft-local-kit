@@ -21,7 +21,7 @@ Check these and show one short list: ready, or missing and how big it is.
   somewhere else, and use that one. Everything below that says `~/ComfyUI` then means their folder.
 - The model file `animagine-xl-4.0-opt.safetensors` in ComfyUI's `models/checkpoints`.
   `mdfind -name animagine-xl-4.0-opt.safetensors` finds a copy that is already on this Mac; don't download it twice.
-- MangaLoft 1.4 or later in `/Applications`.
+- MangaLoft 1.3 or later in `/Applications`.
 
 ## 2. Install what is missing, in this order
 

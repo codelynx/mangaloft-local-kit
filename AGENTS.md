@@ -170,6 +170,7 @@ direction), panels, one picture layer and one lettering layer per panel, balloon
 - A redrawn panel is one picture. Keep a character on its own layer only if the person wants to move it later.
 - Add surprise marks and sound effects in MangaLoft, not in the picture.
 - Balloons go near the speaker with a short tail, and never over a face.
+- Give ordinary speech `maxFontSize` 12 yourself: MangaLoft 1.3 goes up to 32 without it. Go larger only for shouting.
 
 Render the page and every panel up close. Check: can it be followed; one hairstyle per person; the reading order;
 spelling; the smallest words; nothing important cut off. Tell the person plainly what is wrong, what you fixed, and
