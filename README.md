@@ -48,7 +48,7 @@ Suggest three stories that suit the model, and wait for me to choose.
 Show me the storyboard and the character sheet before you draw any panels.
 ```
 
-You approve each step: story, storyboard, characters, panels without words, final pictures. Then you finish the page in MangaLoft.
+You approve each step: story, characters, storyboard, panels without words. Then you finish the page in MangaLoft.
 
 ## What a manga folder looks like
 
@@ -62,11 +62,10 @@ my-first-manga/
   characters.json   who each character is, their fixed words and chosen drawings
   storyboard.json   panels, poses and balloons
   page.json         which picture goes in which panel
-  1-storyboard/     the storyboard
-  2-characters/     choices, expressions, a sheet for each character
-  3-panels/         test pictures and the wordless rough
-  4-final/          the final pictures
-  5-page/           the MangaLoft document
+  1-characters/     choices, expressions, a sheet for each character
+  2-storyboard/     the storyboard
+  3-panels/         the finished pictures and the page without words
+  4-page/           the MangaLoft document
   scripts/          anything the agent wrote for this page only
 ```
 

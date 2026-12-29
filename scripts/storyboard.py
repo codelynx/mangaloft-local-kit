@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Sketch the storyboard with the image model: a whole page of rough pencil panels, with the words on top.
 
-kit storyboard storyboard.json 1-storyboard/storyboard-1.png
+kit storyboard storyboard.json 2-storyboard/storyboard-1.png
 
 Compare versions, or see a story's pages together, side by side in reading order:
 
-kit storyboard a.json b.json 1-storyboard/compare-1.png
+kit storyboard a.json b.json 2-storyboard/compare-1.png
 
 A new panel takes about a minute. Panels that didn't change are reused, so moving words, resizing a little or changing the
 order takes a second. Sketches are kept in the folder "sketches" beside the page.
 
-storyboard.json: rows and panels are in READING order; templates/project has an example.
+storyboard.json: "direction" is ltr or rtl. Rows and panels are in READING order; templates/project has an example.
 rows      height: how tall the row is beside the others; a panel's width: how wide it is beside its neighbors
 draw      the panel's prompt: who, how close, the pose, the feeling, the place. No colors or style
 seed      another number gives another sketch of the same panel
@@ -48,7 +48,10 @@ if "sketch" not in model:
     sys.exit(f"{a.model} has no sketch settings in its model.json.")
 style, sizes = model["sketch"], list(model["sizes"].values())
 pages = [json.loads(s.read_text()) for s in sources]
-if len({page.get("direction", "rtl") for page in pages}) > 1:
+for source, page in zip(sources, pages):
+    if page.get("direction") not in ("ltr", "rtl"):
+        sys.exit(f'{source}: set "direction" to "ltr" (left to right) or "rtl" (right to left).')
+if len({page["direction"] for page in pages}) > 1:
     sys.exit("These pages read in different directions.")
 for source, page in zip(sources, pages):
     for number, panel, _ in layout(page):
@@ -59,6 +62,7 @@ for source, page in zip(sources, pages):
 
 folder = target.parent / "sketches"
 folder.mkdir(parents=True, exist_ok=True)
+used = []
 
 
 def sketch(page, number, panel, w, h):
@@ -71,6 +75,7 @@ def sketch(page, number, panel, w, h):
     name = f"p{number}-{hashlib.sha256(recipe.encode()).hexdigest()[:6]}"
     # The same panel under another number is still the same sketch.
     if ready := sorted(folder.glob(f"p*-{name.split('-')[1]}-{seed}.png")):
+        used.append((number, ready[0]))
         return ImageOps.grayscale(Image.open(ready[0]))
     hidden = folder / f"{name}.guide.png"
     guide.save(hidden)
@@ -80,9 +85,12 @@ def sketch(page, number, panel, w, h):
     hidden.unlink()
     if done.returncode:
         sys.exit(done.returncode)
+    used.append((number, folder / f"{name}-{seed}.png"))
     return ImageOps.grayscale(Image.open(folder / f"{name}-{seed}.png"))
 
 
 art = [[sketch(page, number, panel, w, h) for number, panel, (_, _, w, h) in layout(page)] for page in pages]
 (with_notes(pages[0], art[0]) if len(pages) == 1 else side_by_side(pages, art)).save(target)
 print(target)
+for number, file in used:
+    print(f"panel {number}: {file}")

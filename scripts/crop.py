@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Crop a picture to its panel's shape and save it as a JPEG small enough for MangaLoft (700 KB).
 
-kit crop 4-final/p1-505.png 5-page/panel-1.jpg --shape 425.2 177.5
-kit crop 4-final/p4-505.png 5-page/panel-4.jpg --shape 425.2 116.8 --focus 0.5 0.2
+kit crop 3-panels/p1-505.png 4-page/panel-1.jpg --shape 425.2 177.5
+kit crop 3-panels/p4-505.png 4-page/panel-4.jpg --shape 425.2 116.8 --focus 0.5 0.2
 
 --shape is the panel's width and height, as MangaLoft's describe_page reports them.
 --focus says what to keep: 0 0 is the top left of the picture, 1 1 the bottom right.

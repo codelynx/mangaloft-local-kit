@@ -16,7 +16,7 @@ if target.is_relative_to(ROOT):
 if target.exists() and (not target.is_dir() or any(not f.name.startswith(".") for f in target.iterdir())):
     sys.exit(f"{target} isn't empty. Start in a new folder.")
 shutil.copytree(ROOT / "templates/project", target, dirs_exist_ok=True)
-for name in ("1-storyboard", "2-characters", "3-panels", "4-final", "5-page", "scripts"):
+for name in ("1-characters", "2-storyboard", "3-panels", "4-page", "scripts"):
     (target / name).mkdir()
 # "~" instead of the full path, so the person's user name isn't in the project.
 where = f"~/{ROOT.relative_to(pathlib.Path.home())}" if ROOT.is_relative_to(pathlib.Path.home()) else str(ROOT)

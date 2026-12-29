@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Put single spots back from another picture of the same size, with a soft edge.
 
-kit patch 4-final/p2-505.png 4-final/collages/panel-2.png 4-final/p2-fixed.png --spot 350 520 100 85
+kit patch 3-panels/p2-505.png 3-panels/collages/panel-2.png 3-panels/p2-fixed.png --spot 350 520 100 85
 
 --spot is the middle (x, y) and the reach to each side (x, y), in pixels. Repeat it for more spots.
 """

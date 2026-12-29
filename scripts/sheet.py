@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Make a character sheet: the first picture large, the others beside it, and one line about who this is.
 
-kit sheet characters.json 2-characters/girl-sheet-1.png Girl     one character
-kit sheet characters.json 2-characters/everybody-1.png           everybody, one below the other
+kit sheet characters.json 1-characters/girl-sheet-1.png Girl     one character
+kit sheet characters.json 1-characters/everybody-1.png           everybody, one below the other
 
 characters.json (paths are relative to it):
 [{"name": "Girl", "who": "sprinter: quick, blunt, hates asking for help",
   "words": "the fixed words for every prompt; not shown",
-  "pictures": [{"image": "2-characters/girl-body-202.png", "label": "full body"},
-               {"image": "2-characters/girl-moved-202.png", "label": "moved"}]}]
+  "pictures": [{"image": "1-characters/girl-body-202.png", "label": "full body"},
+               {"image": "1-characters/girl-moved-202.png", "label": "moved"}]}]
 
 "colors": {"kimono": "#c0392b"} is optional and adds color samples, useful on a page in color.
 """

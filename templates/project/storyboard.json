@@ -1,6 +1,6 @@
 {
   "title": "Title",
-  "direction": "rtl",
+  "direction": "ltr or rtl",
   "cast": {
     "girl": {"kind": "person", "color": "#c0392b", "hair": "#222222"},
     "cat": {"kind": "animal", "color": "#222222", "ears": "pointed"}

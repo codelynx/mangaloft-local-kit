@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Put pictures side by side with letters, so the person can answer "C".
 
-kit choices 2-characters/girl-choices-1.png 2-characters/girl-a-202.png 2-characters/girl-b-202.png ...
+kit choices 1-characters/girl-choices-1.png 1-characters/girl-a-202.png 1-characters/girl-b-202.png ...
 """
 import pathlib, sys
 from PIL import Image, ImageDraw, ImageOps
