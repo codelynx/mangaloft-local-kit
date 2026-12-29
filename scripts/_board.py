@@ -1,7 +1,7 @@
-"""Used by storyboard.py: the hidden shapes that guide the model, the words on top, and the page."""
+"""Used by storyboard.py: the hidden shapes that guide the model, and the page with its notes."""
 import sys
 from PIL import Image, ImageDraw, ImageOps
-from _page import H, MARGIN, W, font, layout, upright, wrap
+from _page import H, MARGIN, W, font, layout, wrap
 
 FEELINGS = ("calm", "happy", "sad", "angry", "surprised", "smug", "full")
 
@@ -44,7 +44,6 @@ def face(pen, x, y, r, look, feeling, ink):
 
 
 def figure(pen, w, h, who, cast):
-    """Draw one person or animal; returns the middle and the size of the head."""
     if who["name"] not in cast:
         sys.exit(f"'{who['name']}' isn't in the cast.")
     one = cast[who["name"]]
@@ -80,7 +79,6 @@ def figure(pen, w, h, who, cast):
         pen.ellipse((x - r * puff, y - r * 0.85, x + r * puff, y + r * 0.85), fill=color, outline="black", width=line)
         dark = sum(Image.new("RGB", (1, 1), color).getpixel((0, 0))) < 300
         face(pen, x, y, r, look, feeling, "#ffd84a" if dark else "black")
-    return x, y, r
 
 
 def thing(pen, w, h, item):
@@ -93,88 +91,69 @@ def thing(pen, w, h, item):
     if item.get("bite"):
         for bx, by in ((0.62, -0.62), (0.95, -0.2), (0.25, -0.95)):
             pen.ellipse((x + wide * bx - half * 0.36, y + half * by - half * 0.36, x + wide * bx + half * 0.36, y + half * by + half * 0.36), fill=item.get("behind", "#ffffff"))
-    pen.text((x, y), item.get("name", ""), font=font(24), fill="black", anchor="mm", stroke_width=3, stroke_fill="white")
 
 
-def say(art, pen, w, h, words, heads):
-    size = 34
-    if words["text"].isascii():
-        lines = wrap(pen, words["text"], font(size), w * 0.36)
-        block = Image.new("RGBA", (round(max(pen.textlength(l, font=font(size)) for l in lines)), len(lines) * 42), (0, 0, 0, 0))
-        for i, one in enumerate(lines):
-            ImageDraw.Draw(block).text((block.width / 2, i * 42 + 21), one, font=font(size), fill="black", anchor="mm")
-    else:
-        block = upright(words["text"], size)
-    rx, ry = block.width * 0.68 + 18, block.height * 0.6 + 22
-    x = min(max(words["x"] * w, rx + 6), w - rx - 6)
-    y = min(max(words["y"] * h, ry + 6), h - ry - 6)
-    if words.get("by") in heads:
-        hx, hy, r = heads[words["by"]]
-        tx, ty = x + (hx - x) * 0.6, y + (hy - y) * 0.6
-        far = max(1, ((tx - x) ** 2 + (ty - y) ** 2) ** 0.5)
-        sx, sy = -(ty - y) / far * 18, (tx - x) / far * 18
-        tail = [(x + sx, y + sy), (tx, ty), (x - sx, y - sy)]
-        pen.polygon(tail, fill="white")
-        pen.line(tail, fill="black", width=4)
-    pen.ellipse((x - rx, y - ry, x + rx, y + ry), fill="white", outline="black", width=4)
-    if words.get("by") in heads:
-        pen.polygon([(px + (x - px) * 0.12, py + (y - py) * 0.12) for px, py in tail[:1]] + [(tx, ty)] + [(px + (x - px) * 0.12, py + (y - py) * 0.12) for px, py in tail[2:]], fill="white")
-    art.alpha_composite(block, (round(x - block.width / 2), round(y - block.height / 2)))
-
-
-def picture(panel, cast, w, h, words=True, over=None):
-    """One panel. Without words: shapes only. over: a finished picture to put under the words instead of the shapes."""
-    art = Image.new("RGBA", (w, h), panel.get("back", "#ffffff"))
-    pen, heads = ImageDraw.Draw(art), {}
+def picture(panel, cast, w, h):
+    """The shapes that guide the model for one panel."""
+    art = Image.new("RGB", (w, h), panel.get("back", "#ffffff"))
+    pen = ImageDraw.Draw(art)
     for item in panel.get("things", []):
-        thing(pen, w, h, item if words else {**item, "name": ""})
+        thing(pen, w, h, item)
     for who in panel.get("who", []):
-        heads[who["name"]] = figure(pen, w, h, who, cast)
-    if over:
-        art.paste(ImageOps.fit(over.convert("RGB"), (w, h), Image.LANCZOS))
-    for noise in panel.get("sound", []) if words else []:
-        pen.text((noise["x"] * w, noise["y"] * h), noise["text"], font=font(64 * noise.get("size", 1)), fill="black", anchor="mm", stroke_width=5, stroke_fill="white")
-    for one in panel.get("say", []) if words else []:
-        say(art, pen, w, h, one, heads)
-    return art.convert("RGB")
+        figure(pen, w, h, who, cast)
+    return art
 
 
 NOTES = 620
 
 
-def draw_page(page, over=()):
-    sheet = Image.new("RGB", (W, H), "white")
+def notes(page):
+    """The title, then for each panel what happens and who says what."""
+    sheet = Image.new("RGB", (NOTES, H * 4), "white")
+    pen, y = ImageDraw.Draw(sheet), MARGIN
+
+    def write(text, size, color="black", first="", indent=0):
+        nonlocal y
+        for i, line in enumerate(wrap(pen, first + text, font(size), NOTES - 70 - indent)):
+            pen.text((indent, y), line, font=font(size), fill=color)
+            y += round(size * 1.4)
+
+    write(page.get("title", ""), 40)
+    y += 28
+    for number, panel, _ in layout(page):
+        write(panel.get("happens", ""), 28, first=f"{number}. ")
+        for one in panel.get("say", []):
+            words = one["text"].replace("\n", " " if one["text"].isascii() else "")
+            words = f"“{words}”" if one["text"].isascii() else f"「{words}」"
+            write(words, 28, "#1f4e9e", f"{one['by']}: " if one.get("by") else "", 40)
+        for noise in panel.get("sound", []):
+            write(noise["text"], 28, "#b03a2e", "sound: ", 40)
+        y += 24
+    return sheet.crop((0, 0, NOTES, max(H, y + MARGIN)))
+
+
+def draw_page(page, art):
+    """The page of sketches, with the notes beside it."""
+    beside = notes(page)
+    sheet = Image.new("RGB", (W + NOTES, beside.height), "white")
+    sheet.paste(beside, (W, 0))
     pen = ImageDraw.Draw(sheet)
-    for number, panel, (x, y, w, h) in layout(page):
-        sheet.paste(picture(panel, page["cast"], w, h, over=over[number - 1] if over else None), (x, y))
+    for number, _, (x, y, w, h) in layout(page):
+        sheet.paste(ImageOps.fit(art[number - 1].convert("RGB"), (w, h), Image.LANCZOS), (x, y))
         pen.rectangle((x, y, x + w, y + h), outline="black", width=7)
         pen.text((x + 14, y + 10), str(number), font=font(30), fill="black", stroke_width=4, stroke_fill="white")
     return sheet
 
 
-def with_notes(page, over=()):
-    sheet = Image.new("RGB", (W + NOTES, H), "white")
-    sheet.paste(draw_page(page, over), (0, 0))
-    notes = ImageDraw.Draw(sheet)
-    line_at = MARGIN
-    for line in wrap(notes, page.get("title", ""), font(40), NOTES - 70):
-        notes.text((W, line_at), line, font=font(40), fill="black")
-        line_at += 52
-    line_at += 28
-    for number, panel, _ in layout(page):
-        for i, line in enumerate(wrap(notes, panel.get("happens", ""), font(28), NOTES - 110)):
-            notes.text((W + (0 if i == 0 else 40), line_at), (f"{number}. " if i == 0 else "") + line, font=font(28), fill="black")
-            line_at += 40
-        line_at += 24
-    return sheet
-
-
 def side_by_side(pages, art):
     """Pages in reading order, small enough to see them all at once."""
-    w, h, top = W * 3 // 5, H * 3 // 5, 80
-    sheet = Image.new("RGB", (w * len(pages), h + top), "white")
-    for i, page in enumerate(pages):
-        x = w * (i if page.get("direction") == "ltr" else len(pages) - 1 - i)
-        sheet.paste(draw_page(page, art[i]).resize((w, h), Image.LANCZOS), (x, top))
-        ImageDraw.Draw(sheet).text((x + w / 2, top / 2 + 14), page.get("title", ""), font=font(34), fill="black", anchor="mm")
-    return sheet
+    sheets = [draw_page(page, one) for page, one in zip(pages, art)]
+    sheets = [s.resize((s.width * 3 // 5, s.height * 3 // 5), Image.LANCZOS) for s in sheets]
+    if pages[0]["direction"] == "rtl":
+        sheets.reverse()
+    whole = Image.new("RGB", (sum(s.width for s in sheets), max(s.height for s in sheets)), "white")
+    x = 0
+    for one in sheets:
+        whole.paste(one, (x, 0))
+        x += one.width
+    return whole

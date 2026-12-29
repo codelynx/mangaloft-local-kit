@@ -60,9 +60,9 @@ my-first-manga/
   AGENTS.md         where the kit is, for the agent (CLAUDE.md points to it)
   story.md          the story, the words, what you approved
   characters.json   who each character is, their fixed words and chosen drawings
-  storyboard.json   panels, poses and balloons
+  storyboard.json   panels, poses and words
   page.json         which picture goes in which panel
-  1-characters/     choices, expressions, a sheet for each character
+  1-characters/     auditions, costumes, a sheet for each character
   2-storyboard/     the storyboard
   3-panels/         the finished pictures and the page without words
   4-page/           the MangaLoft document

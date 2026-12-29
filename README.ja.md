@@ -57,9 +57,9 @@ my-first-manga/
   AGENTS.md         エージェント用の案内。キットの場所が書いてある（CLAUDE.mdも同じ）
   story.md          ストーリー、セリフ、確認が済んだ項目
   characters.json   キャラクターごとの人物像、決まった言葉、選んだ絵
-  storyboard.json   コマ割り、ポーズ、フキダシ
+  storyboard.json   コマ割り、ポーズ、セリフ
   page.json         どの絵をどのコマに入れるか
-  1-characters/     キャラクターの候補、表情、1人ずつのシート
+  1-characters/     オーディション、衣装、1人ずつのシート
   2-storyboard/     絵コンテ
   3-panels/         仕上げた絵と、セリフなしのページ
   4-page/           MangaLoftの書類

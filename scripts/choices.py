@@ -2,14 +2,26 @@
 """Put pictures side by side with letters, so the person can answer "C".
 
 kit choices 1-characters/girl-choices-1.png 1-characters/girl-a-202.png 1-characters/girl-b-202.png ...
+
+Costumes for one actor, with the picture from the audition first and without a letter:
+
+kit choices 1-characters/baker-costumes-1.png --actor 1-characters/actor-a-202.png 1-characters/baker-v1-202.png ...
 """
-import pathlib, sys
+import argparse, pathlib, sys
 from PIL import Image, ImageDraw, ImageOps
 from _page import font
 
-if len(sys.argv) < 4 or sys.argv[1].startswith("-") or len(sys.argv) > 28:
-    sys.exit(__doc__)
-target, *files = map(pathlib.Path, sys.argv[1:])
+p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+p.add_argument("target", type=pathlib.Path)
+p.add_argument("files", type=pathlib.Path, nargs="+")
+p.add_argument("--actor", type=pathlib.Path, help="the picture the others were made from")
+a = p.parse_args()
+target, files = a.target, a.files
+letters = [chr(65 + i) for i in range(len(files))]
+if len(files) > 26:
+    sys.exit("At most 26 pictures.")
+if a.actor:
+    files, letters = [a.actor, *files], ["actor", *letters]
 if target.exists():
     sys.exit(f"{target} exists. Choose another name.")
 for file in files:
@@ -24,11 +36,11 @@ sheet = Image.new("RGB", (across * (CELL + GAP) + GAP, down * (tall + HEAD + GAP
 pen = ImageDraw.Draw(sheet)
 for i, art in enumerate(arts):
     x, y = GAP + i % across * (CELL + GAP), GAP + i // across * (tall + HEAD + GAP)
-    pen.text((x + CELL / 2, y + HEAD / 2 - 6), chr(65 + i), font=font(44), fill="black", anchor="mm")
+    pen.text((x + CELL / 2, y + HEAD / 2 - 6), letters[i], font=font(44), fill="black", anchor="mm")
     art = ImageOps.contain(art, (CELL, tall), Image.LANCZOS)
     sheet.paste(art, (x + (CELL - art.width) // 2, y + HEAD))
 target.parent.mkdir(parents=True, exist_ok=True)
 sheet.save(target)
 print(target)
 for i, file in enumerate(files):
-    print(f"{chr(65 + i)}  {file}")
+    print(f"{letters[i]}  {file}")

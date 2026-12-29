@@ -38,8 +38,8 @@ If both are installed, recommend one for the story and let the person choose. If
 them download another. Write the choice in `story.md`. The commands below use Animagine. **For klein, add `--model flux-2-klein-4b` to every
 `kit check`, `kit storyboard` and `kit draw`,** read its guide, and follow these differences:
 
-- **Characters:** the full body is standing, arms down, calm, on white, in the clothes of the story. That picture is the
-  character's **reference**. Draw the feelings from it, one at a time, with `--like`.
+- **Characters:** cast an actor, then try costumes. The picked full body is standing, arms down, calm, on white. That picture is the
+  character's **reference**. Draw the other views and the feelings from it, one at a time, with `--like`.
 - **Storyboard:** write each `draw` as a sentence, with the characters' fixed words in it. Don't use their pictures here: the
   reference's standing pose comes along and spoils poses such as a bow.
 - **Panels:** finish each approved sketch with `--like`: the sketch first, then the characters in it, also when there are two. No
@@ -99,41 +99,57 @@ right or right to left; which model, if there are two. The paper size can wait f
 
 **Purpose:** settle who each character is and how they look, so the storyboard can show the real people.
 
-Finish **one character at a time**, the main one first. If the person brings a design, use it and start at 4.
+Finish **one character at a time**, the main one first: choose, make the sheet, get the approval, then the next. If the person brings
+a design, use it and start at the sheet.
 
-1. **Offer real choices.** Show about six designs for this one character; fewer for a small part. Invent them for this story: what
-   kinds of people could play this role, and how would each change it? Make them differ in who they are, and let that show in the
-   face, eyes, hair and build. Another seed of the same description is not another choice.
-   - **Calm faces only,** the whole head and shoulders with space around them, on white. Show personality in the design, not in a passing expression: a frown,
-     sweat or tears on the picked face come back in every picture after it. With Animagine, add `--avoid "frown, angry, furrowed brow"`.
-   - **Decide skin, hair and clothes now,** and put them in the words before you draw. With Animagine, a word added after the pick can
-     change the face.
-   - **One drawing style for the whole cast,** the same style words in every prompt. It is hard to change later.
-   - **Big, simple marks,** two or three (hair shape, one plain piece of clothing). No badges, buckles, patterns or small
-     accessories: the model can't repeat them. If the person wants one, say so before drawing.
+**With klein, cast an actor first,** as for a film. A face is easier to judge without a costume, and the actor can become anybody:
 
-         kit choices 1-characters/girl-choices-1.png 1-characters/girl-a-202.png 1-characters/girl-b-202.png ...
+1. **Audition.** Draw about six actors: really different people in age, face, hair and build, who could play many parts. All wear the
+   same plain white T-shirt, with no role and no props. The person picks one, or asks for another shuffle.
 
-2. **Look at all of them together before you show them.** If two could be mistaken for each other, or a choice wouldn't matter to
-   the story, replace it. Redraw a design once if it came out wrong; if it is still wrong, change the idea. A redraw
-   needs a new name (`girl-b2`), because pictures are never overwritten. Keep what the story or
-   the person has already decided.
-3. **The person picks** by letter, mixes ("B's hair, F's eyes") or asks for new ones. Say in one line who each one is, and which
-   you recommend.
-4. **Draw what the story needs** of the picked one: the feelings in its panel list, and no more. If the storyboard needs another later,
-   add it then. Write the design as fixed words in `characters.json` and use
-   them unchanged in every prompt. How to keep the face depends on the model:
-   - **Animagine** keeps it by the same seed, size and words: change only the feeling. Another size or framing is another drawing,
-     so a full body shows the same design but not quite the same face. Draw one only if a panel needs it, and put words for trousers and
-     shoes in that prompt alone; in a close-up they can change the face.
-   - **klein** draws it from the picture: first the full body from the picked face, then each feeling from the full body.
-5. **Make the sheet** and ask for approval:
+       kit choices 1-characters/baker-audition-1.png 1-characters/actor-a-202.png 1-characters/actor-b-202.png ...
 
-         kit sheet characters.json 1-characters/girl-sheet-1.png Girl
+2. **Costume.** From the actor's picture, draw about four versions of the character: other outfits, another age, whatever the part
+   could be. Full body, `--size tall`, so that the hat, the trousers and the shoes are chosen too. Say which you recommend and why. The person picks,
+   mixes, or goes round again.
 
-**For the next character, start again from their role.** Design them to stand apart from the characters already chosen, and don't
+       kit choices 1-characters/baker-costumes-1.png --actor 1-characters/actor-a-202.png 1-characters/baker-v1-202.png ...
+
+**With Animagine, choose the finished design at once,** because a word added after the pick can change the face. Draw about six designs for
+this character: what kinds of people could play this role, and how would each change the story? Put skin, hair and clothes in the
+words before you draw, and add `--avoid "frown, angry, furrowed brow"`.
+
+For every set of choices:
+
+- **Real choices.** They differ in who they are, and it shows in the face, eyes, hair and build. Another seed of the same description
+  is not another choice. Don't use a fixed list of types.
+- **Calm faces only,** the whole head, hat too, with space around it, on white. A frown, sweat or tears on the picked face come back
+  in every picture after it.
+- **One drawing style for the whole cast,** the same style words in every prompt. It is hard to change later.
+- **Big, simple marks,** two or three (hair shape, one plain piece of clothing). No badges, buckles, patterns or small
+  accessories: the model can't repeat them. If the person wants one, say so before drawing.
+- **Look at all of them together before you show them.** If two could be mistaken for each other, replace one. Redraw a wrong one once; if
+  it is still wrong, change the idea. A redraw needs a new name (`girl-b2`), because pictures are never overwritten. Keep what the
+  story or the person has already decided.
+- Say in one line who each one is, and which you recommend. The person can mix: "B's hair, F's eyes".
+
+**The sheet.** Write the design as fixed words in `characters.json`
+and use them unchanged in every prompt.
+
+- **klein:** every character with a name gets the same sheet, however small the part: front, side and back, standing, and about three feelings, the ones in the story's panel list first. Each is drawn from the picked full body;
+  the guide has the words that work.
+- **Animagine** keeps a face by the same seed, size and words: change only the feeling. Another size or framing is another drawing,
+  so a full body shows the same design but not quite the same face. Draw one only if a panel needs it, and put words for trousers and
+  shoes in that prompt alone; in a close-up they can change the face.
+
+      kit sheet characters.json 1-characters/girl-sheet-1.png Girl
+
+If the storyboard needs another feeling later, add it then. If the page is black and white, make everything pure gray with `kit gray` before you show it, and use
+the gray copies from then on.
+
+**For the next character, start again from their role.** Choose people who stand apart from the characters already chosen, and don't
 reuse the kinds of people you offered before, picked or not. When all are approved, show everybody together (`kit sheet` without a
-name): could a reader mix up any two?
+name): could a reader mix up any two? The sheet draws everybody at one height, so write in `story.md` who is taller.
 
 Draw animals once per feeling, alone: on white, or, with Animagine, on green (`(green background:1.3)`) if they are white themselves.
 
@@ -154,14 +170,20 @@ Fill in `storyboard.json` from `story.md`, with the reading direction (its setti
 It takes about a minute a panel the first time, so tell the person first. Later pages redraw only the panels you changed. **Show the person sketched
 pages only.** The guide shapes in `storyboard.json` are for the model; don't show them or talk about them.
 
+The page shows clean sketches, with what happens and who says what in the notes beside them. There are no balloons yet; they come in
+MangaLoft. Ask for empty space in the picture where the words will go.
+
 Look at the whole first: does the story read from start to end, is anything missing or repeated, does the space given to
 each moment match its weight? Then the parts: is everybody introduced, is the cause of each change visible, does everything the
-story needs appear, is there room for the words in reading order? Move words and tails
-off the faces; that takes a second. Fix what fails before you show it.
+story needs appear, is there room for the words in reading order? Say in the
+prompt how tall people are beside each other, and close the eyes of somebody who bows, or they seem to look at something. Fix what fails before you show it.
 
 Show it, say in one or two sentences what you were trying to do, and ask what to change. Change the structure first (add, drop,
-merge or reorder panels), then the sizes, then the poses. With klein, the finished panel keeps the sketch's poses, framing and
-people, so redraw a sketch whose pose, distance or clothes are wrong. Small differences in the faces don't matter yet.
+merge or reorder panels), then the sizes, then the poses. **With klein, the finished panel copies the sketch:** pose, framing, people, things and also the
+expression. Get them right here, where a try costs one minute, not three. Small differences in the faces don't matter yet.
+
+You can correct a sketch yourself, for example by painting a rough shape or pasting a part from the sheet. Give the corrected picture
+to its panel as `"sketch"`.
 
 When there is a real choice, show versions together instead of describing them. A story of several pages is shown the same
 way, all pages in order, and approved as a whole:
@@ -179,7 +201,8 @@ Don't skip the check.
 
 What the person approved in the storyboard is what they get: who, how close, which pose, looking where.
 
-- **klein** finishes the sketch itself (its guide, "From the sketch to the panel"). Draw one, and a second only if it is wrong.
+- **klein** finishes the sketch itself (its guide, "From the sketch to the panel"). Draw one, and a second only if it is wrong. For
+  one small mistake, correct that spot and leave the rest: a redraw makes new mistakes elsewhere.
 - **Animagine** can't look at the sketch. Describe what it shows, draw two versions and pick. To keep a face, room and pose, keep the
   seed and size and change one or two words. Draw small characters and animals alone, then cut them out:
 
@@ -224,10 +247,15 @@ reading direction are in `story.md`), panels, one picture layer and one letterin
 - A new document has six pages. Move the extra ones to Trash **from the last page backwards**.
 - Crop each picture to its panel's shape first with `kit crop`; it also keeps the file under 700 KB.
 - A redrawn panel is one picture. Keep a character on its own layer only if the person wants to move it later.
-- Add surprise marks and sound effects in MangaLoft, not in the picture.
-- Balloons go near the speaker with a short tail, and never over a face.
+- Add surprise marks and sound effects in MangaLoft, not in the picture. For a big sound in a narrow space, type is too wide: draw the
+  letters as shapes with `draw`, tall and jagged, and group them. They can be moved and resized, but not retyped.
+- Balloons go near the speaker with a short tail, and never over a face or the thing the panel is about. A tail starts from the middle of
+  the balloon and may cross a head; give `add_tail` a `head` point nearer the speaker's side.
+- Two lines in a small balloon look loose: try `linePitch` 0.85 to 0.95.
 - Give ordinary speech `maxFontSize` 12 yourself: MangaLoft 1.3 goes up to 32 without it. Go larger only for shouting.
 
 Render the page and every panel up close. Check: can it be followed; one hairstyle per person; the reading order;
 spelling; the smallest words; nothing important cut off. Tell the person plainly what is wrong, what you fixed, and
-what the model can't do. Then let them edit it: everything is still movable.
+what the model can't do. Then let them edit it: everything is still movable. A picture of the page:
+
+    kit mangaloft call render_page '{"documentId": "...", "index": 0}' --save 4-page/my-story.png

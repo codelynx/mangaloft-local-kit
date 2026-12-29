@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make a character sheet: the first picture large, the others beside it, and one line about who this is.
+"""Make a character sheet: the standing views side by side, the feelings beside them, and one line about who this is.
 
 kit sheet characters.json 1-characters/girl-sheet-1.png Girl     one character
 kit sheet characters.json 1-characters/everybody-1.png           everybody, one below the other
@@ -7,8 +7,11 @@ kit sheet characters.json 1-characters/everybody-1.png           everybody, one 
 characters.json (paths are relative to it):
 [{"name": "Girl", "who": "sprinter: quick, blunt, hates asking for help",
   "words": "the fixed words for every prompt; not shown",
-  "pictures": [{"image": "1-characters/girl-body-202.png", "label": "full body"},
+  "pictures": [{"image": "1-characters/girl-body-202.png", "label": "front"},
+               {"image": "1-characters/girl-side-202.png", "label": "side"},
                {"image": "1-characters/girl-moved-202.png", "label": "moved"}]}]
+
+The first picture and all tall ones are standing views, drawn at one height; the others are feelings.
 
 "colors": {"kimono": "#c0392b"} is optional and adds color samples, useful on a page in color.
 """
@@ -30,16 +33,30 @@ if len(sys.argv) == 4:
 GAP, HEAD, NOTE, TALL = 40, 130, 50, 1100
 
 
+def standing(picture):
+    """At full height, without most of the empty white at the sides."""
+    picture = ImageOps.contain(picture, (TALL, TALL), Image.LANCZOS)
+    inked = picture.convert("L").point(lambda v: 255 if v < 225 else 0).getbbox()
+    if inked:
+        picture = picture.crop((max(0, inked[0] - 40), 0, min(picture.width, inked[2] + 40), picture.height))
+    return picture
+
+
 def one(person):
     if not person["pictures"]:
         sys.exit(f"{person['name']} has no pictures yet.")
-    art = [ImageOps.exif_transpose(Image.open(source.parent / p["image"])).convert("RGB") for p in person["pictures"]]
-    labels = [p.get("label", "") for p in person["pictures"]]
-    large = ImageOps.contain(art[0], (TALL, TALL), Image.LANCZOS)
-    small, across = (TALL - NOTE - 10) // 2, 2 if len(art) <= 5 else 3
-    down, beside = -(-(len(art) - 1) // across), min(across, len(art) - 1)
+    large, faces = [], []
+    for i, p in enumerate(person["pictures"]):
+        art = ImageOps.exif_transpose(Image.open(source.parent / p["image"])).convert("RGB")
+        if i == 0 or art.height > art.width * 1.2:
+            large.append((standing(art), p.get("label", "")))
+        else:
+            faces.append((art, p.get("label", "")))
+    small, across = (TALL - NOTE - 10) // 2, 2 if len(faces) <= 4 else 3
+    down, beside = -(-len(faces) // across), min(across, len(faces))
     height = max(TALL, down * (small + NOTE + 10) - NOTE - 10)
-    sheet = Image.new("RGB", (max(1500, GAP + large.width + beside * (small + GAP) + GAP), HEAD + height + NOTE + GAP), "white")
+    wide = GAP + sum(art.width + GAP for art, _ in large)
+    sheet = Image.new("RGB", (max(1500, wide + beside * (small + GAP)), HEAD + height + NOTE + GAP), "white")
     pen = ImageDraw.Draw(sheet)
 
     def show(picture, label, x, y, w, h):
@@ -58,11 +75,13 @@ def one(person):
         pen.text((x, 26), label, font=font(26), fill="black", anchor="lm")
         pen.rectangle((x - 46, 8, x - 10, 44), fill=color, outline="#888888", width=2)
         x -= 80
-    show(large, labels[0], GAP, HEAD, large.width, TALL)
-    for i in range(1, len(art)):
-        column, row = (i - 1) % across, (i - 1) // across
-        show(ImageOps.contain(art[i], (small, small), Image.LANCZOS), labels[i],
-             2 * GAP + large.width + column * (small + GAP), HEAD + row * (small + NOTE + 10), small, small)
+    x = GAP
+    for art, label in large:
+        show(art, label, x, HEAD, art.width, TALL)
+        x += art.width + GAP
+    for i, (art, label) in enumerate(faces):
+        show(ImageOps.contain(art, (small, small), Image.LANCZOS), label,
+             wide + i % across * (small + GAP), HEAD + i // across * (small + NOTE + 10), small, small)
     return sheet
 
 

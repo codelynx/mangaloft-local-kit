@@ -1,6 +1,6 @@
-"""Shared by rough.py, storyboard.py, choices.py and sheet.py: where the panels go, and how words are drawn."""
+"""Shared by rough.py, storyboard.py, choices.py and sheet.py: where the panels go, and the letters."""
 import pathlib
-from PIL import Image, ImageDraw, ImageFont
+from PIL import ImageFont
 
 W, H, MARGIN, GAP = 1400, 1980, 70, 24
 FONTS = ["/System/Library/Fonts/ヒラギノ角ゴシック W5.ttc", "/System/Library/Fonts/Hiragino Sans GB.ttc",
@@ -36,27 +36,10 @@ def wrap(pen, text, face, width):
     lines = []
     for part in text.split("\n"):
         line = ""
-        for word in (part.replace(" ", " \0").split("\0") if part.isascii() else part):
+        for word in (part if any(letter > "\u2e80" for letter in part) else part.replace(" ", " \0").split("\0")):
             if line and word not in "、。！？!?」）" and pen.textlength(line + word, font=face) > width:
                 lines.append(line)
                 line = ""
             line += word
         lines.append(line)
     return lines
-
-
-def upright(text, size, ink="black", edge=0):
-    """Japanese words set from top to bottom; a new line starts a new column to the left."""
-    face, columns = font(size), text.replace("!?", "⁉").replace("！？", "⁉").replace("!!", "‼").split("\n")
-    step = round(size * 1.08)
-    sheet = Image.new("RGBA", (round(len(columns) * size * 1.25), max(map(len, columns)) * step), (0, 0, 0, 0))
-    for c, column in enumerate(columns):
-        x = round(sheet.width - (c + 1) * size * 1.25 + size * 0.125)
-        for r, letter in enumerate(column):
-            cell = Image.new("RGBA", (step, step), (0, 0, 0, 0))
-            shift = size * 0.12 if letter in "っゃゅょぁぃぅぇぉッャュョァィゥェォ" else size * 0.55 if letter in "、。" else 0
-            ImageDraw.Draw(cell).text((step / 2 + shift, step / 2 - shift), letter, font=face, fill=ink, anchor="mm", stroke_width=edge, stroke_fill="white")
-            if letter in "ー…‥〜～—（）「」":
-                cell = cell.rotate(-90)
-            sheet.alpha_composite(cell, (max(0, min(x, sheet.width - step)), r * step))
-    return sheet

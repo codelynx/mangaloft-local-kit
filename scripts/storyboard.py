@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sketch the storyboard with the image model: a whole page of rough pencil panels, with the words on top.
+"""Sketch the storyboard with the image model: a whole page of rough pencil panels, with the words in the notes beside it.
 
 kit storyboard storyboard.json 2-storyboard/storyboard-1.png
 
@@ -7,7 +7,7 @@ Compare versions, or see a story's pages together, side by side in reading order
 
 kit storyboard a.json b.json 2-storyboard/compare-1.png
 
-A new panel takes about a minute. Panels that didn't change are reused, so moving words, resizing a little or changing the
+A new panel takes about a minute. Panels that didn't change are reused, so new words, resizing a little or changing the
 order takes a second. Sketches are kept in the folder "sketches" beside the page.
 
 storyboard.json: "direction" is ltr or rtl. Rows and panels are in READING order; templates/project has an example.
@@ -15,8 +15,10 @@ rows      height: how tall the row is beside the others; a panel's width: how wi
 draw      the panel's prompt: who, how close, the pose, the feeling, the place. No colors or style
 seed      another number gives another sketch of the same panel
 happens   one line about what the reader sees, shown beside the page
-say       text (a new line starts a new column in Japanese), x and y: the middle, by: the speaker, who must be in "who"
-sound     text, x, y, size: 1 is normal
+sketch    a picture to use as this panel's sketch instead of drawing one, such as a sketch you corrected. The path is
+          relative to this file; "draw" isn't needed then
+say       text, and by: who says it. Shown in the notes; the balloons come later, in MangaLoft
+sound     text
 
 A hidden guide, never shown, puts people and things in their places. Sizes and places are fractions of the panel:
 cast      kind: person or animal; color; for a person hair; for an animal ears: pointed, long or round
@@ -29,7 +31,7 @@ strength  how freely the model leaves the guide: 0.8 follows it closely, 1 ignor
 """
 import argparse, hashlib, json, pathlib, subprocess, sys
 from PIL import Image, ImageOps
-from _board import picture, side_by_side, with_notes
+from _board import draw_page, picture, side_by_side
 from _page import layout
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -55,7 +57,11 @@ if len({page["direction"] for page in pages}) > 1:
     sys.exit("These pages read in different directions.")
 for source, page in zip(sources, pages):
     for number, panel, _ in layout(page):
-        if not panel.get("draw"):
+        if panel.get("sketch"):
+            panel["sketch"] = source.parent / panel["sketch"]
+            if not panel["sketch"].is_file():
+                sys.exit(f"Panel {number} of {source}: {panel['sketch']} isn't there.")
+        elif not panel.get("draw"):
             sys.exit(f'Panel {number} of {source} has no "draw".')
         if not 0 < panel.get("strength", style["strength"]) <= 1:
             sys.exit(f"Panel {number} of {source}: strength must be more than 0 and at most 1.")
@@ -66,8 +72,11 @@ used = []
 
 
 def sketch(page, number, panel, w, h):
+    if panel.get("sketch"):
+        used.append((number, panel["sketch"]))
+        return ImageOps.grayscale(Image.open(panel["sketch"]))
     size = min(sizes, key=lambda s: abs(s[0] / s[1] - w / h))
-    guide = ImageOps.grayscale(ImageOps.fit(picture(panel, page["cast"], w, h, words=False), size))
+    guide = ImageOps.grayscale(ImageOps.fit(picture(panel, page["cast"], w, h), size))
     strength, seed = panel.get("strength", style["strength"]), panel.get("seed", 202)
     # Words and small changes of size aren't in the recipe, so they never cost a new sketch.
     shapes = [panel.get(k) for k in ("back", "who", "things")] + [page["cast"]] if strength < 1 else []
@@ -90,7 +99,7 @@ def sketch(page, number, panel, w, h):
 
 
 art = [[sketch(page, number, panel, w, h) for number, panel, (_, _, w, h) in layout(page)] for page in pages]
-(with_notes(pages[0], art[0]) if len(pages) == 1 else side_by_side(pages, art)).save(target)
+(draw_page(pages[0], art[0]) if len(pages) == 1 else side_by_side(pages, art)).save(target)
 print(target)
 for number, file in used:
     print(f"panel {number}: {file}")

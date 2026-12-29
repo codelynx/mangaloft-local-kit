@@ -24,7 +24,10 @@ blacks and screentone. Color too. Backgrounds. Changing a picture it already dre
 | The reference's pose comes along: a hand at the chin stays there | Use a plain reference: standing, arms down, calm face, white background |
 | Its expression comes along too: angry eyebrows and sweat stayed even in the happy pictures | Offer the first faces calm; asking for a calm face afterwards helped only partly |
 | A whole character sheet at once goes wrong: missing views, stray shoes | Draw each view and feeling alone, then `kit sheet` |
-| Back views: the head turns, the jacket doesn't | Keep them small or far away, or avoid them |
+| Back views from the front picture: the head turns, the jacket doesn't | Draw the side view first, then the back view from the side view (below) |
+| Three-quarter views: only the head turns, or it becomes a side view. Three tries, three failures | Leave it off the sheet. In a panel, the sketch sets the pose |
+| Making somebody younger goes only part of the way: 65 asked to be 35 looked 45. Older worked: 30 to 70 | Describe the new skin and hair, and keep fewer words about the old face |
+| "No color" still leaves a little color | `kit gray` |
 | "Manga panel" gives drawn frames, or two panels in one | Say `illustration`. The kit adds "no frame, no border" |
 | Feelings come out mild | Describe the face: `very narrow half-closed eyes, one eyebrow raised high, crooked frown` |
 | Miscounts: a cup too many, both hands on the hips | Draw two, pick one, or fix it (below) |
@@ -35,11 +38,28 @@ blacks and screentone. Color too. Backgrounds. Changing a picture it already dre
 
     kit draw --model flux-2-klein-4b --like 1-characters/nao-202.png --out 3-panels --name p4 --size panel --prompt "..." --seeds 202 505
 
-- With several pictures, the prompt calls them `image 1`, `image 2`, in the order given. Up to 4; we tried 2.
+- With several pictures, the prompt calls them `image 1`, `image 2`, in the order given. Up to 4; we tried 4, a sketch and three people.
 - Say what to keep: `Keep her face, black bob, cap, scarf and jacket as in the reference.`
 - Always use the approved pictures, not the last panel, or small mistakes add up. For a close-up with a strong feeling, the approved
   picture of that feeling works better than the calm full body.
 - There is no `--avoid`. Say what you want, not what you don't.
+
+## An actor, a costume, a sheet
+
+The audition, from words, `--size square`: `A short plump woman of about 65, round face, soft double chin, small button nose, short wavy
+dark grey hair. Wearing a plain white crew-neck T-shirt. Calm neutral face, mouth closed, looking at the viewer. Head and shoulders portrait, the whole
+head visible with space around it, plain white background.` Then the style.
+
+The costume, from the actor's picture, `--size tall`: `The same woman from the reference image, now dressed as ...`, the clothes from hat to shoes, `Full body from
+head to shoes, standing straight, facing the viewer. Both arms hang down at her sides, empty hands. The whole figure is visible with space above
+and below. Keep her round face, soft double chin, small nose and thin eyebrows exactly as in the reference.`
+
+- **Side,** from the front picture: `seen exactly from the side, in full profile facing left: only one eye, one ear and one arm are visible, her nose
+  and chin point to the left, and both shoes point to the left.`
+- **Back,** from the **side** picture: `Rear view of the same girl, who has turned her back to us and is facing the far wall. We see the back of her head,
+  the back of her jacket, and the backs of her shoes with their heels nearest to us, the toes pointing away and hidden. No face, no buttons.`
+
+Six actors took 3 minutes, a costume or a view about 70 seconds.
 
 ## From the sketch to the panel
 
@@ -52,7 +72,10 @@ The approved storyboard sketch is `image 1`, then everybody in it. `kit storyboa
 - After that, describe the place and the light, then name everybody's hair and clothes again (`Keep his face, short messy black hair and
   plain black school uniform as in image 2`), then the style.
 - The sketch wins over the character pictures. If it shows the wrong clothes or distance, fix the sketch, not the panel.
-- Without the sketch, a deep bow failed four times. With it, it came out at once. About three minutes a picture with two people.
+- It wins over your words too. A calm face in the sketch stayed calm although the prompt said `very surprised`, and pencil shading stayed
+  although it said `no pencil lines`. Put the expression into the sketch: a round eye and an open mouth painted in roughly were enough.
+- Without the sketch, a deep bow failed four times. With it, it came out at once. About three minutes a picture with two
+  people, four with three.
 
 ## Writing prompts
 
