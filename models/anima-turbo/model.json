@@ -1,0 +1,26 @@
+{
+  "name": "Anima Turbo 1.2",
+  "files": [
+    {"node": "UNETLoader", "input": "unet_name", "file": "anima-turbo-v1.2.safetensors"},
+    {"node": "CLIPLoader", "input": "clip_name", "file": "qwen_3_06b_base.safetensors"},
+    {"node": "VAELoader", "input": "vae_name", "file": "qwen_image_vae.safetensors"}
+  ],
+  "steps": 10,
+  "cfg": 1.0,
+  "sampler": "er_sde",
+  "scheduler": "simple",
+  "add": ", masterpiece, best quality, score_7, safe",
+  "sketch": {
+    "add": ", (monochrome:1.4), (greyscale:1.4), sketch, rough sketch, pencil sketch, traditional media, simple shading",
+    "avoid": "",
+    "steps": 10,
+    "strength": 0.9
+  },
+  "sizes": {
+    "square": [1024, 1024],
+    "panel": [1216, 832],
+    "wide": [1344, 768],
+    "strip": [1536, 640],
+    "tall": [832, 1216]
+  }
+}

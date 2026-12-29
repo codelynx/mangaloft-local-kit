@@ -7,7 +7,7 @@ import argparse, json, pathlib, platform, shutil, subprocess, sys, urllib.reques
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-p.add_argument("--model", default="animagine-xl-4.0", help="a folder name in models/")
+p.add_argument("--model", help="a folder name in models/: check this one only, and name its missing files")
 p.add_argument("--server", default="http://127.0.0.1:8188", help="ComfyUI's address")
 a = p.parse_args()
 missing = 0
@@ -37,11 +37,24 @@ else:
 try:
     version = ask(a.server + "/api/system_stats")["system"].get("comfyui_version", "unknown version")
     report(True, "ComfyUI", f"{version} at {a.server}")
-    model = json.loads((ROOT / "models" / a.model / "model.json").read_text())
-    for need in model.get("files") or [{"node": "CheckpointLoaderSimple", "input": "ckpt_name", "file": model["checkpoint"]}]:
-        found = ask(f"{a.server}/api/object_info/{need['node']}")[need["node"]]["input"]["required"][need["input"]]
-        names = found[0] if isinstance(found[0], list) else found[1].get("options", [])
-        report(need["file"] in names, "Image model", need["file"] if need["file"] in names else f"ComfyUI doesn't see {need['file']}; see INSTALL.md, step 3")
+    found, folders = [], [a.model] if a.model else sorted(x.name for x in (ROOT / "models").iterdir() if (x / "model.json").is_file() and x.name[0] != "_")
+    for folder in folders:
+        model, absent = json.loads((ROOT / "models" / folder / "model.json").read_text()), []
+        for need in model.get("files") or [{"node": "CheckpointLoaderSimple", "input": "ckpt_name", "file": model["checkpoint"]}]:
+            known = ask(f"{a.server}/api/object_info/{need['node']}")[need["node"]]["input"]["required"][need["input"]]
+            names = known[0] if isinstance(known[0], list) else known[1].get("options", [])
+            absent += [need["file"]] * (need["file"] not in names)
+        if not absent:
+            found.append(folder)
+            report(True, "Image model", f"{model['name']}, --model {folder}")
+        elif a.model:
+            report(False, "Image model", f"ComfyUI doesn't see {', '.join(absent)}; see INSTALL.md, step 3")
+        else:
+            print(f"-        Image model: {model['name']} isn't installed")
+    if not found and not a.model:
+        report(False, "Image model", "install at least one; see INSTALL.md, step 3")
+    if len(found) > 1:
+        print(f"         {len(found)} models are ready: let the person choose one for this manga.")
 except OSError:
     report(False, "ComfyUI", f"no answer at {a.server}; start it (INSTALL.md, step 2)")
 answer = subprocess.run([sys.executable, str(ROOT / "scripts/mangaloft.py"), "call", "list_documents"], capture_output=True, text=True)

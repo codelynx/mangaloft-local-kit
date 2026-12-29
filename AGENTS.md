@@ -29,12 +29,14 @@ scipy); a new environment for each script can hang for minutes on a Mac.
 
 ## Which model
 
-| | Animagine XL 4.0, the default | FLUX.2 klein 4B |
-|---|---|---|
-| Choose it for | light, magic, mood; one character, or one and an animal | the same people in the same clothes; two people talking |
-| It reads | tags | sentences, and pictures of the characters |
+| | Animagine XL 4.0, the default | FLUX.2 klein 4B | Anima Turbo |
+|---|---|---|---|
+| Choose it for | light, magic, mood; one character, or one and an animal | the same people in the same clothes; two people talking | black and white ink, action, two different people |
+| It reads | tags | sentences, and pictures of the characters | tags and sentences |
+| Its licence | see its guide | see its guide | **non-commercial use of the model only;** say so before they choose |
 
-If both are installed, recommend one for the story and let the person choose. If the person has only one, use that; don't make
+`kit check` lists the models that are installed. If there are two or more, recommend one for the story and **ask the person which to use, as a question
+they can't miss**. If the person has only one, use that; don't make
 them download another. Write the choice in `story.md`. The commands below use Animagine. **For klein, add `--model flux-2-klein-4b` to every
 `kit check`, `kit storyboard` and `kit draw`,** read its guide, and follow these differences:
 
@@ -44,6 +46,9 @@ them download another. Write the choice in `story.md`. The commands below use An
   reference's standing pose comes along and spoils poses such as a bow.
 - **Panels:** finish each approved sketch with `--like`: the sketch first, then the characters in it, also when there are two. No
   cutting out and pasting. The guide has the prompt.
+
+**For Anima, add `--model anima-turbo`** and read its guide. Alone, it works like Animagine: finished designs at once, fixed words, no
+pictures of the characters, and no `--avoid`; ask for a calm face in the prompt instead. Together with klein, it can draw the action panels and klein puts the right people in.
 
 ## The steps
 
@@ -93,7 +98,7 @@ If the person has no story yet, offer three that suit the model (its guide says 
 Write the story in `story.md`, one line per panel: who is in it, what they feel and what we see.
 
 **Ask these together with the story,** because every later step needs them, and recommend an answer: color or black and white; left to
-right or right to left; which model, if there are two. The paper size can wait for step 5.
+right or right to left; which model, if there are two or more. The paper size can wait for step 5.
 
 ## 2. Characters
 
@@ -115,9 +120,9 @@ a design, use it and start at the sheet.
 
        kit choices 1-characters/baker-costumes-1.png --actor 1-characters/actor-a-202.png 1-characters/baker-v1-202.png ...
 
-**With Animagine, choose the finished design at once,** because a word added after the pick can change the face. Draw about six designs for
+**With Animagine or Anima, choose the finished design at once,** because a word added after the pick can change the face. Draw about six designs for
 this character: what kinds of people could play this role, and how would each change the story? Put skin, hair and clothes in the
-words before you draw, and add `--avoid "frown, angry, furrowed brow"`.
+words before you draw, and with Animagine add `--avoid "frown, angry, furrowed brow"`.
 
 For every set of choices:
 
@@ -203,6 +208,7 @@ What the person approved in the storyboard is what they get: who, how close, whi
 
 - **klein** finishes the sketch itself (its guide, "From the sketch to the panel"). Draw one, and a second only if it is wrong. For
   one small mistake, correct that spot and leave the rest: a redraw makes new mistakes elsewhere.
+- **Anima** can ink its own sketch, or draw an action scene that klein then corrects (its guide has both).
 - **Animagine** can't look at the sketch. Describe what it shows, draw two versions and pick. To keep a face, room and pose, keep the
   seed and size and change one or two words. Draw small characters and animals alone, then cut them out:
 

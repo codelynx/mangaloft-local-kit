@@ -21,6 +21,7 @@
 | [ComfyUI](https://github.com/comfyanonymous/ComfyUI) | 0.34.0、0.50.0 |
 | 画像生成モデル | [Animagine XL 4.0](https://huggingface.co/cagliostrolab/animagine-xl-4.0)の「opt」ファイル（6.9 GB） |
 | 任意：キャラクターの顔と服を保てる[FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) | さらに16 GB。[INSTALL.ja.md](INSTALL.ja.md)を参照。M4 Proのみで確認 |
+| 任意：白黒のペン画が得意で速い[Anima Turbo](https://huggingface.co/circlestone-labs/Anima)。**モデルの利用は非商用に限られます** | さらに5.6 GB。[INSTALL.ja.md](INSTALL.ja.md)を参照。M4 Proのみで確認 |
 | MangaLoft（Mac版） | 1.4.0。設定でAIエージェントの接続を許可しておきます |
 | [uv](https://docs.astral.sh/uv/)とPython 3 | スクリプトの実行に使います |
 | AIエージェント | ファイルを読み、コマンドを実行できるもの。試したものは[HARNESSES.md](HARNESSES.md)（英語）にあります |

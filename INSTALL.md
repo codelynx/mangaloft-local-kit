@@ -80,6 +80,19 @@ draw the same person again ([its guide](models/flux-2-klein-4b/GUIDE.md)). It ne
 
 Check each one with `shasum -a 256`, restart ComfyUI, then run `./kit check --model flux-2-klein-4b`.
 
+### Optional: a fast model for black and white ink
+
+[Anima Turbo](https://huggingface.co/circlestone-labs/Anima) draws strong black and white manga in half the time ([its guide](models/anima-turbo/GUIDE.md)).
+**Read its licence first: the model is for non-commercial use only,** although the pictures you make may be sold. It needs 5.6 GB, in three files:
+
+| File | Size | From | Into `~/ComfyUI/models/` | SHA-256 starts with |
+|---|---|---|---|---|
+| `anima-turbo-v1.2.safetensors` | 4.18 GB | [the model's page](https://huggingface.co/circlestone-labs/Anima/tree/main/split_files/diffusion_models) | `diffusion_models` | `61399914175858db` |
+| `qwen_3_06b_base.safetensors` | 1.19 GB | [the model's page](https://huggingface.co/circlestone-labs/Anima/tree/main/split_files/text_encoders) | `text_encoders` | `cd2a512003e2f9f3` |
+| `qwen_image_vae.safetensors` | 0.25 GB | [the model's page](https://huggingface.co/circlestone-labs/Anima/tree/main/split_files/vae) | `vae` | `a70580f0213e6796` |
+
+Check each one with `shasum -a 256`, restart ComfyUI, then run `./kit check --model anima-turbo`.
+
 ## 4. MangaLoft
 
 Get [MangaLoft](https://mangaloft.org) for Mac, open it, and switch on AI agent access in its Settings.

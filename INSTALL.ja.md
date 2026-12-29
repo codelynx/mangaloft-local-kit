@@ -69,6 +69,18 @@ Appleシリコン（M1以降）を搭載したMacが対象です。空き容量�
 
 それぞれ`shasum -a 256`で確認し、ComfyUIを再起動してから`./kit check --model flux-2-klein-4b`を実行します。
 
+### 任意：白黒のペン画が得意な、速いモデル
+
+[Anima Turbo](https://huggingface.co/circlestone-labs/Anima)は、線の強い白黒の漫画を、Animagineの約半分の時間で描けます（[ガイド](models/anima-turbo/GUIDE.md)は英語）。**先にライセンスを確認してください。モデルを使えるのは非商用の目的に限られます。** 描いた絵は販売もできるとされています。ファイルは3つで、空き容量が5.6 GB必要です。
+
+| ファイル | サイズ | 入手先 | 保存先（`~/ComfyUI/models/`の中） | SHA-256の先頭 |
+|---|---|---|---|---|
+| `anima-turbo-v1.2.safetensors` | 4.18 GB | [モデルのページ](https://huggingface.co/circlestone-labs/Anima/tree/main/split_files/diffusion_models) | `diffusion_models` | `61399914175858db` |
+| `qwen_3_06b_base.safetensors` | 1.19 GB | [モデルのページ](https://huggingface.co/circlestone-labs/Anima/tree/main/split_files/text_encoders) | `text_encoders` | `cd2a512003e2f9f3` |
+| `qwen_image_vae.safetensors` | 0.25 GB | [モデルのページ](https://huggingface.co/circlestone-labs/Anima/tree/main/split_files/vae) | `vae` | `a70580f0213e6796` |
+
+それぞれ`shasum -a 256`で確認し、ComfyUIを再起動してから`./kit check --model anima-turbo`を実行します。
+
 ## 4. MangaLoft
 
 Mac版の[MangaLoft](https://mangaloft.org)を入れて開き、設定でAIエージェントの接続を許可します。

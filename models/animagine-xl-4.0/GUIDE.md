@@ -20,6 +20,7 @@ Faces and expressions, hair, costumes, night and candlelight, rooms full of thin
 | Hair is the wrong color | Draw it again. Don't paint over it: it turns into a flat black shape |
 | An animal with human hair becomes a girl and some cats | Ask for simpler things, draw several, pick |
 | Hands holding small things | Hide them, crop them, or choose another pose |
+| Color leaks into black and white: tinted skin, colored eyes | `(monochrome:1.4), (greyscale:1.4)`, no eye color, and `--avoid "colored, color, spot color, partially colored"`. Then `kit gray` |
 | Words in the picture | Always add words in MangaLoft |
 
 ## Writing prompts
