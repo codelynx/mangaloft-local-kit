@@ -1,53 +1,77 @@
 #!/usr/bin/env python3
-"""Put a character on one sheet: the chosen face, the other expressions, the colors and the fixed words.
+"""Make a character sheet: the first picture large, the others beside it, and one line about who this is.
 
-kit sheet characters.json 2-characters/sheet-1.png
+kit sheet characters.json 2-characters/girl-sheet-1.png Girl     one character
+kit sheet characters.json 2-characters/everybody-1.png           everybody, one below the other
 
-characters.json (paths are relative to it). The first picture is shown large:
-[{"name": "Girl", "words": "1girl, solo, ...", "marks": ["red kimono", "black ponytail"],
-  "colors": {"kimono": "#c0392b", "hair": "#222222"},
-  "pictures": [{"image": "2-characters/smile-202.png", "label": "happy"}]}]
+characters.json (paths are relative to it):
+[{"name": "Girl", "who": "sprinter: quick, blunt, hates asking for help",
+  "words": "the fixed words for every prompt; not shown",
+  "pictures": [{"image": "2-characters/girl-body-202.png", "label": "full body"},
+               {"image": "2-characters/girl-moved-202.png", "label": "moved"}]}]
+
+"colors": {"kimono": "#c0392b"} is optional and adds color samples, useful on a page in color.
 """
 import json, pathlib, sys
 from PIL import Image, ImageDraw, ImageOps
-from _page import font, wrap
+from _page import font
 
-if len(sys.argv) != 3:
+if len(sys.argv) not in (3, 4) or sys.argv[1].startswith("-"):
     sys.exit(__doc__)
-source, target = map(pathlib.Path, sys.argv[1:])
+source, target = map(pathlib.Path, sys.argv[1:3])
 if target.exists():
     sys.exit(f"{target} exists. Choose another name.")
 people = json.loads(source.read_text())
-W, TALL, GAP = 1900, 900, 30
-sheet = Image.new("RGB", (W, len(people) * TALL + GAP), "white")
-pen = ImageDraw.Draw(sheet)
-for n, person in enumerate(people):
-    top = n * TALL + GAP
-    pictures = person["pictures"]
-    if not pictures:
+if len(sys.argv) == 4:
+    names = [person["name"] for person in people]
+    people = [person for person in people if person["name"] == sys.argv[3]]
+    if not people:
+        sys.exit(f"'{sys.argv[3]}' isn't in {source}. There: {', '.join(names)}")
+GAP, HEAD, NOTE, TALL = 40, 130, 50, 1100
+
+
+def one(person):
+    if not person["pictures"]:
         sys.exit(f"{person['name']} has no pictures yet.")
+    art = [ImageOps.exif_transpose(Image.open(source.parent / p["image"])).convert("RGB") for p in person["pictures"]]
+    labels = [p.get("label", "") for p in person["pictures"]]
+    large = ImageOps.contain(art[0], (TALL, TALL), Image.LANCZOS)
+    small, across = (TALL - NOTE - 10) // 2, 2 if len(art) <= 5 else 3
+    down, beside = -(-(len(art) - 1) // across), min(across, len(art) - 1)
+    height = max(TALL, down * (small + NOTE + 10) - NOTE - 10)
+    sheet = Image.new("RGB", (max(1500, GAP + large.width + beside * (small + GAP) + GAP), HEAD + height + NOTE + GAP), "white")
+    pen = ImageDraw.Draw(sheet)
 
-    def show(picture, x, y, size):
-        art = ImageOps.contain(Image.open(source.parent / picture["image"]).convert("RGB"), (size, size), Image.LANCZOS)
-        sheet.paste(art, (x + (size - art.width) // 2, y + (size - art.height) // 2))
-        pen.rectangle((x, y, x + size, y + size), outline="#bbbbbb", width=2)
-        pen.text((x + size / 2, y + size + 8), picture.get("label", ""), font=font(26), fill="black", anchor="ma")
+    def show(picture, label, x, y, w, h):
+        sheet.paste(picture, (x + (w - picture.width) // 2, y + (h - picture.height) // 2))
+        pen.text((x + w / 2, y + h + 8), label, font=font(30), fill="black", anchor="ma")
 
-    pen.text((GAP, top), person["name"], font=font(44), fill="black")
-    show(pictures[0], GAP, top + 70, 620)
-    for i, picture in enumerate(pictures[1:7]):
-        show(picture, 690 + i % 3 * 295, top + 70 + i // 3 * 345, 280)
-    x, y = 1590, top + 70
-    for label, color in person.get("colors", {}).items():
-        pen.rectangle((x, y, x + 60, y + 60), fill=color, outline="#888888", width=2)
-        pen.text((x + 76, y + 30), label, font=font(26), fill="black", anchor="lm")
-        y += 76
-    for mark in person.get("marks", []):
-        for i, line in enumerate(wrap(pen, mark, font(26), W - x - GAP - 24)):
-            pen.text((x, y + 8), ("・" if i == 0 else "　") + line, font=font(26), fill="black")
-            y += 36
-    for i, line in enumerate(wrap(pen, person["words"], font(24), W - 2 * GAP)[:2]):
-        pen.text((GAP, top + 768 + i * 34), line, font=font(24), fill="#555555")
+    pen.text((GAP, 90), person["name"], font=font(56), fill="black", anchor="ls")
+    x = GAP + pen.textlength(person["name"], font=font(56)) + 30
+    who, size = person.get("who", ""), 30
+    while size > 16 and pen.textlength(who, font=font(size)) > sheet.width - GAP - x:
+        size -= 1
+    pen.text((x, 90), who, font=font(size), fill="#555555", anchor="ls")
+    x = sheet.width - GAP
+    for label, color in reversed(list(person.get("colors", {}).items())):
+        x -= pen.textlength(label, font=font(26))
+        pen.text((x, 26), label, font=font(26), fill="black", anchor="lm")
+        pen.rectangle((x - 46, 8, x - 10, 44), fill=color, outline="#888888", width=2)
+        x -= 80
+    show(large, labels[0], GAP, HEAD, large.width, TALL)
+    for i in range(1, len(art)):
+        column, row = (i - 1) % across, (i - 1) // across
+        show(ImageOps.contain(art[i], (small, small), Image.LANCZOS), labels[i],
+             2 * GAP + large.width + column * (small + GAP), HEAD + row * (small + NOTE + 10), small, small)
+    return sheet
+
+
+sheets = [one(person) for person in people]
+page = Image.new("RGB", (max(s.width for s in sheets), sum(s.height for s in sheets)), "white")
+y = 0
+for sheet in sheets:
+    page.paste(sheet, (0, y))
+    y += sheet.height
 target.parent.mkdir(parents=True, exist_ok=True)
-sheet.save(target)
+page.save(target)
 print(target)

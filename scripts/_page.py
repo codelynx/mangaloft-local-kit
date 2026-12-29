@@ -1,4 +1,4 @@
-"""Shared by rough.py, storyboard.py and sheet.py: where the panels go, and how words are drawn."""
+"""Shared by rough.py, storyboard.py, choices.py and sheet.py: where the panels go, and how words are drawn."""
 import pathlib
 from PIL import Image, ImageDraw, ImageFont
 

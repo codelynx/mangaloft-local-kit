@@ -22,6 +22,7 @@ blacks and screentone. Color too. Backgrounds. Changing a picture it already dre
 | Limit | Living with it |
 |---|---|
 | The reference's pose comes along: a hand at the chin stays there | Use a plain reference: standing, arms down, calm face, white background |
+| Its expression comes along too: angry eyebrows and sweat stayed even in the happy pictures | Offer the first faces calm; asking for a calm face afterwards helped only partly |
 | A whole character sheet at once goes wrong: missing views, stray shoes | Draw each view and feeling alone, then `kit sheet` |
 | Back views: the head turns, the jacket doesn't | Keep them small or far away, or avoid them |
 | "Manga panel" gives drawn frames, or two panels in one | Say `illustration`. The kit adds "no frame, no border" |

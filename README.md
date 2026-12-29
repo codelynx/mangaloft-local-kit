@@ -59,11 +59,11 @@ The agent fills it in with `kit new`. The kit stays outside and isn't changed. N
 my-first-manga/
   AGENTS.md         where the kit is, for the agent (CLAUDE.md points to it)
   story.md          the story, the words, what you approved
-  characters.json   each character's fixed words, colors and chosen drawings
+  characters.json   who each character is, their fixed words and chosen drawings
   storyboard.json   panels, poses and balloons
   page.json         which picture goes in which panel
   1-storyboard/     the storyboard
-  2-characters/     faces, expressions, the character sheet
+  2-characters/     choices, expressions, a sheet for each character
   3-panels/         test pictures and the wordless rough
   4-final/          the final pictures
   5-page/           the MangaLoft document

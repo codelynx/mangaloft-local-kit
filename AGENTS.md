@@ -39,8 +39,8 @@ them download another. Write the choice in `story.md`. The commands below use An
 `kit check`, `kit storyboard` and `kit draw`,** read its guide, and follow these differences:
 
 - **Storyboard:** write each `draw` as a sentence.
-- **Characters:** draw each one standing, arms down, calm, on white: two seeds, and the person picks. That picture is the
-  character's **reference**. Draw the other views and feelings from it, one at a time, with `--like`, then make the sheet.
+- **Characters:** the full body is standing, arms down, calm, on white, in the clothes of the story. That picture is the
+  character's **reference**. Draw the feelings from it, one at a time, with `--like`.
 - **Panels:** draw every panel with `--like` and the references of everybody in it, also when there are two. No cutting out and
   pasting. The reference carries the face and clothes, so the prompt is about pose, feeling, framing and place.
 - **Final pictures:** nothing was pasted, so no light redraw. Fix a mistake as the guide says, and compare with the picture before.
@@ -119,19 +119,47 @@ way, all pages in order, and approved as a whole:
 
 ## 3. Characters
 
-**Purpose:** settle how each character looks, and draw what the storyboard needs. List the feelings and views it uses first; draw only those.
+**Purpose:** settle who each character is and how they look, then draw what the storyboard needs.
 
-Choose two or three big, simple marks (hair shape, one bright piece of clothing). No badges, buckles, patterns or small
-accessories: the model can't repeat them. If the person wants one, say so before drawing. Write the marks as a fixed list of
-words in `characters.json`, and use that list unchanged in every prompt.
+Finish **one character at a time**, the main one first. If the person brings a design, use it and start at 4.
 
-Draw four faces with different seeds; the person picks one. With its seed, draw every other feeling the storyboard uses.
-Draw animals once per feeling, alone: on white, or on green (`(green background:1.3)`) if they are white themselves. Add the pictures to `characters.json` and build the sheet:
+1. **Offer real choices.** Show about six designs for this one character; fewer for a small part. Invent them for this story: what
+   kinds of people could play this role, and how would each change it? Make them differ in who they are, and let that show in the
+   face, eyes, hair and build. Another seed of the same description is not another choice.
+   - **Calm faces only,** the whole head and shoulders with space around them, on white. Show personality in the design, not in a passing expression: a frown,
+     sweat or tears on the picked face come back in every picture after it. With Animagine, add `--avoid "frown, angry, furrowed brow"`.
+   - **Decide skin, hair and clothes now,** and put them in the words before you draw. With Animagine, a word added after the pick can
+     change the face.
+   - **One drawing style for the whole cast,** the same style words in every prompt. It is hard to change later.
+   - **Big, simple marks,** two or three (hair shape, one plain piece of clothing). No badges, buckles, patterns or small
+     accessories: the model can't repeat them. If the person wants one, say so before drawing.
 
-    kit sheet characters.json 2-characters/sheet-1.png
+         kit choices 2-characters/girl-choices-1.png 2-characters/girl-a-202.png 2-characters/girl-b-202.png ...
 
-**The sheet is for people, not for the model.** Animagine only reads words and can't look at the sheet; klein is given the reference, not the sheet. Use it to agree on the
-character, to check every panel against, and as a store of drawings to cut out and paste.
+2. **Look at all of them together before you show them.** If two could be mistaken for each other, or a choice wouldn't matter to
+   the story, replace it. Redraw a design once if it came out wrong; if it is still wrong, change the idea. A redraw
+   needs a new name (`girl-b2`), because pictures are never overwritten. Keep what the story or
+   the person has already decided.
+3. **The person picks** by letter, mixes ("B's hair, F's eyes") or asks for new ones. Say in one line who each one is, and which
+   you recommend.
+4. **Draw what the storyboard needs** of the picked one, and no more. Write the design as fixed words in `characters.json` and use
+   them unchanged in every prompt. How to keep the face depends on the model:
+   - **Animagine** keeps it by the same seed, size and words: change only the feeling. Another size or framing is another drawing,
+     so a full body shows the same design but not quite the same face. Draw one only if a panel needs it, and put words for trousers and
+     shoes in that prompt alone; in a close-up they can change the face.
+   - **klein** draws it from the picture: first the full body from the picked face, then each feeling from the full body.
+5. **Make the sheet** and ask for approval:
+
+         kit sheet characters.json 2-characters/girl-sheet-1.png Girl
+
+**For the next character, start again from their role.** Design them to stand apart from the characters already chosen, and don't
+reuse the kinds of people you offered before, picked or not. When all are approved, show everybody together (`kit sheet` without a
+name): could a reader mix up any two?
+
+Draw animals once per feeling, alone: on white, or, with Animagine, on green (`(green background:1.3)`) if they are white themselves.
+
+**The sheet is for people, not for the model.** Use it to agree on the character, to check every panel against, and as a store of
+drawings to cut out and paste.
 
 ## 4. Panels
 

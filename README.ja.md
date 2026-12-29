@@ -56,11 +56,11 @@ Codexの場合は、アプリでこのフォルダーを開きます。続けて
 my-first-manga/
   AGENTS.md         エージェント用の案内。キットの場所が書いてある（CLAUDE.mdも同じ）
   story.md          ストーリー、セリフ、確認が済んだ項目
-  characters.json   キャラクターごとの決まった言葉、色、選んだ絵
+  characters.json   キャラクターごとの人物像、決まった言葉、選んだ絵
   storyboard.json   コマ割り、ポーズ、フキダシ
   page.json         どの絵をどのコマに入れるか
   1-storyboard/     絵コンテ
-  2-characters/     顔、表情、キャラクターシート
+  2-characters/     キャラクターの候補、表情、1人ずつのシート
   3-panels/         試し描きと、セリフなしのラフ
   4-final/          仕上げの絵
   5-page/           MangaLoftの書類
