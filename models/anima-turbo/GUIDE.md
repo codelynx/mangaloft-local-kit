@@ -7,7 +7,8 @@ can't look at pictures of your characters, so faces and clothes drift from panel
 **Licence of the model:** CircleStone Labs Non-Commercial License 1.2. Read it there. As we understand it, the pictures may be used
 commercially, within the licence's restrictions, but the model may be **run** only for non-commercial, non-production purposes, such as a personal
 hobby. **Tell the person this before they choose it.** For paid work, or for a company, choose another model or ask CircleStone Labs for a commercial licence. This kit doesn't include the model.
-**Tried on:** M4 Pro, 64 GB, 2026-12-29: about 42 seconds a picture. About 90 pictures and one finished page with Anima alone, black and white only. Not tried with less memory;
+**Tried on:** M4 Pro, 64 GB, 2026-12-29: about 42 seconds a picture. A Mac with 32 GB, 2026-12-30: about 60 seconds, or 80 to 96 with the add-on. Two finished pages with Anima alone and one
+with the add-on, black and white only. Not tried with less than 32 GB;
 its files are 5.6 GB together.
 
 ## What it does well
@@ -32,6 +33,7 @@ strong, simple shape (a huge witch hat, a black hime cut) stayed recognizable th
 | Many small glowing eyes become a crowd of little figures | Ask for one or two whole animals |
 | Hands that point or hold go wrong | Choose another pose, or hide them |
 | Swords are too long, upside down or cross somebody | "a short sword, its blade only as long as her forearm". Draw three and pick by the sword and the hands |
+| Two halves of a cut fruit become a half and a whole one | Ask for one half alone, cut it out, mirror it and paste both. Turn or change one a little, or they look copied |
 | "Panel" can give two panels in one picture | Don't use the word |
 | Made-up writing on shop signs | Look for it, and paint it out |
 
@@ -66,18 +68,20 @@ swords, hats on heads, clothes, and who is missing. If somebody says "Stay behin
 
 ## The add-on: Anima looks at the character
 
-**Optional and experimental.** Ref Adapter v2 lets Anima look at one or two approved full-body pictures. About as fast as Anima alone (55 to 62 seconds). It is somebody
-else's program, for non-commercial use like Anima. `kit check` shows whether it is installed; INSTALL.md, step 3, says how. **Ask the person before you install it.**
+**Our first choice for black and white, but still experimental:** one finished page. Ref Adapter v2 lets Anima look at one or two approved full-body pictures. A little slower than Anima alone (55 to 62 seconds with 64 GB,
+80 to 96 with 32 GB). It is somebody else's program, for non-commercial use like Anima. `kit check` shows whether it is installed; INSTALL.md, step 3, says how. **Ask the person before you install it.**
 
     kit draw --model anima-turbo --like 1-characters/ren-202.png 1-characters/mio-202.png --size strip --out 2-storyboard/edits --name p1 --seeds 202 505 \
       --prompt "(monochrome:1.4), (greyscale:1.4), manga, crisp ink lines, solid blacks, the panel's words, with both characters' fixed words"
 
 - **Give the pictures in the order the people stand,** left to right. Still describe both people; we never tried it without.
 - **Good at:** clothes, hair and build. In six pictures of three panels, a round neckline that Anima alone had wrong every time was right every time.
-- **Weak at:** wild action. A chase became stiff, and the wolf ran beside the people instead of behind them. Poses lean toward the sheet's front view.
-  Leave the add-on out for such a panel, draw three, and pick by the clothes.
+  On a finished six-panel page, two girls kept their hair and clothes throughout, even a braid.
+- **Action:** one person with one clear action went well: a sword stroke was better with it than without. A crowded chase became stiff, and the wolf ran beside the people
+  instead of behind them. For a panel like that, draw it both ways and pick.
 - **Faces** still change a little.
-- **Side views for the sheet** work too: from the full body, `(from side:1.3), profile, full body, standing` gave the same robe once. Back views aren't tried.
+- **Side and back views for the sheet** work too, from the full body: `(from side:1.3), profile, full body, standing`, and for the back the words in the table above.
+- **Swords multiply in side views:** both girls got an extra handle or scabbard on the sheet, and so did two of three wide panels. Count the swords in every picture.
 
 ## Anima draws, klein corrects the people
 

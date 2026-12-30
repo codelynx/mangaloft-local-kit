@@ -20,7 +20,7 @@ By hand, step by step: [INSTALL.md](INSTALL.md).
 |---|---|
 | A Mac with Apple silicon | With Animagine, M4 Pro, 64 GB: about 90 seconds a picture. M1 Max, 32 GB: about 75 seconds, with no lag in other apps. **16 GB or less isn't tested, and may struggle.** |
 | [ComfyUI](https://github.com/comfyanonymous/ComfyUI), running | 0.34.0 and 0.50.0 |
-| One or two image models, your choice (6 to 22 GB; [how to choose](INSTALL.md#3-the-image-models)) | [Anima Turbo](https://huggingface.co/circlestone-labs/Anima) with [FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B): Anima's strong ink, and klein to keep characters the same or correct big mistakes. klein alone, Anima alone and [Animagine XL 4.0](https://huggingface.co/cagliostrolab/animagine-xl-4.0) also work. **Anima is for non-commercial use only.** klein and Anima were tried on the M4 Pro only |
+| One or two image models, your choice (6 to 22 GB; [how to choose](INSTALL.md#3-the-image-models)) | For black and white we recommend [Anima Turbo](https://huggingface.co/circlestone-labs/Anima) with an experimental add-on that keeps clothes and hair the same. [FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B), Anima alone and [Animagine XL 4.0](https://huggingface.co/cagliostrolab/animagine-xl-4.0) also work. **Anima is for non-commercial use only.** klein was tried with 64 GB of memory only, Anima with 32 GB too |
 | MangaLoft for Mac, with AI agent access switched on in its Settings | 1.4.0 |
 | [uv](https://docs.astral.sh/uv/) and Python 3 | for the scripts |
 | An agent that can read files and run commands | see [HARNESSES.md](HARNESSES.md) |

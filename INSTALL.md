@@ -45,8 +45,8 @@ open <http://127.0.0.1:8188>, it is ready.
 **Leave that window open, and open a new one (Command-N) for everything else.** Commands typed into ComfyUI's window do
 nothing. Press Control-C there to stop it. After a restart of the Mac, start it again with the same line.
 
-*Prefer an ordinary app?* [Comfy Desktop](https://docs.comfy.org/installation/desktop/macos) is easier to install, but
-we haven't tried it with this kit. If its address isn't `http://127.0.0.1:8188`, add `--server ADDRESS` to `draw.py`
+*Prefer an ordinary app?* [Comfy Desktop](https://docs.comfy.org/installation/desktop/macos) is easier to install, and
+one finished page was made with it. Its folders are different (see the end of the Anima part in step 3). If its address isn't `http://127.0.0.1:8188`, add `--server ADDRESS` to `draw.py`
 and `check.py`.
 
 ## 3. The image models
@@ -55,12 +55,13 @@ Choose first, and install only what you choose. You can add another later.
 
 | Choice | Download | Good to know |
 |---|---|---|
-| **Anima Turbo and FLUX.2 klein** | 22 GB | our recommendation for black and white: Anima's strong ink, and klein to keep characters the same or correct big mistakes. **Non-commercial use only,** because of Anima |
+| **Anima Turbo with its add-on** | 5.8 GB | our recommendation for black and white: strong ink, and clothes and hair stay the same. Experimental; the add-on is another project's program. **Non-commercial use only** |
 | FLUX.2 klein alone | 16 GB | faces and clothes stay close to the sheet; calmer pictures |
+| Anima Turbo and FLUX.2 klein | 22 GB | Anima's strong ink, and klein to correct big costume mistakes. **Non-commercial use only,** because of Anima |
 | Anima Turbo alone | 5.6 GB | fastest and smallest; clothes change between panels. **Non-commercial use only** |
 | Animagine XL 4.0 | 6.9 GB | light and mood; faces and clothes change between panels |
 
-klein and Anima have only been tried on a Mac with 64 GB of memory.
+Tried with 64 GB of memory; Anima, also with its add-on, with 32 GB too.
 
 ### Anima Turbo: fast black and white ink
 
@@ -75,14 +76,17 @@ klein and Anima have only been tried on a Mac with 64 GB of memory.
 
 Check each one with `shasum -a 256`, restart ComfyUI, then run `./kit check --model anima-turbo`.
 
-**Optional and experimental: let Anima look at your characters.** An add-on for ComfyUI, [Ref Adapter v2](https://github.com/ArcAnima/ComfyUI-Anima-Ref-Adapter), keeps
+**The add-on (optional, experimental): let Anima look at your characters.** An add-on for ComfyUI, [Ref Adapter v2](https://github.com/ArcAnima/ComfyUI-Anima-Ref-Adapter), keeps
 clothes more alike from panel to panel. It is a young project by other people, and its program runs on your Mac, so install it only if you want that. Its file (0.18 GB) is
-for non-commercial use, like Anima. This is the version we tried, with ComfyUI 0.34.0 on one Mac:
+for non-commercial use, like Anima. This is the version we tried, with ComfyUI 0.34.0 and 0.31.1:
 
     cd ~/ComfyUI/custom_nodes && git clone https://github.com/ArcAnima/ComfyUI-Anima-Ref-Adapter && cd ComfyUI-Anima-Ref-Adapter && git checkout f02d54dd34593b4d4ce27b38de2a996049aeac58
 
 Then download `anima_ref_adapter_v2_r64.safetensors` from [its page](https://huggingface.co/ElectronGirl/anima-ref-adapter/tree/main) into `~/ComfyUI/models/loras`
 (SHA-256 starts with `71dda6079e18d354`) and restart ComfyUI. `./kit check --model anima-turbo` then shows the add-on.
+
+*With Comfy Desktop* the folders are different. On the Mac we tried, the add-on's program went into `~/ComfyUI-Installs/NAME/ComfyUI/custom_nodes` (NAME is your installation's
+name) and its file into `~/ComfyUI-Shared/models/loras`. Look for those folders first, and use them instead of `~/ComfyUI` above.
 
 ### FLUX.2 klein: keeps characters the same
 
@@ -117,7 +121,7 @@ you do, so a half-finished download can't be used by mistake:
 
 ### Tell the kit
 
-The kit has no default model. Name the one it should draw with; it remembers. For Anima and klein, name Anima:
+The kit has no default model. Name the one it should draw with; it remembers. For Anima, with its add-on or with klein, name Anima:
 
     ./kit use anima-turbo
 

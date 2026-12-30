@@ -19,7 +19,7 @@
 |---|---|
 | Appleシリコン搭載のMac | Animagineの場合、M4 Pro・64 GBで1枚約90秒。M1 Max・32 GBで1枚約75秒（ほかのアプリの動作は重くなりませんでした）。**16 GB以下は未確認で、厳しいかもしれません** |
 | [ComfyUI](https://github.com/comfyanonymous/ComfyUI) | 0.34.0、0.50.0 |
-| 画像生成モデル（1つか2つ、6〜22 GB。[選び方](INSTALL.ja.md#3-画像生成モデル)） | [Anima Turbo](https://huggingface.co/circlestone-labs/Anima)と[FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B)の組み合わせなら、線の強い絵を描き、キャラクターをそろえたり、服の大きな間違いを直したりできます。kleinだけ、Animaだけ、[Animagine XL 4.0](https://huggingface.co/cagliostrolab/animagine-xl-4.0)でも作れます。**Animaの利用は非商用に限られます。** kleinとAnimaはM4 Proのみで確認 |
+| 画像生成モデル（1つか2つ、6〜22 GB。[選び方](INSTALL.ja.md#3-画像生成モデル)） | [Anima Turbo](https://huggingface.co/circlestone-labs/Anima)と試験的な追加機能の組み合わせをお勧めします（白黒の場合）。服と髪型がコマごとに変わりにくくなります。[FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B)、Animaだけ、[Animagine XL 4.0](https://huggingface.co/cagliostrolab/animagine-xl-4.0)でも作れます。**Animaの利用は非商用に限られます。** kleinはメモリー64 GBのMacのみ、Animaは32 GBのMacでも確認 |
 | MangaLoft（Mac版） | 1.4.0。設定でAIエージェントの接続を許可しておきます |
 | [uv](https://docs.astral.sh/uv/)とPython 3 | スクリプトの実行に使います |
 | AIエージェント | ファイルを読み、コマンドを実行できるもの。試したものは[HARNESSES.md](HARNESSES.md)（英語）にあります |

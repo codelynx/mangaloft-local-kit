@@ -40,7 +40,7 @@ Appleシリコン（M1以降）を搭載したMacが対象です。空き容量�
 
 **このウインドウは開いたままにして、続きは新しいウインドウ（⌘N）で行います。** ComfyUIが動いているウインドウでは、ほかのコマンドは実行できません。終了するには、そのウインドウでControl＋Cを押します。Macを再起動したあとは、同じコマンドでもう一度起動してください。
 
-*普通のアプリを使いたい場合：* [Comfy Desktop](https://docs.comfy.org/installation/desktop/macos)のほうが簡単にインストールできますが、このキットではまだ試していません。アドレスが`http://127.0.0.1:8188`以外のときは、`draw.py`と`check.py`に`--server アドレス`を付けてください。
+*普通のアプリを使いたい場合：* [Comfy Desktop](https://docs.comfy.org/installation/desktop/macos)のほうが簡単にインストールできます。このキットでも、1ページを完成させて動作を確認しました。フォルダーの場所が違うので、手順3のAnimaの説明の最後も読んでください。アドレスが`http://127.0.0.1:8188`以外のときは、`draw.py`と`check.py`に`--server アドレス`を付けてください。
 
 ## 3. 画像生成モデル
 
@@ -48,12 +48,13 @@ Appleシリコン（M1以降）を搭載したMacが対象です。空き容量�
 
 | 選択肢 | サイズ | 特徴 |
 |---|---|---|
-| **Anima TurboとFLUX.2 klein** | 22 GB | 白黒の漫画にはこれをお勧めします。Animaで線の強い絵を描き、kleinでキャラクターをそろえたり、服の大きな間違いを直したりできます。Animaを使うため、**非商用に限られます** |
+| **Anima Turboと追加機能** | 5.8 GB | 白黒の漫画にはこれをお勧めします。線が強く、服と髪型がコマごとに変わりにくくなります。追加機能は別の開発者のプログラムで、まだ試験的なものです。**非商用に限られます** |
 | FLUX.2 kleinだけ | 16 GB | 顔と服が変わりにくく、絵はおとなしめです |
+| Anima TurboとFLUX.2 klein | 22 GB | Animaで線の強い絵を描き、服の大きな間違いをkleinで直します。Animaを使うため、**非商用に限られます** |
 | Anima Turboだけ | 5.6 GB | いちばん速く、サイズも小さめです。服はコマによって変わります。**非商用に限られます** |
 | Animagine XL 4.0 | 6.9 GB | 光や雰囲気のある絵が得意です。顔と服はコマによって変わります |
 
-kleinとAnimaは、メモリー64 GBのMacでしか試していません。
+どちらもメモリー64 GBのMacで確認しました。Animaは、追加機能も含めて32 GBのMacでも動きました。
 
 ### Anima Turbo：白黒のペン画が得意な、速いモデル
 
@@ -67,11 +68,13 @@ kleinとAnimaは、メモリー64 GBのMacでしか試していません。
 
 それぞれ`shasum -a 256`で確認し、ComfyUIを再起動してから`./kit check --model anima-turbo`を実行します。
 
-**追加機能（任意・試験的）：Animaにキャラクターの絵を見せる。** ComfyUIに[Ref Adapter v2](https://github.com/ArcAnima/ComfyUI-Anima-Ref-Adapter)を追加すると、コマごとに服が変わることが減ります。別の開発者による新しいプログラムで、お使いのMacの上で動きます。納得できる場合だけ追加してください。追加するファイルは0.18 GBで、Animaと同じく非商用に限られます。次のコマンドで、動作を確認した版が入ります（ComfyUI 0.34.0、Mac 1台で確認）。
+**追加機能（任意・試験的）：Animaにキャラクターの絵を見せる。** ComfyUIに[Ref Adapter v2](https://github.com/ArcAnima/ComfyUI-Anima-Ref-Adapter)を追加すると、コマごとに服が変わることが減ります。別の開発者による新しいプログラムで、お使いのMacの上で動きます。納得できる場合だけ追加してください。追加するファイルは0.18 GBで、Animaと同じく非商用に限られます。次のコマンドで、動作を確認した版が入ります（ComfyUI 0.34.0と0.31.1で確認）。
 
     cd ~/ComfyUI/custom_nodes && git clone https://github.com/ArcAnima/ComfyUI-Anima-Ref-Adapter && cd ComfyUI-Anima-Ref-Adapter && git checkout f02d54dd34593b4d4ce27b38de2a996049aeac58
 
 次に、[配布ページ](https://huggingface.co/ElectronGirl/anima-ref-adapter/tree/main)から`anima_ref_adapter_v2_r64.safetensors`をダウンロードし、`~/ComfyUI/models/loras`に入れます（SHA-256の先頭は`71dda6079e18d354`）。ComfyUIを再起動して`./kit check --model anima-turbo`を実行すると、追加機能の状態も表示されます。
+
+*Comfy Desktopの場合*は、フォルダーの場所が違います。試したMacでは、プログラムは`~/ComfyUI-Installs/（インストール名）/ComfyUI/custom_nodes`、ファイルは`~/ComfyUI-Shared/models/loras`でした。先にこの2つのフォルダーがあるか確認し、上の`~/ComfyUI`の代わりに使ってください。
 
 ### FLUX.2 klein：キャラクターを保てるモデル
 
@@ -102,7 +105,7 @@ kleinとAnimaは、メモリー64 GBのMacでしか試していません。
 
 ### 使うモデルを登録する
 
-最初から決まっているモデルはありません。使うモデルを一度登録すると、次からはそのモデルで描きます。AnimaとkleinならAnimaを登録します。
+最初から決まっているモデルはありません。使うモデルを一度登録すると、次からはそのモデルで描きます。追加機能やkleinと組み合わせる場合も、Animaを登録します。
 
     ./kit use anima-turbo
 

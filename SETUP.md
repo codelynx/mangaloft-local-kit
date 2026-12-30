@@ -32,18 +32,20 @@ Check these and show one short list: ready, or missing and how big it is.
 
    | Choice | Download | Good to know |
    |---|---|---|
-   | **Anima Turbo and FLUX.2 klein** | 22 GB | Anima's strong ink, and klein to keep characters the same or correct big mistakes. **Non-commercial use only,** because of Anima |
+   | **Anima Turbo with its add-on** | 5.8 GB | our recommendation for black and white: strong ink, and clothes and hair stay the same. Experimental; the add-on is another project's program. **Non-commercial use only** |
    | FLUX.2 klein alone | 16 GB | faces and clothes stay close to the sheet; calmer pictures |
+   | Anima Turbo and FLUX.2 klein | 22 GB | Anima's strong ink, and klein to correct big costume mistakes. **Non-commercial use only,** because of Anima |
    | Anima Turbo alone | 5.6 GB | fastest and smallest; clothes change between panels. **Non-commercial use only** |
    | Animagine XL 4.0 | 6.9 GB | light and mood; faces and clothes change between panels |
 
-   klein and Anima have only been tried on a Mac with 64 GB of memory; say so if this one has less.
+   klein has only been tried with 64 GB of memory, Anima and its add-on with 32 and 64 GB; say so if this Mac has less.
+   With Comfy Desktop, models and add-ons go into other folders: see the end of the add-on's part in INSTALL.md.
    Show the model's page and say that it has its own licence. Then follow INSTALL.md, step 3.
    Download in the background, each file under its name with `.part` at the end. Once it is running, measure the speed and tell them about how long is left, that the
    Mac must stay awake, and that they can ask you how far it is. Continue the same file if it stops.
    Check the start of its SHA-256 against INSTALL.md. Only then take `.part` off its name.
-   Anima has an optional, experimental add-on (INSTALL.md, step 3). Don't install it unless they ask for it or say yes: it is another project's program.
-   When `kit check --model NAME` says the model is there, run `kit use NAME` (for Anima and klein: `kit use anima-turbo`), so this Mac remembers it.
+   The add-on is in INSTALL.md, step 3. Say that it is another project's program, and install it only if they choose it or say yes.
+   When `kit check --model NAME` says the model is there, run `kit use NAME` (for Anima, with its add-on or with klein: `kit use anima-turbo`), so this Mac remembers it.
 5. **MangaLoft:** they get it from the App Store themselves.
 6. **The kit's own tools** (about 30 MB): `uv sync` in the kit's folder.
 

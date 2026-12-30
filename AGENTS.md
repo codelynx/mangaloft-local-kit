@@ -29,12 +29,12 @@ scipy); a new environment for each script can hang for minutes on a Mac.
 
 ## Which model
 
-| | Anima Turbo, then klein | FLUX.2 klein 4B alone | Anima Turbo alone | Animagine XL 4.0 |
-|---|---|---|---|---|
-| Choose it for | strong ink and action, with big costume mistakes corrected (black and white) | the same people and clothes; two people talking; color | the fastest black and white; simple costumes | light, magic, mood; one character, or one and an animal |
-| Faces and clothes | big mistakes corrected, small ones stay | stay close to the sheet | clothes drift between panels; less with its add-on | drift between panels |
-| It reads | words, then pictures of the characters | sentences, and pictures of the characters | tags and sentences | tags |
-| Commercial use of the model | **no,** because of Anima | see its guide | **no** | see its guide |
+| | **Anima Turbo with its add-on** | FLUX.2 klein 4B | Anima Turbo, then klein | Anima Turbo alone | Animagine XL 4.0 |
+|---|---|---|---|---|---|
+| Choose it for | **our first choice for black and white:** strong ink, and the same clothes and hair. Experimental: one finished page | color; quiet scenes, two people talking | strong ink, when Anima got a costume badly wrong | the fastest black and white; simple costumes | light, magic, mood; one character, or one and an animal |
+| Faces and clothes | clothes and hair stay the same, faces change a little | stay close to the sheet | big mistakes corrected, small ones stay | clothes drift between panels | drift between panels |
+| It reads | tags and sentences, and one or two pictures of the characters | sentences, and pictures of the characters | words, then pictures of the characters | tags and sentences | tags |
+| Commercial use of the model | **no** | see its guide | **no,** because of Anima | **no** | see its guide |
 
 There is no default. `kit check` lists the models that are installed. Recommend one way for the story and **ask the person, as a question they can't miss**;
 say the licence before they choose Anima. If only one model is installed, use that; don't make them download another. Write the choice in
@@ -43,8 +43,10 @@ say the licence before they choose Anima. If only one model is installed, use th
     kit use anima-turbo
 
 From then on `kit draw` and `kit storyboard` use it without `--model`. For Anima then klein, remember `anima-turbo` and add `--model flux-2-klein-4b` where klein
-draws. Anima has an optional, experimental add-on that lets it look at the character sheets (`--like`); `kit check` shows whether it is installed, and
-Anima's guide says when it helps. If a manga's `story.md` names another model than `kit use` shows, follow `story.md` and add `--model` to every command.
+draws. The add-on lets Anima look at the character sheets (`--like`). It is another project's program: ask before you install it. `kit check` shows whether it is there. If a manga's `story.md` names another model than `kit use` shows, follow `story.md` and add `--model` to every command.
+
+**With Anima and its add-on,** read its guide. Draw the finished designs with Anima, then the other views and the feelings from the picked full body with `--like`, and the
+storyboard's ink pictures too. The approved ink pictures are already the panels.
 
 **With Anima, then klein:** Anima draws the scenes, klein corrects the people. Follow klein's way for the characters below. In step 3, draw each scene
 with Anima in ink and give it to its panel as `"sketch"`; in step 4, klein redraws the approved ones. `models/anima-turbo/GUIDE.md` has the words for both.
@@ -203,7 +205,8 @@ Then look at every sketch at full size, beside the character sheets:
 
 - **The right people:** correct what makes somebody look like another person, another age or another build, or changes the action or the
   meaning. klein copies it into the finished panel. Leave harmless differences in folds, shading and small accessories.
-- **Hands and objects:** the number of hands, the length of a sword, a hat that sits on the head. Is everybody there whom the words need?
+- **Hands and objects: count them,** against the story. If it says one melon in two halves, there must be two halves and nothing else. Fix a wrong thing the story
+  depends on now; don't recommend keeping it. Also the number of hands and swords, the length of a sword, a hat that sits on the head. Is everybody there whom the words need?
 - **Order:** where time or place changes between two panels, could a new reader follow it? If the pictures alone leave it unclear, plan a
   short caption ("One day", 「ある日」). Give it to its panel under `say`, by `caption`.
 - **Room:** decide where every balloon and caption goes, and check that the space is really empty, away from faces and hands. Vertical Japanese needs a
@@ -296,5 +299,10 @@ move a balloon. After any move or mirroring, correct the places in `story.md`. I
 what the model can't do. Then let them edit it: everything is still movable. A picture of the page:
 
     kit mangaloft call render_page '{"documentId": "...", "index": 0}' --save 4-page/my-story.png
+
+**A translation** goes into the same document, over the same pictures: add the language with `set_document_settings`, tag the first language's lettering layers with
+`set_layer_languages`, and put the new words on layers of their own with that language's tag. Keep a copy of the approved document first. **Ask about the reading direction again:**
+readers of Japanese expect right to left. Another direction needs a new document with the panels and balloons arranged again. Don't mirror the pictures: a kimono would close
+the wrong way.
 
 At the end, ask the person to save with ⌘S, close the document and open it again: are the pictures, balloons and words still there, and editable?
