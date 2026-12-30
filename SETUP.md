@@ -5,7 +5,7 @@ Do the work yourself. Speak their language, in short plain sentences. Show resul
 
 ## Rules
 
-- **Look first.** Install only what is missing. Never replace, move or delete something that is already there.
+- **Look first.** Install only what is missing. Never replace, move or delete something that is already there; the one exception is the kit's own folder, below.
 - **Ask before each download**: its name, where it comes from, its size and where it goes. Wait for a yes.
 - No `sudo`. Don't change security settings. Never ask for a password; Apple's own windows are for the person to fill in.
 - If a step fails, say which one and what you will try. Don't work around a refusal.
@@ -17,8 +17,16 @@ Before 2026-12-30 the folder was `~/.mangaloft/local-kit`. If only the old one e
 
     mv -n ~/.mangaloft/local-kit ~/.mangaloft/local-production-kit
 
-Then update it (`git pull`) and run `uv sync` in it. If both exist, ask. A manga folder made before the change still names the old place
-in its `AGENTS.md`: correct that path when you open the manga.
+If both exist, ask. A manga folder made before the change still names the old place in its `AGENTS.md`: correct that path when you open the manga.
+
+**To update the kit,** ask first, then:
+
+- **It has a `.git` folder:** `git pull --ff-only` in it. If git refuses, because files were changed, show them which ones and ask.
+- **It came as a ZIP:** download the newest one, https://github.com/codelynx/mangaloft-local-kit/releases/latest/download/mangaloft-local-kit.zip, and
+  unpack it in a new temporary folder. Rename the old kit to `local-production-kit-old`, or another name if that is taken, and move the new one into its place.
+  Delete nothing. If the old kit has files of theirs, such as a model guide they wrote, tell them.
+
+Then run `uv sync` and `kit check` in it. ComfyUI, the image models, the chosen model and their manga are outside the kit, so they stay.
 
 ## 1. Look
 
