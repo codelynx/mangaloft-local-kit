@@ -3,10 +3,10 @@
 here="$(cd "$(dirname "$0")" && pwd)"
 name="$1"
 case "$name" in
-	check|draw|mangaloft|new) shift; exec python3 "$here/scripts/$name.py" "$@" ;;
+	check|draw|mangaloft|new|use) shift; exec python3 "$here/scripts/$name.py" "$@" ;;
 	choices|crop|cutout|gray|patch|rough|sheet|storyboard) shift; exec uv run --project "$here" "$here/scripts/$name.py" "$@" ;;
 	run) shift; exec uv run --project "$here" "$@" ;;
-	*) echo "Tools: check new storyboard draw choices sheet gray cutout rough patch crop mangaloft"
+	*) echo "Tools: check use new storyboard draw choices sheet gray cutout rough patch crop mangaloft"
 	   echo "kit NAME -h explains one tool. kit run my-script.py runs a script of your own."
 	   [ -z "$name" ] || exit 1 ;;
 esac

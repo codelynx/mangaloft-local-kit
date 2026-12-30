@@ -2,7 +2,7 @@
 
 [English](INSTALL.md)
 
-Appleシリコン（M1以降）を搭載したMacが対象です。空き容量は約10 GB必要です（画像生成モデルが約7 GB、ComfyUIが約2 GB）。30分ほどかかりますが、ほとんどはモデルのダウンロード待ちです。
+Appleシリコン（M1以降）を搭載したMacが対象です。空き容量は、ComfyUIに約2 GB、画像生成モデルに6〜22 GB必要です。モデルは手順3で選びます。30分ほどかかりますが、ほとんどはモデルのダウンロード待ちです。
 
 > **2026年12月26日に確認：** Appleの開発ツールとHomebrewが入っているMacBook Pro（M1 Max、32 GB）で、問題なくインストールできました。買ったばかりのMacでは試していません。うまくいかない手順があれば、教えていただけると助かります。
 
@@ -44,6 +44,49 @@ Appleシリコン（M1以降）を搭載したMacが対象です。空き容量�
 
 ## 3. 画像生成モデル
 
+使うモデルを先に選び、必要なものだけをインストールします。あとから追加もできます。
+
+| 選択肢 | サイズ | 特徴 |
+|---|---|---|
+| **Anima TurboとFLUX.2 klein** | 22 GB | 白黒の漫画にはこれをお勧めします。Animaで線の強い絵を描き、kleinでキャラクターをそろえたり、服の大きな間違いを直したりできます。Animaを使うため、**非商用に限られます** |
+| FLUX.2 kleinだけ | 16 GB | 顔と服が変わりにくく、絵はおとなしめです |
+| Anima Turboだけ | 5.6 GB | いちばん速く、サイズも小さめです。服はコマによって変わります。**非商用に限られます** |
+| Animagine XL 4.0 | 6.9 GB | 光や雰囲気のある絵が得意です。顔と服はコマによって変わります |
+
+kleinとAnimaは、メモリー64 GBのMacでしか試していません。
+
+### Anima Turbo：白黒のペン画が得意な、速いモデル
+
+[Anima Turbo](https://huggingface.co/circlestone-labs/Anima)は、線の強い白黒の漫画を、Animagineの約半分の時間で描けます（[ガイド](models/anima-turbo/GUIDE.md)は英語）。**先にライセンスを確認してください。モデルを使えるのは非商用の目的に限られます。** 描いた絵は販売もできるとされています。ファイルは3つで、空き容量が5.6 GB必要です。
+
+| ファイル | サイズ | 入手先 | 保存先（`~/ComfyUI/models/`の中） | SHA-256の先頭 |
+|---|---|---|---|---|
+| `anima-turbo-v1.2.safetensors` | 4.18 GB | [モデルのページ](https://huggingface.co/circlestone-labs/Anima/tree/main/split_files/diffusion_models) | `diffusion_models` | `61399914175858db` |
+| `qwen_3_06b_base.safetensors` | 1.19 GB | [モデルのページ](https://huggingface.co/circlestone-labs/Anima/tree/main/split_files/text_encoders) | `text_encoders` | `cd2a512003e2f9f3` |
+| `qwen_image_vae.safetensors` | 0.25 GB | [モデルのページ](https://huggingface.co/circlestone-labs/Anima/tree/main/split_files/vae) | `vae` | `a70580f0213e6796` |
+
+それぞれ`shasum -a 256`で確認し、ComfyUIを再起動してから`./kit check --model anima-turbo`を実行します。
+
+**追加機能（任意・試験的）：Animaにキャラクターの絵を見せる。** ComfyUIに[Ref Adapter v2](https://github.com/ArcAnima/ComfyUI-Anima-Ref-Adapter)を追加すると、コマごとに服が変わることが減ります。別の開発者による新しいプログラムで、お使いのMacの上で動きます。納得できる場合だけ追加してください。追加するファイルは0.18 GBで、Animaと同じく非商用に限られます。次のコマンドで、動作を確認した版が入ります（ComfyUI 0.34.0、Mac 1台で確認）。
+
+    cd ~/ComfyUI/custom_nodes && git clone https://github.com/ArcAnima/ComfyUI-Anima-Ref-Adapter && cd ComfyUI-Anima-Ref-Adapter && git checkout f02d54dd34593b4d4ce27b38de2a996049aeac58
+
+次に、[配布ページ](https://huggingface.co/ElectronGirl/anima-ref-adapter/tree/main)から`anima_ref_adapter_v2_r64.safetensors`をダウンロードし、`~/ComfyUI/models/loras`に入れます（SHA-256の先頭は`71dda6079e18d354`）。ComfyUIを再起動して`./kit check --model anima-turbo`を実行すると、追加機能の状態も表示されます。
+
+### FLUX.2 klein：キャラクターを保てるモデル
+
+[FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B)は、キャラクターの絵を見て、同じ人物を別のポーズや場所で描けます（[ガイド](models/flux-2-klein-4b/GUIDE.md)は英語）。ファイルは3つで、空き容量が16 GB必要です。
+
+| ファイル | サイズ | 入手先 | 保存先（`~/ComfyUI/models/`の中） | SHA-256の先頭 |
+|---|---|---|---|---|
+| `flux-2-klein-4b.safetensors` | 7.75 GB | [モデルのページ](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/tree/main) | `diffusion_models` | `ec3d4e733a771f61` |
+| `qwen_3_4b.safetensors` | 8.04 GB | [Comfy-Org](https://huggingface.co/Comfy-Org/flux2-klein-4B/tree/main/split_files/text_encoders) | `text_encoders` | `6c671498573ac2f7` |
+| `flux2-vae.safetensors` | 0.34 GB | [Comfy-Org](https://huggingface.co/Comfy-Org/flux2-klein-4B/tree/main/split_files/vae) | `vae` | `868fe7b343cc8f3a` |
+
+それぞれ`shasum -a 256`で確認し、ComfyUIを再起動してから`./kit check --model flux-2-klein-4b`を実行します。
+
+### Animagine XL 4.0
+
 先に[モデルのページ](https://huggingface.co/cagliostrolab/animagine-xl-4.0)とライセンスを読んでください。ダウンロードするのは`animagine-xl-4.0-opt.safetensors`（6.94 GB）の1ファイルだけです。モデルのページの**Files**タブからでも、次のコマンドでもダウンロードできます。
 
     curl -L -C - -o ~/ComfyUI/models/checkpoints/animagine-xl-4.0-opt.safetensors.part \
@@ -57,29 +100,13 @@ Appleシリコン（M1以降）を搭載したMacが対象です。空き容量�
 
     cd ~/ComfyUI/models/checkpoints && mv -n animagine-xl-4.0-opt.safetensors.part animagine-xl-4.0-opt.safetensors
 
-### 任意：キャラクターを保てる2つ目のモデル
+### 使うモデルを登録する
 
-[FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B)は、キャラクターの絵を見て、同じ人物を別のポーズや場所で描けます（[ガイド](models/flux-2-klein-4b/GUIDE.md)は英語）。ファイルは3つで、空き容量がさらに16 GB必要です。
+最初から決まっているモデルはありません。使うモデルを一度登録すると、次からはそのモデルで描きます。AnimaとkleinならAnimaを登録します。
 
-| ファイル | サイズ | 入手先 | 保存先（`~/ComfyUI/models/`の中） | SHA-256の先頭 |
-|---|---|---|---|---|
-| `flux-2-klein-4b.safetensors` | 7.75 GB | [モデルのページ](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/tree/main) | `diffusion_models` | `ec3d4e733a771f61` |
-| `qwen_3_4b.safetensors` | 8.04 GB | [Comfy-Org](https://huggingface.co/Comfy-Org/flux2-klein-4B/tree/main/split_files/text_encoders) | `text_encoders` | `6c671498573ac2f7` |
-| `flux2-vae.safetensors` | 0.34 GB | [Comfy-Org](https://huggingface.co/Comfy-Org/flux2-klein-4B/tree/main/split_files/vae) | `vae` | `868fe7b343cc8f3a` |
+    ./kit use anima-turbo
 
-それぞれ`shasum -a 256`で確認し、ComfyUIを再起動してから`./kit check --model flux-2-klein-4b`を実行します。
-
-### 任意：白黒のペン画が得意な、速いモデル
-
-[Anima Turbo](https://huggingface.co/circlestone-labs/Anima)は、線の強い白黒の漫画を、Animagineの約半分の時間で描けます（[ガイド](models/anima-turbo/GUIDE.md)は英語）。**先にライセンスを確認してください。モデルを使えるのは非商用の目的に限られます。** 描いた絵は販売もできるとされています。ファイルは3つで、空き容量が5.6 GB必要です。
-
-| ファイル | サイズ | 入手先 | 保存先（`~/ComfyUI/models/`の中） | SHA-256の先頭 |
-|---|---|---|---|---|
-| `anima-turbo-v1.2.safetensors` | 4.18 GB | [モデルのページ](https://huggingface.co/circlestone-labs/Anima/tree/main/split_files/diffusion_models) | `diffusion_models` | `61399914175858db` |
-| `qwen_3_06b_base.safetensors` | 1.19 GB | [モデルのページ](https://huggingface.co/circlestone-labs/Anima/tree/main/split_files/text_encoders) | `text_encoders` | `cd2a512003e2f9f3` |
-| `qwen_image_vae.safetensors` | 0.25 GB | [モデルのページ](https://huggingface.co/circlestone-labs/Anima/tree/main/split_files/vae) | `vae` | `a70580f0213e6796` |
-
-それぞれ`shasum -a 256`で確認し、ComfyUIを再起動してから`./kit check --model anima-turbo`を実行します。
+ほかのモデルの名前は`flux-2-klein-4b`と`animagine-xl-4.0`です。`./kit use`だけを実行すると、登録したモデルを確認できます。
 
 ## 4. MangaLoft
 

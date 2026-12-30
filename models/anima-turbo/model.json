@@ -5,6 +5,12 @@
     {"node": "CLIPLoader", "input": "clip_name", "file": "qwen_3_06b_base.safetensors"},
     {"node": "VAELoader", "input": "vae_name", "file": "qwen_image_vae.safetensors"}
   ],
+  "references": 2,
+  "addon": {
+    "name": "Ref Adapter v2",
+    "node": "AnimaRefAdapter",
+    "file": "anima_ref_adapter_v2_r64.safetensors"
+  },
   "steps": 10,
   "cfg": 1.0,
   "sampler": "er_sde",

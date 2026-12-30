@@ -1,0 +1,3 @@
+{
+  "adapter": {"class_type": "AnimaRefAdapter", "inputs": {"model": ["1", 0], "vae": ["3", 0], "image": "{{pictures}}", "lora_name": "anima_ref_adapter_v2_r64.safetensors", "ref_guidance": 1.0, "correction": "none", "strength": 1.0, "ref_end": 1.0, "ref_megapixels": 1.0}}
+}

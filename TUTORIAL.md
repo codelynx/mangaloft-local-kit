@@ -7,7 +7,7 @@
 This six-panel page was made on 2026-12-29 with Claude Code, FLUX.2 klein 4B and MangaLoft, on a Mac mini with an M4 Pro and 64 GB of
 memory. It took a little over three hours from the first faces to the finished page, in English and Japanese. The person chose and commented; the agent did the rest. Your pictures will be different. Use your own story.
 
-**You need [FLUX.2 klein](INSTALL.md#optional-a-second-model-that-keeps-characters-the-same) to follow it exactly.** With only Animagine, the steps are the same,
+**You need [FLUX.2 klein](INSTALL.md#flux2-klein-keeps-characters-the-same) to follow it exactly.** With only Animagine, the steps are the same,
 but some work differently: see [With Animagine](#with-animagine) below.
 
 Boxes marked **Say** are examples of what you type to your agent. **Behind it** shows some of the commands from our own
@@ -229,6 +229,7 @@ Choose a story with one person, or one person and an animal. These pages were ma
 | "ComfyUI refused the recipe" | A model file is missing or has another name. `./kit check --model NAME` says which |
 | "MangaLoft isn't answering" | Open MangaLoft and switch on AI agent access. It goes off each time MangaLoft starts |
 | The agent can't reach either one | Its sandbox may block this computer's own addresses. Allow it when it asks |
+| "No model chosen yet" | Run `./kit use NAME` once in the kit's folder, for example `./kit use flux-2-klein-4b` |
 | The agent didn't ask which model | Tell it: `use klein` |
 | "isn't empty. Start in a new folder." | `kit new` needs an empty folder. Make a new one and start there |
 | A finished panel has the wrong pose or face | Correct the sketch, not the panel |

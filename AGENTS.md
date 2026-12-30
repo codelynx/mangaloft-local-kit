@@ -29,16 +29,27 @@ scipy); a new environment for each script can hang for minutes on a Mac.
 
 ## Which model
 
-| | Animagine XL 4.0, the default | FLUX.2 klein 4B | Anima Turbo |
-|---|---|---|---|
-| Choose it for | light, magic, mood; one character, or one and an animal | the same people in the same clothes; two people talking | black and white ink, action, two different people |
-| It reads | tags | sentences, and pictures of the characters | tags and sentences |
-| Its licence | see its guide | see its guide | **non-commercial use of the model only;** say so before they choose |
+| | Anima Turbo, then klein | FLUX.2 klein 4B alone | Anima Turbo alone | Animagine XL 4.0 |
+|---|---|---|---|---|
+| Choose it for | strong ink and action, with big costume mistakes corrected (black and white) | the same people and clothes; two people talking; color | the fastest black and white; simple costumes | light, magic, mood; one character, or one and an animal |
+| Faces and clothes | big mistakes corrected, small ones stay | stay close to the sheet | clothes drift between panels; less with its add-on | drift between panels |
+| It reads | words, then pictures of the characters | sentences, and pictures of the characters | tags and sentences | tags |
+| Commercial use of the model | **no,** because of Anima | see its guide | **no** | see its guide |
 
-`kit check` lists the models that are installed. If there are two or more, recommend one for the story and **ask the person which to use, as a question
-they can't miss**. If the person has only one, use that; don't make
-them download another. Write the choice in `story.md`. The commands below use Animagine. **For klein, add `--model flux-2-klein-4b` to every
-`kit check`, `kit storyboard` and `kit draw`,** read its guide, and follow these differences:
+There is no default. `kit check` lists the models that are installed. Recommend one way for the story and **ask the person, as a question they can't miss**;
+say the licence before they choose Anima. If only one model is installed, use that; don't make them download another. Write the choice in
+`story.md`, then let this Mac remember it:
+
+    kit use anima-turbo
+
+From then on `kit draw` and `kit storyboard` use it without `--model`. For Anima then klein, remember `anima-turbo` and add `--model flux-2-klein-4b` where klein
+draws. Anima has an optional, experimental add-on that lets it look at the character sheets (`--like`); `kit check` shows whether it is installed, and
+Anima's guide says when it helps. If a manga's `story.md` names another model than `kit use` shows, follow `story.md` and add `--model` to every command.
+
+**With Anima, then klein:** Anima draws the scenes, klein corrects the people. Follow klein's way for the characters below. In step 3, draw each scene
+with Anima in ink and give it to its panel as `"sketch"`; in step 4, klein redraws the approved ones. `models/anima-turbo/GUIDE.md` has the words for both.
+
+**With klein,** read its guide and follow these differences:
 
 - **Characters:** cast an actor, then try costumes. The picked full body is standing, arms down, calm, on white. That picture is the
   character's **reference**. Draw the other views and the feelings from it, one at a time, with `--like`.
@@ -47,8 +58,8 @@ them download another. Write the choice in `story.md`. The commands below use An
 - **Panels:** finish each approved sketch with `--like`: the sketch first, then the characters in it, also when there are two. No
   cutting out and pasting. The guide has the prompt.
 
-**For Anima, add `--model anima-turbo`** and read its guide. Alone, it works like Animagine: finished designs at once, fixed words, no
-pictures of the characters, and no `--avoid`; ask for a calm face in the prompt instead. Together with klein, it can draw the action panels and klein puts the right people in.
+**With Anima alone,** read its guide. It works like Animagine: finished designs at once, fixed words, no
+pictures of the characters unless its add-on is installed, and no `--avoid`; ask for a calm face in the prompt instead.
 
 ## The steps
 
@@ -98,8 +109,8 @@ If the person has no story yet, offer three that suit the model (its guide says 
 
 Write the story in `story.md`, one line per panel: who is in it, what they feel and what we see.
 
-**Ask these together with the story,** because every later step needs them, and recommend an answer: color or black and white; left to
-right or right to left; which model, if there are two or more. The paper size can wait for step 5.
+**Ask these together with the story,** because every later step needs them, and recommend an answer: color or black and white; the language of
+the words; left to right or right to left (left to right for English, unless the person says otherwise); which model or models, if there is a choice. The paper size can wait for step 5.
 
 ## 2. Characters
 
@@ -108,7 +119,7 @@ right or right to left; which model, if there are two or more. The paper size ca
 Finish **one character at a time**, the main one first: choose, make the sheet, get the approval, then the next. If the person brings
 a design, use it and start at the sheet.
 
-**With klein, cast an actor first,** as for a film. A face is easier to judge without a costume, and the actor can become anybody:
+**With klein, also after Anima, cast an actor first,** as for a film. A face is easier to judge without a costume, and the actor can become anybody:
 
 1. **Audition.** Draw about six actors: really different people in age, face, hair and build, who could play many parts. All wear the
    same plain white T-shirt, with no role and no props. The person picks one, or asks for another shuffle.
@@ -121,7 +132,7 @@ a design, use it and start at the sheet.
 
        kit choices 1-characters/baker-costumes-1.png --actor 1-characters/actor-a-202.png 1-characters/baker-v1-202.png ...
 
-**With Animagine or Anima, choose the finished design at once,** because a word added after the pick can change the face. Draw about six designs for
+**With Anima alone or Animagine, choose the finished design at once,** because a word added after the pick can change the face. Draw about six designs for
 this character: what kinds of people could play this role, and how would each change the story? Put skin, hair and clothes in the
 words before you draw, and with Animagine add `--avoid "frown, angry, furrowed brow"`.
 
@@ -139,10 +150,12 @@ For every set of choices:
 - **Look at all of them together before you show them.** If two could be mistaken for each other, replace one. Redraw a wrong one once; if
   it is still wrong, change the idea. A redraw needs a new name (`girl-b2`), because pictures are never overwritten. Keep what the
   story or the person has already decided.
-- Say in one line who each one is, and which you recommend. The person can mix: "B's hair, F's eyes".
+- Say in one line who each one is, with age and whether it is a man, a woman, a boy or a girl, and which you recommend. The person can mix: "B's hair, F's eyes".
 
 **The sheet.** Write the design as fixed words in `characters.json`
-and use them unchanged in every prompt.
+and use them unchanged in every prompt, with the neckline or collar. Before you show a sheet, check that **the clothes are the same in every picture on it**;
+a round neckline in one and a crossed collar in the next will change from panel to panel too. If the person changes a character later, change these words, the sheet, and every `draw` in
+`storyboard.json` before you draw again.
 
 - **klein:** every character with a name gets the same sheet, however small the part: front, side and back, standing, and about three feelings, the ones in the story's panel list first. Each is drawn from the picked full body;
   the guide has the words that work.
@@ -222,7 +235,8 @@ What the person approved in the storyboard is what they get: who, how close, whi
 
 - **klein** finishes the sketch itself (its guide, "From the sketch to the panel"). Draw one, and a second only if it is wrong. For
   one small mistake, correct that spot and leave the rest: a redraw makes new mistakes elsewhere.
-- **Anima** can ink its own sketch, or draw an action scene that klein then corrects (its guide has both).
+- **Anima, then klein:** the approved ink picture is klein's `image 1`; klein corrects big mistakes in clothes. Small ones, such as a wrong collar, stay, and so do objects and hands: pick a picture where they are right.
+- **Anima alone** can ink its own sketch, or its ink sketch is already the panel (its guide has both).
 - **Animagine** can't look at the sketch. Describe what it shows, draw two versions and pick. To keep a face, room and pose, keep the
   seed and size and change one or two words. Draw small characters and animals alone, then cut them out:
 
@@ -277,7 +291,7 @@ Then run `kit mangaloft call read_guide` and follow it: settings (ask about the 
 Render the page and every panel up close. Check: can it be followed; one hairstyle per person; the reading order;
 spelling; the smallest words; nothing important cut off. Then ask a fresh reader again, now with the words, without telling them the reading
 direction: in which order did you read the panels and balloons, and what happens? If they hesitate, first
-move a balloon, and update its place in `story.md`. If the panel layout has to change, return to step 3 for approval. A new caption or other words change what the person approved, so propose them and wait for a yes; then update
+move a balloon. After any move or mirroring, correct the places in `story.md`. If the panel layout has to change, return to step 3 for approval. A new caption or other words change what the person approved, so propose them and wait for a yes; then update
 `story.md` and `storyboard.json`, and check the page again. Tell the person plainly what is wrong, what you fixed, and
 what the model can't do. Then let them edit it: everything is still movable. A picture of the page:
 

@@ -32,12 +32,13 @@ strength  how freely the model leaves the guide: 0.8 follows it closely, 1 ignor
 import argparse, hashlib, json, pathlib, subprocess, sys
 from PIL import Image, ImageOps
 from _board import draw_page, picture, side_by_side
+from _model import chosen
 from _page import layout
 
 HERE = pathlib.Path(__file__).resolve().parent
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 p.add_argument("files", type=pathlib.Path, nargs="+", metavar="FILE", help="one or more storyboards, then the page to make")
-p.add_argument("--model", default="animagine-xl-4.0", help="a folder name in models/")
+p.add_argument("--model", help="a folder name in models/; without it, the one chosen with `kit use`")
 p.add_argument("--server", default="http://127.0.0.1:8188", help="ComfyUI's address")
 a = p.parse_args()
 *sources, target = a.files
@@ -45,6 +46,7 @@ if not sources or target.suffix == ".json":
     sys.exit("Give a storyboard, then the name of the page to make.")
 if target.exists():
     sys.exit(f"{target} exists. Choose another name.")
+a.model = chosen(a.model)
 model = json.loads((HERE.parent / "models" / a.model / "model.json").read_text())
 if "sketch" not in model:
     sys.exit(f"{a.model} has no sketch settings in its model.json.")

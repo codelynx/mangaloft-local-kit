@@ -7,13 +7,14 @@ Lightly redraw a picture, for example to blend a pasted cat into the scene:
 
 kit draw --from collage.png --strength 0.3 --out final --name p1 --prompt "..." --seeds 202
 
-Draw a person from their picture, with a model that can look at pictures (its GUIDE.md says so):
+Draw a person from their picture, with a model that can look at pictures (klein, or Anima with its add-on; see their GUIDE.md):
 
 kit draw --model flux-2-klein-4b --like nao.png toma.png --out panels --name p6 --size wide --prompt "The woman from image 1 and ..."
 
 Never overwrites: a picture that exists is skipped. A .json with the exact recipe is saved beside every picture.
 """
 import argparse, json, pathlib, sys, time, urllib.error, urllib.parse, urllib.request, uuid
+from _model import addon_ready, chosen
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -51,9 +52,24 @@ def add_references(graph, folder, names):
     return ends
 
 
+def add_adapter(graph, folder, names):
+    """For a model with adapter.json: put the pictures side by side and let the add-on read them. Goes in after the workflow."""
+    for number, name in enumerate(names, 1):
+        graph[f"like{number}"] = {"class_type": "LoadImage", "inputs": {"image": name}}
+    pictures = ["like1", 0]
+    for number in range(2, len(names) + 1):
+        graph[f"beside{number}"] = {"class_type": "ImageStitch", "inputs": {"image1": pictures, "image2": [f"like{number}", 0],
+            "direction": "right", "match_image_size": True, "spacing_width": 0, "spacing_color": "white"}}
+        pictures = [f"beside{number}", 0]
+    for node in graph.values():
+        if node["class_type"] == "KSampler":
+            node["inputs"]["model"] = ["adapter", 0]
+    graph |= fill(json.loads((folder / "adapter.json").read_text()), {"pictures": pictures})
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--model", default="animagine-xl-4.0", help="a folder name in models/")
+    p.add_argument("--model", help="a folder name in models/; without it, the one chosen with `kit use`")
     p.add_argument("--out", required=True, help="folder for the pictures")
     p.add_argument("--name", required=True)
     p.add_argument("--prompt", required=True)
@@ -66,6 +82,7 @@ def main():
     p.add_argument("--steps", type=int, help="fewer is faster and rougher; the default is in model.json")
     p.add_argument("--server", default="http://127.0.0.1:8188", help="ComfyUI's address")
     a = p.parse_args()
+    a.model = chosen(a.model)
     folder = ROOT / "models" / a.model
     model = json.loads((folder / "model.json").read_text())
     model["steps"] = a.steps or model["steps"]
@@ -93,6 +110,9 @@ def main():
         get("/system_stats")
     except OSError:
         sys.exit(f"ComfyUI isn't answering at {a.server}. Start it, then run this again.")
+    addon = model.get("addon") if a.like else None
+    if addon and not addon_ready(a.server, addon):
+        sys.exit(f"{model['name']} needs an add-on to look at pictures: {addon['name']}. It isn't installed. See INSTALL.md, step 3, or leave out --like.")
     image, likes = None, None
     for seed in a.seeds:
         target = out / f"{a.name}-{seed}.png"
@@ -105,8 +125,10 @@ def main():
         if likes is None:
             likes = [upload(a.server, pathlib.Path(x)) for x in a.like]
         graph = {}
-        ends = add_references(graph, folder, likes)
+        ends = {} if addon else add_references(graph, folder, likes)
         graph |= fill(workflow, {**model, **ends, "prompt": a.prompt + model["add"], "avoid": avoid, "width": width, "height": height, "seed": seed, "image": image, "strength": a.strength})
+        if addon:
+            add_adapter(graph, folder, likes)
         started = time.time()
         request = urllib.request.Request(a.server + "/api/prompt", json.dumps({"prompt": graph}).encode(), {"Content-Type": "application/json"})
         try:

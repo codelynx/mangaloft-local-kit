@@ -15,12 +15,12 @@ Do the work yourself. Speak their language, in short plain sentences. Show resul
 Check these and show one short list: ready, or missing and how big it is.
 
 - Apple silicon (`uname -m` says `arm64`), memory, free disk space. Stop on an Intel Mac. Below 32 GB of memory, say
-  it hasn't been tested. Below 15 GB free, ask them to make room first.
+  it hasn't been tested. Compare the free space with the models they choose, plus 5 GB; if it isn't enough, ask them to make room first.
 - `git` and `python3` (`xcode-select -p`), and `uv` (also look in `~/.local/bin`).
 - ComfyUI: does `http://127.0.0.1:8188` answer? Is there a `~/ComfyUI`? If not, ask whether they already have it
   somewhere else, and use that one. Everything below that says `~/ComfyUI` then means their folder.
-- The model file `animagine-xl-4.0-opt.safetensors` in ComfyUI's `models/checkpoints`.
-  `mdfind -name animagine-xl-4.0-opt.safetensors` finds a copy that is already on this Mac; don't download it twice.
+- The model files named in INSTALL.md, step 3, in ComfyUI's `models` folder. `mdfind -name FILE` finds a copy that is already on this Mac;
+  don't download it twice.
 - MangaLoft 1.3 or later in `/Applications`.
 
 ## 2. Install what is missing, in this order
@@ -28,13 +28,22 @@ Check these and show one short list: ready, or missing and how big it is.
 1. **Apple's command line tools:** `xcode-select --install`. They press Install in Apple's window. Wait until it's done.
 2. **uv:** the official installer in INSTALL.md, step 1. Use `~/.local/bin/uv` until a new Terminal window finds it.
 3. **ComfyUI** (about 2 GB): INSTALL.md, step 2.
-4. **The image model** (6.94 GB): show the model's page and say that it has its own licence. Then INSTALL.md, step 3.
-   Download in the background. Once it is running, measure the speed and tell them about how long is left, that the
+4. **The image models.** There is no default. Show these choices, recommend one, and ask. Download only what they choose:
+
+   | Choice | Download | Good to know |
+   |---|---|---|
+   | **Anima Turbo and FLUX.2 klein** | 22 GB | Anima's strong ink, and klein to keep characters the same or correct big mistakes. **Non-commercial use only,** because of Anima |
+   | FLUX.2 klein alone | 16 GB | faces and clothes stay close to the sheet; calmer pictures |
+   | Anima Turbo alone | 5.6 GB | fastest and smallest; clothes change between panels. **Non-commercial use only** |
+   | Animagine XL 4.0 | 6.9 GB | light and mood; faces and clothes change between panels |
+
+   klein and Anima have only been tried on a Mac with 64 GB of memory; say so if this one has less.
+   Show the model's page and say that it has its own licence. Then follow INSTALL.md, step 3.
+   Download in the background, each file under its name with `.part` at the end. Once it is running, measure the speed and tell them about how long is left, that the
    Mac must stay awake, and that they can ask you how far it is. Continue the same file if it stops.
-   Check the whole SHA-256: `6327eca98bfb6538dd7a4edce22484a1bbc57a8cff6b11d075d40da1afb847ac`.
-   Only then take `.part` off its name. Until then `kit check --model animagine-xl-4.0` must not say Ready.
-   Two more models are optional: FLUX.2 klein (16 GB) and Anima Turbo (5.6 GB, **non-commercial use only**; say so). Mention them once, and install
-   one only if they want it (INSTALL.md, step 3).
+   Check the start of its SHA-256 against INSTALL.md. Only then take `.part` off its name.
+   Anima has an optional, experimental add-on (INSTALL.md, step 3). Don't install it unless they ask for it or say yes: it is another project's program.
+   When `kit check --model NAME` says the model is there, run `kit use NAME` (for Anima and klein: `kit use anima-turbo`), so this Mac remembers it.
 5. **MangaLoft:** they get it from the App Store themselves.
 6. **The kit's own tools** (about 30 MB): `uv sync` in the kit's folder.
 

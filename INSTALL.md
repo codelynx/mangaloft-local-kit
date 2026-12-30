@@ -2,8 +2,8 @@
 
 [日本語](INSTALL.ja.md)
 
-For a Mac with Apple silicon (M1 or later). Allow about 10 GB of free disk space: about 7 GB for the image model and
-2 GB for ComfyUI. It takes about half an hour, most of it waiting for the model.
+For a Mac with Apple silicon (M1 or later). Allow 2 GB of free disk space for ComfyUI, and 6 to 22 GB for the image models you
+choose in step 3. It takes about half an hour, most of it waiting for the model.
 
 > **Tried on 2026-12-26** on a MacBook Pro (M1 Max, 32 GB) that already had Apple's tools and Homebrew: no problems, 20
 > minutes plus reading. A brand-new Mac hasn't been tried. If a step fails, please tell us which.
@@ -49,7 +49,55 @@ nothing. Press Control-C there to stop it. After a restart of the Mac, start it 
 we haven't tried it with this kit. If its address isn't `http://127.0.0.1:8188`, add `--server ADDRESS` to `draw.py`
 and `check.py`.
 
-## 3. The image model
+## 3. The image models
+
+Choose first, and install only what you choose. You can add another later.
+
+| Choice | Download | Good to know |
+|---|---|---|
+| **Anima Turbo and FLUX.2 klein** | 22 GB | our recommendation for black and white: Anima's strong ink, and klein to keep characters the same or correct big mistakes. **Non-commercial use only,** because of Anima |
+| FLUX.2 klein alone | 16 GB | faces and clothes stay close to the sheet; calmer pictures |
+| Anima Turbo alone | 5.6 GB | fastest and smallest; clothes change between panels. **Non-commercial use only** |
+| Animagine XL 4.0 | 6.9 GB | light and mood; faces and clothes change between panels |
+
+klein and Anima have only been tried on a Mac with 64 GB of memory.
+
+### Anima Turbo: fast black and white ink
+
+[Anima Turbo](https://huggingface.co/circlestone-labs/Anima) draws strong black and white manga in half the time ([its guide](models/anima-turbo/GUIDE.md)).
+**Read its licence first: the model is for non-commercial use only,** although the pictures you make may be sold. It needs 5.6 GB, in three files:
+
+| File | Size | From | Into `~/ComfyUI/models/` | SHA-256 starts with |
+|---|---|---|---|---|
+| `anima-turbo-v1.2.safetensors` | 4.18 GB | [the model's page](https://huggingface.co/circlestone-labs/Anima/tree/main/split_files/diffusion_models) | `diffusion_models` | `61399914175858db` |
+| `qwen_3_06b_base.safetensors` | 1.19 GB | [the model's page](https://huggingface.co/circlestone-labs/Anima/tree/main/split_files/text_encoders) | `text_encoders` | `cd2a512003e2f9f3` |
+| `qwen_image_vae.safetensors` | 0.25 GB | [the model's page](https://huggingface.co/circlestone-labs/Anima/tree/main/split_files/vae) | `vae` | `a70580f0213e6796` |
+
+Check each one with `shasum -a 256`, restart ComfyUI, then run `./kit check --model anima-turbo`.
+
+**Optional and experimental: let Anima look at your characters.** An add-on for ComfyUI, [Ref Adapter v2](https://github.com/ArcAnima/ComfyUI-Anima-Ref-Adapter), keeps
+clothes more alike from panel to panel. It is a young project by other people, and its program runs on your Mac, so install it only if you want that. Its file (0.18 GB) is
+for non-commercial use, like Anima. This is the version we tried, with ComfyUI 0.34.0 on one Mac:
+
+    cd ~/ComfyUI/custom_nodes && git clone https://github.com/ArcAnima/ComfyUI-Anima-Ref-Adapter && cd ComfyUI-Anima-Ref-Adapter && git checkout f02d54dd34593b4d4ce27b38de2a996049aeac58
+
+Then download `anima_ref_adapter_v2_r64.safetensors` from [its page](https://huggingface.co/ElectronGirl/anima-ref-adapter/tree/main) into `~/ComfyUI/models/loras`
+(SHA-256 starts with `71dda6079e18d354`) and restart ComfyUI. `./kit check --model anima-turbo` then shows the add-on.
+
+### FLUX.2 klein: keeps characters the same
+
+[FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) can look at a picture of your character and
+draw the same person again ([its guide](models/flux-2-klein-4b/GUIDE.md)). It needs 16 GB, in three files:
+
+| File | Size | From | Into `~/ComfyUI/models/` | SHA-256 starts with |
+|---|---|---|---|---|
+| `flux-2-klein-4b.safetensors` | 7.75 GB | [the model's page](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/tree/main) | `diffusion_models` | `ec3d4e733a771f61` |
+| `qwen_3_4b.safetensors` | 8.04 GB | [Comfy-Org](https://huggingface.co/Comfy-Org/flux2-klein-4B/tree/main/split_files/text_encoders) | `text_encoders` | `6c671498573ac2f7` |
+| `flux2-vae.safetensors` | 0.34 GB | [Comfy-Org](https://huggingface.co/Comfy-Org/flux2-klein-4B/tree/main/split_files/vae) | `vae` | `868fe7b343cc8f3a` |
+
+Check each one with `shasum -a 256`, restart ComfyUI, then run `./kit check --model flux-2-klein-4b`.
+
+### Animagine XL 4.0
 
 Read the [model's page](https://huggingface.co/cagliostrolab/animagine-xl-4.0) and its licence first. Then download one
 file, `animagine-xl-4.0-opt.safetensors` (6.94 GB), either from the page's **Files** tab or with:
@@ -67,31 +115,13 @@ you do, so a half-finished download can't be used by mistake:
 
     cd ~/ComfyUI/models/checkpoints && mv -n animagine-xl-4.0-opt.safetensors.part animagine-xl-4.0-opt.safetensors
 
-### Optional: a second model that keeps characters the same
+### Tell the kit
 
-[FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) can look at a picture of your character and
-draw the same person again ([its guide](models/flux-2-klein-4b/GUIDE.md)). It needs 16 GB more disk space, in three files:
+The kit has no default model. Name the one it should draw with; it remembers. For Anima and klein, name Anima:
 
-| File | Size | From | Into `~/ComfyUI/models/` | SHA-256 starts with |
-|---|---|---|---|---|
-| `flux-2-klein-4b.safetensors` | 7.75 GB | [the model's page](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/tree/main) | `diffusion_models` | `ec3d4e733a771f61` |
-| `qwen_3_4b.safetensors` | 8.04 GB | [Comfy-Org](https://huggingface.co/Comfy-Org/flux2-klein-4B/tree/main/split_files/text_encoders) | `text_encoders` | `6c671498573ac2f7` |
-| `flux2-vae.safetensors` | 0.34 GB | [Comfy-Org](https://huggingface.co/Comfy-Org/flux2-klein-4B/tree/main/split_files/vae) | `vae` | `868fe7b343cc8f3a` |
+    ./kit use anima-turbo
 
-Check each one with `shasum -a 256`, restart ComfyUI, then run `./kit check --model flux-2-klein-4b`.
-
-### Optional: a fast model for black and white ink
-
-[Anima Turbo](https://huggingface.co/circlestone-labs/Anima) draws strong black and white manga in half the time ([its guide](models/anima-turbo/GUIDE.md)).
-**Read its licence first: the model is for non-commercial use only,** although the pictures you make may be sold. It needs 5.6 GB, in three files:
-
-| File | Size | From | Into `~/ComfyUI/models/` | SHA-256 starts with |
-|---|---|---|---|---|
-| `anima-turbo-v1.2.safetensors` | 4.18 GB | [the model's page](https://huggingface.co/circlestone-labs/Anima/tree/main/split_files/diffusion_models) | `diffusion_models` | `61399914175858db` |
-| `qwen_3_06b_base.safetensors` | 1.19 GB | [the model's page](https://huggingface.co/circlestone-labs/Anima/tree/main/split_files/text_encoders) | `text_encoders` | `cd2a512003e2f9f3` |
-| `qwen_image_vae.safetensors` | 0.25 GB | [the model's page](https://huggingface.co/circlestone-labs/Anima/tree/main/split_files/vae) | `vae` | `a70580f0213e6796` |
-
-Check each one with `shasum -a 256`, restart ComfyUI, then run `./kit check --model anima-turbo`.
+The other names are `flux-2-klein-4b` and `animagine-xl-4.0`. `./kit use` alone shows your choice.
 
 ## 4. MangaLoft
 
@@ -104,7 +134,7 @@ Go to this kit's folder (`cd `, then drag it into the window) and run:
     uv sync
     python3 scripts/check.py
 
-The first line downloads the three packages the scripts share, about 30 MB. The second lists what is ready and what is
+The first line downloads the three packages the scripts share, about 30 MB. The second, the same as `./kit check`, lists what is ready and what is
 missing, and changes no settings. The first check can take a few minutes, because macOS inspects the new packages. When it says **Ready**, go to [TUTORIAL.md](TUTORIAL.md).
 
 ## Remove it
