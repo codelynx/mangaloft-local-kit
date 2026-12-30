@@ -42,7 +42,7 @@ claude
 (With Codex, open that folder in the app.) Then paste this, with the place where you put the kit:
 
 ```
-Read ~/mangaloft-local-kit/AGENTS.md and make a one-page manga with me.
+Read ~/.mangaloft/local-production-kit/AGENTS.md and make a one-page manga with me.
 Suggest three stories that suit the model, and wait for me to choose.
 Show me the characters and the storyboard before you draw any panels.
 ```

@@ -37,10 +37,10 @@ mkdir -p ~/Documents/my-first-manga && cd ~/Documents/my-first-manga
 claude
 ```
 
-Codexの場合は、アプリでこのフォルダーを開きます。続けて次の文を貼り付けます。`~/mangaloft-local-kit`は、キットを置いた場所に書き換えてください。
+Codexの場合は、アプリでこのフォルダーを開きます。続けて次の文を貼り付けます。`~/.mangaloft/local-production-kit`は、キットを置いた場所に書き換えてください。
 
 ```
-~/mangaloft-local-kit/AGENTS.mdを読んで、1ページの漫画を一緒に作ってください。
+~/.mangaloft/local-production-kit/AGENTS.mdを読んで、1ページの漫画を一緒に作ってください。
 このモデルに向いたストーリーを3つ提案して、私が選ぶまで待ってください。
 コマの絵を描く前に、キャラクターと絵コンテを見せてください。
 ```

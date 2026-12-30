@@ -21,7 +21,7 @@ Before you begin, run `kit check`, and put these right first:
 - **Something isn't installed:** follow `SETUP.md`.
 
 **Two folders.** This kit is the toolbox: read it, don't change it. Each manga has its own folder, and you work there. In the
-commands below, `kit` means the file `kit` in this kit's folder, for example `~/mangaloft-local-kit/kit`. Run it from the
+commands below, `kit` means the file `kit` in this kit's folder, for example `~/.mangaloft/local-production-kit/kit`. Run it from the
 manga's folder.
 
 Run small scripts of your own with `kit run scripts/my-script.py`. They then share the kit's environment (numpy, pillow,

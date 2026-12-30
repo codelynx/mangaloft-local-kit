@@ -10,6 +10,16 @@ Do the work yourself. Speak their language, in short plain sentences. Show resul
 - No `sudo`. Don't change security settings. Never ask for a password; Apple's own windows are for the person to fill in.
 - If a step fails, say which one and what you will try. Don't work around a refusal.
 
+## The kit's own folder
+
+The kit belongs in `~/.mangaloft/local-production-kit`. If it is somewhere else and the person chose that place, leave it there and use that path below.
+Before 2026-12-30 the folder was `~/.mangaloft/local-kit`. If only the old one exists, tell the person, then rename it:
+
+    mv -n ~/.mangaloft/local-kit ~/.mangaloft/local-production-kit
+
+Then update it (`git pull`) and run `uv sync` in it. If both exist, ask. A manga folder made before the change still names the old place
+in its `AGENTS.md`: correct that path when you open the manga.
+
 ## 1. Look
 
 Check these and show one short list: ready, or missing and how big it is.
@@ -65,13 +75,13 @@ The model can download while you do the other steps.
 
 ## 4. Try it
 
-1. Run `~/.mangaloft/local-kit/kit check`. Fix what it names until it says **Ready**.
+1. Run `~/.mangaloft/local-production-kit/kit check`. Fix what it names until it says **Ready**.
 2. Draw one test picture and show it. Now they know it works. Put it in a new folder of its own, not in the kit
    (`kit draw -h` explains how).
 3. Offer to make a folder for their first manga, such as `~/Documents/my-first-manga`.
 4. Give them this to paste in a new chat opened on that folder, in their language:
 
-       Read ~/.mangaloft/local-kit/AGENTS.md and make a one-page manga with me.
+       Read ~/.mangaloft/local-production-kit/AGENTS.md and make a one-page manga with me.
        Suggest three stories that suit the model, and wait for me to choose.
        Show me each step when it's done, and wait for my yes.
 

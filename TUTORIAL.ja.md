@@ -39,10 +39,10 @@
 
 ## 1. ストーリーを選ぶ
 
-**入力する文**（`~/mangaloft-local-kit`は、キットを置いた場所に書き換えます）
+**入力する文**（`~/.mangaloft/local-production-kit`は、キットを置いた場所に書き換えます）
 
 ```
-~/mangaloft-local-kit/AGENTS.mdを読んで、1ページの漫画を一緒に作ってください。
+~/.mangaloft/local-production-kit/AGENTS.mdを読んで、1ページの漫画を一緒に作ってください。
 このモデルに向いたストーリーを3つ提案して、私が選ぶまで待ってください。
 ```
 
@@ -99,7 +99,7 @@ Bにします。
 これでお願いします。次のキャラクターに進んでください。
 ```
 
-**裏側：** どの絵も、選んだ絵を`--like`でモデルに見せて描いています。`kit`は、キットのフォルダーにある`kit`というファイルのことです。手で入力するときは、`~/mangaloft-local-kit/kit draw …`のように場所も書きます。
+**裏側：** どの絵も、選んだ絵を`--like`でモデルに見せて描いています。`kit`は、キットのフォルダーにある`kit`というファイルのことです。手で入力するときは、`~/.mangaloft/local-production-kit/kit draw …`のように場所も書きます。
 
     kit draw --model flux-2-klein-4b --like 1-characters/knight-actor-c-202-gray.png --size tall --out 1-characters --name knight-v2 --seeds 202 \
       --prompt "The same man from the reference image, now dressed as a giant black knight in plain solid black plate armor with thin white

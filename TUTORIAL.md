@@ -44,7 +44,7 @@ The kit stays where it is. If the agent asks whether it may read the kit's folde
 **Say** (with the place where you put the kit)
 
 ```
-Read ~/mangaloft-local-kit/AGENTS.md and make a one-page manga with me.
+Read ~/.mangaloft/local-production-kit/AGENTS.md and make a one-page manga with me.
 Suggest three stories that suit the model, and wait for me to choose.
 ```
 
@@ -104,7 +104,7 @@ Good. Go on with the next character.
 ```
 
 **Behind it:** each picture is drawn from the one you picked, with `--like`. `kit` is the file `kit` in the kit's folder; by hand, type its whole
-place, such as `~/mangaloft-local-kit/kit draw ...`.
+place, such as `~/.mangaloft/local-production-kit/kit draw ...`.
 
     kit draw --model flux-2-klein-4b --like 1-characters/knight-actor-c-202-gray.png --size tall --out 1-characters --name knight-v2 --seeds 202 \
       --prompt "The same man from the reference image, now dressed as a giant black knight in plain solid black plate armor with thin white

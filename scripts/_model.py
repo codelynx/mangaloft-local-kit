@@ -2,7 +2,8 @@
 import json, pathlib, sys, urllib.request
 
 MODELS = pathlib.Path(__file__).resolve().parent.parent / "models"
-MEMORY = pathlib.Path.home() / ".mangaloft/local-kit-model.txt"
+MEMORY = pathlib.Path.home() / ".mangaloft/local-production-kit-model.txt"
+OLD_MEMORY = MEMORY.with_name("local-kit-model.txt")  # its name before 2026-12-30
 
 
 def available():
@@ -10,7 +11,7 @@ def available():
 
 
 def remembered():
-    return MEMORY.read_text().strip() if MEMORY.is_file() else ""
+    return next((f.read_text().strip() for f in (MEMORY, OLD_MEMORY) if f.is_file()), "")
 
 
 def chosen(name=None):
