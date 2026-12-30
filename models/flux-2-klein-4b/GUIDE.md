@@ -52,7 +52,8 @@ head visible with space around it, plain white background.` Then the style.
 
 The costume, from the actor's picture, `--size tall`: `The same woman from the reference image, now dressed as ...`, the clothes from hat to shoes, `Full body from
 head to shoes, standing straight, facing the viewer. Both arms hang down at her sides, empty hands. The whole figure is visible with space above
-and below. Keep her round face, soft double chin, small nose and thin eyebrows exactly as in the reference.`
+and below. Keep her age of about 65, short plump body, round face, soft double chin, small nose and short wavy dark grey hair exactly as in the reference.`
+Don't leave the last sentence out: without it the same actor came back about 30 and slim. To change the age on purpose, change it there.
 
 - **Side,** from the front picture: `seen exactly from the side, in full profile facing left: only one eye, one ear and one arm are visible, her nose
   and chin point to the left, and both shoes point to the left.`

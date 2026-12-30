@@ -4,16 +4,19 @@ Strong ink lines and solid blacks, close to printed manga, in half of Animagine'
 look at pictures of your characters, so faces and clothes drift from panel to panel.
 
 **Official page:** https://huggingface.co/circlestone-labs/Anima
-**Licence of the model:** CircleStone Labs Non-Commercial License 1.2. Read it there. As we understand it, you may use the pictures for
-anything, also to sell them, but you may **run** the model only for non-commercial purposes, such as a hobby. **Tell the person this before they
-choose it.** If the page is paid work, or for a company, choose another model or ask the makers for a commercial licence. This kit doesn't include the model.
-**Tried on:** M4 Pro, 64 GB, 2026-12-29: about 42 seconds a picture. About 30 pictures, black and white only. Not tried with less memory;
+**Licence of the model:** CircleStone Labs Non-Commercial License 1.2. Read it there. As we understand it, the pictures may be used
+commercially, within the licence's restrictions, but the model may be **run** only for non-commercial, non-production purposes, such as a personal
+hobby. **Tell the person this before they choose it.** For paid work, or for a company, choose another model or ask CircleStone Labs for a commercial licence. This kit doesn't include the model.
+**Tried on:** M4 Pro, 64 GB, 2026-12-29: about 42 seconds a picture. About 90 pictures and one finished page with Anima alone, black and white only. Not tried with less memory;
 its files are 5.6 GB together.
 
 ## What it does well
 
 Black and white ink, action, streets and shops full of detail. Two different people in one picture without mixing them up: in our
 trial they stayed apart every time, where Animagine gave the girl the man's glasses.
+
+Also wolves, growling or asleep, firelight, night and snow, and two people with several wolves in one picture. One character with a
+strong, simple shape (a huge witch hat, a black hime cut) stayed recognizable through a whole sheet and a whole page.
 
 ## What it does badly, and how to live with it
 
@@ -23,7 +26,12 @@ trial they stayed apart every time, where Animagine gave the girl the man's glas
 | It doesn't remember a person | The same fixed words every time, or let klein put the right people in (below) |
 | Close-ups come out too wide, down to the waist | Leave out skirts, aprons and shoes. Crop, or choose Animagine for a big emotional face |
 | Bread, balls and other round things float, or are too big | Draw two or three, and pick by hands and objects first |
+| Clothes drift between panels: a dress becomes trousers, a cape changes from dark to light, armor grows on arms and legs | One plain piece of clothing for each person, and "loose white cloth sleeves" instead of "no arm armor". Pick by clothes too when you choose between tries |
+| It draws what you name, also when you say it shouldn't be there | Leave the word out. For a back view leave out eyes and face: `(from behind:1.4), (back view:1.3), facing away, back of head` |
+| "Sleeping" people stand with open eyes when their full costume is described | Pose first: `sitting, leaning on another, head on shoulder, closed eyes`, and few words about clothes |
+| Many small glowing eyes become a crowd of little figures | Ask for one or two whole animals |
 | Hands that point or hold go wrong | Choose another pose, or hide them |
+| Swords are too long, upside down or cross somebody | "a short sword, its blade only as long as her forearm". Draw three and pick by the sword and the hands |
 | "Panel" can give two panels in one picture | Don't use the word |
 | Made-up writing on shop signs | Look for it, and paint it out |
 
@@ -48,6 +56,11 @@ or a full row of tags; short prompts give surprises. Quality words are added for
       --prompt "the panel's words, crisp ink lines, (monochrome:1.4), (greyscale:1.4), manga"
 
 We tried this once.
+
+You may not need it. With `(monochrome:1.4), (greyscale:1.4), manga, crisp ink lines, solid blacks` at the start of the panel's words, the
+storyboard sketches of our one page with Anima alone were good enough to become the panels, after small painted repairs (an eye, a pouch,
+a hand). Before you spend time on another drawing pass, and before you show the storyboard, **check every sketch at full size:** hands,
+swords, hats on heads, clothes, and who is missing. If somebody says "Stay behind me!", there must be somebody behind them.
 
 ## Anima draws, klein puts the right people in
 
@@ -74,4 +87,5 @@ Same words, seed and size: exactly the same picture, on the same computer. With 
 
 ## Stories that suit it
 
-Chases, comedy, two very different people, streets and shops, in black and white. Not yet tried: color, animals as characters, magic.
+Chases, comedy, two very different people, streets and shops, in black and white. Wolves and a quiet, dramatic scene also went well on one finished page.
+Not yet tried: color, and big magic effects; one small spark worked.

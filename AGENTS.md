@@ -70,7 +70,8 @@ Every step works the same way:
 - **Whole before parts:** fix what the reader wouldn't understand first, details last.
 - **Go back, don't patch:** a problem belongs to the step that caused it. If the story fails in the panels, return to the storyboard.
   Then check the later steps again.
-- **Write it down:** tick the approval in `story.md` only after the person says yes, with what they decided. If you go back, untick it. A later agent must
+- **Write it down:** tick the approval in `story.md` only after the person says yes, with what they decided. A yes covers only what you
+  asked: an OK to the panel order doesn't approve the pictures. If something else is still open, ask again. If you go back, untick it. A later agent must
   be able to open the folder and know where things stand.
 
 The person may bring their own story, storyboard or characters. Use them, and start at the first step that is still open.
@@ -133,6 +134,8 @@ For every set of choices:
 - **One drawing style for the whole cast,** the same style words in every prompt. It is hard to change later.
 - **Big, simple marks,** two or three (hair shape, one plain piece of clothing). No badges, buckles, patterns or small
   accessories: the model can't repeat them. If the person wants one, say so before drawing.
+- **The story's own time and place.** Name it in every costume prompt ("ancient Roman wool tunic, rope belt, laced sandals"), and check
+  that clothes, shoes and fastenings suit it before you show the choices. Watch for modern-looking boots, belt buckles, T-shirts and zips.
 - **Look at all of them together before you show them.** If two could be mistaken for each other, replace one. Redraw a wrong one once; if
   it is still wrong, change the idea. A redraw needs a new name (`girl-b2`), because pictures are never overwritten. Keep what the
   story or the person has already decided.
@@ -183,9 +186,20 @@ each moment match its weight? Then the parts: is everybody introduced, is the ca
 story needs appear, is there room for the words in reading order? Say in the
 prompt how tall people are beside each other, and close the eyes of somebody who bows, or they seem to look at something. Fix what fails before you show it.
 
+Then look at every sketch at full size, beside the character sheets:
+
+- **The right people:** correct what makes somebody look like another person, another age or another build, or changes the action or the
+  meaning. klein copies it into the finished panel. Leave harmless differences in folds, shading and small accessories.
+- **Hands and objects:** the number of hands, the length of a sword, a hat that sits on the head. Is everybody there whom the words need?
+- **Order:** where time or place changes between two panels, could a new reader follow it? If the pictures alone leave it unclear, plan a
+  short caption ("One day", 「ある日」). Give it to its panel under `say`, by `caption`.
+- **Room:** decide where every balloon and caption goes, and check that the space is really empty, away from faces and hands. Vertical Japanese needs a
+  tall space, about a fifth of a half-width panel's width. If there is none, sketch again with the people lower or to one side.
+  Write the places in `story.md`, by panel ("Panel 3: grandmother upper right, knight lower left"), and use them in step 5.
+
 Show it, say in one or two sentences what you were trying to do, and ask what to change. Change the structure first (add, drop,
 merge or reorder panels), then the sizes, then the poses. **With klein, the finished panel copies the sketch:** pose, framing, people, things and also the
-expression. Get them right here, where a try costs one minute, not three. Small differences in the faces don't matter yet.
+expression. Get them right here, where a try costs one minute, not three. Only small differences in a face can wait.
 
 You can correct a sketch yourself, for example by painting a rough shape or pasting a part from the sheet. Give the corrected picture
 to its panel as `"sketch"`.
@@ -246,8 +260,8 @@ Start with an empty folder, so the document stays in the project:
 
     mkdir 4-page/my-story.mangaloft && open -a MangaLoft 4-page/my-story.mangaloft
 
-Then run `kit mangaloft call read_guide` and follow it: settings (ask about the paper; color and
-reading direction are in `story.md`), panels, one picture layer and one lettering layer per panel, balloons, tails. Notes that save time:
+Then run `kit mangaloft call read_guide` and follow it: settings (ask about the paper, and confirm it by its exact name in MangaLoft, such as
+"B4 Commercial Manga", because "magazine size" can mean B4 or B5; color and reading direction are in `story.md`), panels, one picture layer and one lettering layer per panel, balloons, tails. Notes that save time:
 
 - Set the settings before anything else; they are fixed once the document has content.
 - A new document has six pages. Move the extra ones to Trash **from the last page backwards**.
@@ -261,7 +275,12 @@ reading direction are in `story.md`), panels, one picture layer and one letterin
 - Give ordinary speech `maxFontSize` 12 yourself: MangaLoft 1.3 goes up to 32 without it. Go larger only for shouting.
 
 Render the page and every panel up close. Check: can it be followed; one hairstyle per person; the reading order;
-spelling; the smallest words; nothing important cut off. Tell the person plainly what is wrong, what you fixed, and
+spelling; the smallest words; nothing important cut off. Then ask a fresh reader again, now with the words, without telling them the reading
+direction: in which order did you read the panels and balloons, and what happens? If they hesitate, first
+move a balloon, and update its place in `story.md`. If the panel layout has to change, return to step 3 for approval. A new caption or other words change what the person approved, so propose them and wait for a yes; then update
+`story.md` and `storyboard.json`, and check the page again. Tell the person plainly what is wrong, what you fixed, and
 what the model can't do. Then let them edit it: everything is still movable. A picture of the page:
 
     kit mangaloft call render_page '{"documentId": "...", "index": 0}' --save 4-page/my-story.png
+
+At the end, ask the person to save with ⌘S, close the document and open it again: are the pictures, balloons and words still there, and editable?
