@@ -26,7 +26,7 @@
 | [uv](https://docs.astral.sh/uv/)とPython 3 | スクリプトの実行に使います |
 | AIエージェント | ファイルを読み、コマンドを実行できるもの。試したものは[HARNESSES.md](HARNESSES.md)（英語）にあります |
 
-![『月をかじったうさぎ』](examples/moon-rabbit/finished.jpg)
+![『最強の騎士』](examples/strongest-knight/finished-ja.jpg)
 
 ## 最初の1ページを作る
 
@@ -44,7 +44,7 @@ Codexの場合は、アプリでこのフォルダーを開きます。続けて
 ```
 ~/mangaloft-local-kit/AGENTS.mdを読んで、1ページの漫画を一緒に作ってください。
 このモデルに向いたストーリーを3つ提案して、私が選ぶまで待ってください。
-コマの絵を描く前に、絵コンテとキャラクターシートを見せてください。
+コマの絵を描く前に、キャラクターと絵コンテを見せてください。
 ```
 
 ストーリー、キャラクター、絵コンテ、セリフなしのページの順に、1つずつ確認しながら進めます。最後にMangaLoftで自分の手を入れて完成です。
@@ -76,7 +76,7 @@ my-first-manga/
 - **エージェントの進め方を変える：** `AGENTS.md`を編集します。普通のテキストで、日本語に書き換えても構いません。
 - **大きく作り変える：** フォークして自由に使ってください。
 
-`examples/moon-rabbit`と`examples/a-little-rain`は完成したページの例です。[『くしゃみの魔女』](examples/sneezing-witch/README.ja.md)では、同じ話を2回作り、失敗した版と直した版を並べています。
+`examples/strongest-knight`はチュートリアルのページ、`examples/lighthouse-letter`は2人が出てくる別のページで、どちらもFLUX.2 kleinで描きました。`examples/moon-rabbit`と`examples/a-little-rain`はAnimagineで描いたページです。[『くしゃみの魔女』](examples/sneezing-witch/README.ja.md)では、同じ話を2回作り、失敗した版と直した版を並べています。
 
 ## ライセンス
 

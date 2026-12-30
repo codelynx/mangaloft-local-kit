@@ -1,145 +1,239 @@
-# Tutorial: make "A Little Rain"
+# Tutorial: make "The Strongest Knight"
 
 [日本語](TUTORIAL.ja.md)
 
-![The finished page](examples/a-little-rain/finished.jpg)
+![The finished page](examples/strongest-knight/finished.jpg)
 
-This five-panel page was made on 2026-12-26 with Codex, Animagine XL 4.0 and MangaLoft 1.4.0, on a Mac mini with an
-M4 Pro. It took a little under two hours from the first faces to the finished page. The person chose and commented; the
-agent did the rest. You won't get the same pictures, and you don't need to. Use your own story.
+This six-panel page was made on 2026-12-29 with Claude Code, FLUX.2 klein 4B and MangaLoft, on a Mac mini with an M4 Pro and 64 GB of
+memory. It took a little over three hours from the first faces to the finished page, in English and Japanese. The person chose and commented; the agent did the rest. Your pictures will be different. Use your own story.
 
-**The kit has changed since.** The image model now sketches the storyboard in pencil, before the characters. Your agent
-follows the new order by itself; where this page differs, go by the agent.
+**You need [FLUX.2 klein](INSTALL.md#optional-a-second-model-that-keeps-characters-the-same) to follow it exactly.** With only Animagine, the steps are the same,
+but some work differently: see [With Animagine](#with-animagine) below.
 
-Read right to left. Boxes marked **Say** are what you type to your agent. **Behind it** shows what the agent runs, in
-case you want to do it by hand.
+Boxes marked **Say** are examples of what you type to your agent. **Behind it** shows some of the commands from our own
+production, for readers who want to know what the agent does. They use files made along the way, so they are not a complete sequence to run by hand.
+
+The agent stops after each step and asks you:
+
+| Step | What you get | What you check |
+|---|---|---|
+| 1. Story | `story.md` | which story, color, reading direction, model |
+| 2. Characters | `1-characters/` | who they are and how they look, one at a time |
+| 3. Storyboard | `2-storyboard/` | the story, the layout, the poses and the words |
+| 4. Panels | `3-panels/` | can the page be followed without words? |
+| 5. Page | `4-page/` | the page, which you finish in MangaLoft |
+
+In a hurry? Say `go to the end` at any point. The agent then goes on without asking.
 
 ## Before you start
 
-Follow [INSTALL.md](INSTALL.md). Then, with ComfyUI and MangaLoft open, run this in the kit folder. It should say **Ready**:
+Follow [INSTALL.md](INSTALL.md). Then, with ComfyUI and MangaLoft open, run this in the kit's folder. It should say **Ready**, and
+it lists the image models you have:
 
-    python3 scripts/check.py
+    ./kit check
+
+Make an empty folder for your manga and start your agent there. With Codex, open that folder in the app.
+
+    mkdir -p ~/Documents/strongest-knight && cd ~/Documents/strongest-knight
+    claude
+
+The kit stays where it is. If the agent asks whether it may read the kit's folder, allow it.
 
 ## 1. Choose a story
 
-**Say**
+**Say** (with the place where you put the kit)
 
 ```
-Read AGENTS.md and make a one-page manga with me.
+Read ~/mangaloft-local-kit/AGENTS.md and make a one-page manga with me.
 Suggest three stories that suit the model, and wait for me to choose.
-Show me the wordless rough before you draw final pictures.
 ```
 
-We got three ideas and chose the one with a girl, a kitten and a rain cloud. The kitten came in later, out of nowhere,
-so we asked for it in panel 1:
+We chose this one, in black and white, left to right, with klein:
 
-```
-2. Please put the kitten in panel 1 too, small and in the distance.
-```
+1. A giant knight strides home from a victory. His tiny grandmother waves at the door.
+2. At the table, he can't open a jar of pickles.
+3. He tries his sword, then his hammer. The jar wins.
+4. His grandmother reaches for the jar.
+5. Pop. It opens. He can't believe it.
+6. He kneels before her as if she were his queen.
 
-The story, one line per panel:
+The joke works without words, and nobody can mix up the people: one is huge and black, the other tiny and white. klein suits it, because
+the knight is in every panel.
 
-1. A girl sits alone under a tiny rain cloud. Far down the path, a kitten.
-2. The kitten walks up to her boots.
-3. It jumps up. She is surprised.
-4. It falls asleep in her arms. She smiles.
-5. The rain is gone. She looks up at a rainbow.
+**Behind it:** `kit new` fills the folder. The story and everything you approve are written in `story.md`, so you can stop here and
+carry on another day: start your agent in the same folder.
 
-## 2. Choose a face
+## 2. Cast the characters
 
-![Four faces](examples/a-little-rain/faces.jpg)
+One character at a time. Here is the knight.
+
+**First the actor.** The agent draws about six different people in the same white T-shirt. Without a costume, you look only at the face.
+
+![Six actors](examples/strongest-knight/actors.jpg)
 
 **Say**
 
 ```
-C. Go ahead with the wordless rough.
+C
 ```
 
-We chose C: lonely, clean black hair, and facing left, the way the page is read. B has a gray streak in her hair, and
-that kind of mistake tends to come back. Her fixed words were:
+None of them right? Say `show me six other people`.
 
-    1girl, solo, (black hair:1.3), bob cut, plain yellow raincoat, hood down
+**Then the costume.** The same actor, dressed in different ways:
+
+![The actor and four versions of the knight](examples/strongest-knight/costumes.jpg)
+
+**Say**
+
+```
+B
+```
+
+You can also mix: `B's armor with D's fur collar`. Plain clothes in one strong tone are the easiest to keep the same in every panel.
+
+**Then the sheet.** Front, side, back, and the feelings the story needs:
+
+![The knight's sheet](examples/strongest-knight/sheet.jpg)
+
+Check that it is the same person everywhere, and that the feelings from your story are there.
+
+**Say**
+
+```
+Good. Go on with the next character.
+```
+
+**Behind it:** each picture is drawn from the one you picked, with `--like`. `kit` is the file `kit` in the kit's folder; by hand, type its whole
+place, such as `~/mangaloft-local-kit/kit draw ...`.
+
+    kit draw --model flux-2-klein-4b --like 1-characters/knight-actor-c-202-gray.png --size tall --out 1-characters --name knight-v2 --seeds 202 \
+      --prompt "The same man from the reference image, now dressed as a giant black knight in plain solid black plate armor with thin white
+      highlights, huge round shoulder plates, and a long plain white cape hanging from his shoulders down to his ankles. No helmet, bare head.
+      Full body from head to shoes, standing straight, facing the viewer. Both arms hang down at his sides, empty hands. The whole figure is
+      visible with space above and below. Keep his age of about 45, giant big round heavy body, chubby cheeks, bushy full black beard, thick
+      black eyebrows, bulbous nose and curly black hair exactly as in the reference. Calm face. Black and white Japanese manga illustration,
+      crisp ink lines, solid blacks, light grey screentone, no color, plain white background."
+    kit gray 1-characters/knight-v2-202.png
+    kit sheet characters.json 1-characters/knight-sheet-1.png Knight
+
+Don't leave out the sentence that starts with `Keep`. In another page, without it, a plump baker of 65 became a slim young woman.
+
+klein leaves a little color in black and white pictures. `kit gray` takes it out.
+
+## 3. Read the storyboard
+
+![The storyboard](examples/strongest-knight/storyboard.jpg)
+
+The image model sketches the whole page with your characters. The words are in the notes at the side; balloons come later, in MangaLoft.
+
+This is the best place to change things, because **the finished panels copy these sketches**: the poses, the distances, and the faces too. Look for:
+
+- Does the story read from start to end?
+- Is everybody introduced, and do you see why each thing happens?
+- Is there empty space for the words?
+- Is the feeling on each face right?
+
+The picture above is our second version. In the first, the knight was going bald and the kitchen was modern. Three things still bothered us:
+
+**Say**
+
+```
+Panel 3: the broken sword looks like a kitchen knife. Make it a long sword snapped in two.
+Panel 4: he looks angry at her. He should look worn out.
+Panel 6: a fist on his heart, like a knight's oath.
+The rest is good.
+```
+
+klein changed the face at once, but not the sword or the pose. The agent then snapped the sword with a small script, and drew the kneeling
+knight alone and placed him in the sketch. When asking twice doesn't help, ask for another way.
+
+**Behind it:** the panels, poses and words are in `storyboard.json`. Only the panels you change are drawn again.
+
+    kit storyboard storyboard.json 2-storyboard/storyboard-1.png --model flux-2-klein-4b
+
+## 4. Finish the panels
+
+klein gets the sketch and the characters' pictures, and draws the finished panel. That takes two to three minutes each.
+
+![A sketch, and the finished panel](examples/strongest-knight/sketch-to-panel.jpg)
+
+Then the agent puts them on a page without words:
+
+![The page without words](examples/strongest-knight/rough.jpg)
+
+**Show it to somebody who doesn't know the story,** and ask what happens in each panel. We asked a second agent that saw only an earlier
+version of this page. It understood the story and the joke, but noticed that in panel 1 the grandmother was waving at her own door. We turned her around:
+
+![Before, she waves at the door; after, at the knight](examples/strongest-knight/turned-around.jpg)
+
+Only that spot was changed. Drawing the whole panel again would have made new mistakes somewhere else.
+
+**Say**
+
+```
+I can follow the story, and I'm happy with the pictures. Go on to the page.
+```
 
 **Behind it**
 
-    python3 scripts/draw.py --out ../a-little-rain/portraits --name girl --size square --seeds 202 505 708 913 \
-      --prompt "1girl, solo, (black hair:1.3), bob cut, plain yellow raincoat, hood down, portrait, three-quarter view, pensive, looking down, park bench, soft overcast light, pale green trees, anime coloring"
+    kit draw --model flux-2-klein-4b --like 2-storyboard/edits/p4-tired-202.png 1-characters/knight-v2-202-gray.png \
+      1-characters/granny-v1-202-gray.png --size wide --out 3-panels --name p4 --seeds 202 \
+      --prompt "Redraw image 1 as a clean finished picture, with exactly the same poses, faces, feelings, framing and places. ..."
+    kit rough page.json 3-panels/rough-1.png
 
-*Better next time:* ask to see her smile and her surprise too, before you choose.
+[klein's guide](models/flux-2-klein-4b/GUIDE.md) has the whole prompt.
 
-## 3. Read the wordless rough
-
-![The rough](examples/a-little-rain/rough.jpg)
-
-Cover the story with your hand. Can you follow the pictures? Better, show them to someone else.
-
-We could follow it, and four things were wrong: she still looked sad in the last panel, her surprise was hidden, her
-hair was painted flat black, and the cloud and rainbow looked like stickers.
+## 5. Finish it in MangaLoft
 
 **Say**
 
 ```
-Yes, I can follow the story. Please go on to the final pictures, with these changes:
-- Panel 5: she looks up at the rainbow and smiles, and the park is brighter. Don't reuse the sad pose from panel 1.
-- Panel 3: show her surprised face clearly.
-- Hair: natural black with a soft shine. Redraw it instead of painting it black.
-- Cloud, rain and rainbow: same painted style as the rest.
-Small differences in the kitten's stripes are fine.
-Show me the final pictures before you build the page in MangaLoft.
+Build the page in MangaLoft: B5 Doujinshi, black and white, left to right.
+The words are in story.md. Make the sounds big and heavy.
 ```
 
-**Behind it:** `page.json` says which picture goes where; `scripts/rough.py` builds the page. Copy
-`examples/sneezing-witch/page.json` to start one.
+Check the words in `story.md` first: they go on the page exactly as they are written there.
 
-## 4. Final pictures
+The same pictures can speak another language. For [our Japanese page](examples/strongest-knight/finished-ja.jpg), the agent mirrored every picture, so it reads from
+right to left. That works because there is no writing in the pictures.
 
-The kitten was drawn alone on white, pasted next to the girl, and then the whole picture was redrawn lightly:
+Panels, pictures, balloons and words are separate objects. Now it's your turn:
+
+- move a balloon, or make it bigger;
+- change the words;
+- draw a sound effect by hand;
+- draw on top with a pen.
+
+A little work by hand is what makes the page look like yours.
+
+At the end, save with ⌘S, close the document and open it again. Check that the pictures, balloons and words are still there and can be edited.
+
+## With Animagine
+
+Animagine reads words only. It can't look at a sketch or at a picture of your character.
+
+- **Characters:** no actors and costumes. You choose from about six finished designs, and the sheet shows mostly feelings.
+- **Panels:** the agent describes the sketch in words, draws two versions of each panel, and you or the agent pick one. Clothes and faces change a little from panel to panel.
+- **Two characters together:** each is drawn alone, pasted into the picture, and then the whole picture is redrawn lightly:
 
 ![Drawn alone, pasted, lightly redrawn](examples/a-little-rain/paste-and-redraw.jpg)
 
-**Behind it**
-
-    python3 scripts/draw.py --out ../a-little-rain/tests --name walking --size square --seeds 505 708 \
-      --prompt "no humans, solo, orange tabby kitten, white chest, walking, tail up, side view, simple background, white background, full body, anime coloring"
-    uv run scripts/cutout.py ../a-little-rain/tests/walking-708.png ../a-little-rain/tests/walking-cut.png
-    uv run scripts/rough.py ../a-little-rain/page.json ../a-little-rain/rough-2.png ../a-little-rain/collages
-    python3 scripts/draw.py --from ../a-little-rain/collages/panel-2.png --strength 0.33 --out ../a-little-rain/final --name p2 --seeds 505 \
-      --prompt "lower body, feet, black rubber rain boots, yellow raincoat, orange tabby kitten, white chest, walking, side view, puddles, reflective wet ground, rain, park, anime coloring"
-
-(Codex wrote its own script for the redraw. The kit's `--from` was added afterwards and does the same.)
-
-Look at each picture and decide: does anything make the story unclear? We removed one stray yellow shape in panel 3 and
-left everything else.
-
-## 5. Build the page in MangaLoft
-
-**Say**
-
-```
-I'm happy with these. One fix: in panel 3, remove the torn yellow shape above the kitten.
-Then build the page in MangaLoft: B5, color, read right to left.
-Keep each picture as its own object inside its own panel, so I can still move them.
-No dialogue. Add only a few small Japanese sound effects as editable text: しとしと in panel 1, ぴょん in panel 3.
-Show me the finished page.
-```
-
-しとしと is soft rain and ぴょん is a little hop. For a page with dialogue, give the exact words and who says them.
-
-## 6. Make it yours
-
-Open the document in MangaLoft. The panels, pictures and words are separate: move a picture inside its panel, make a
-sound effect bigger, draw on top with a pen. That last part, by hand, is where it stops looking like everybody else's.
+Choose a story with one person, or one person and an animal. These pages were made that way: [A Little Rain](examples/a-little-rain/finished.jpg) and
+[The Rabbit That Bit the Moon](examples/moon-rabbit/finished.jpg) (in Japanese). [TIPS.md](TIPS.md) helps most with this model.
 
 ## If something goes wrong
 
 | What you see | Try |
 |---|---|
 | "ComfyUI isn't answering" | Start ComfyUI and wait until its page opens |
-| "ComfyUI refused the recipe" | The model file is missing or has another name. Compare it with `checkpoint` in `model.json` |
-| "MangaLoft isn't answering" | Open MangaLoft and switch on AI agent access |
+| "ComfyUI refused the recipe" | A model file is missing or has another name. `./kit check --model NAME` says which |
+| "MangaLoft isn't answering" | Open MangaLoft and switch on AI agent access. It goes off each time MangaLoft starts |
 | The agent can't reach either one | Its sandbox may block this computer's own addresses. Allow it when it asks |
+| The agent didn't ask which model | Tell it: `use klein` |
+| "isn't empty. Start in a new folder." | `kit new` needs an empty folder. Make a new one and start there |
+| A finished panel has the wrong pose or face | Correct the sketch, not the panel |
 | "The background isn't plain white" | Draw the character again; add `simple background, white background` |
-| A picture is over 700 KB | Save it as JPEG |
-| The character looks like someone else | [TIPS.md](TIPS.md), "Design characters the model can repeat" |
+| A picture is over 700 KB | Use `kit crop`; it cuts the picture to the panel's shape and keeps it small |
+| The character looks like someone else | With klein, use the approved picture with `--like`. With Animagine, see [TIPS.md](TIPS.md), "Design characters the model can repeat" |
 
 Then try your own story, and tell us what broke.

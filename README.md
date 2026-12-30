@@ -27,7 +27,7 @@ By hand, step by step: [INSTALL.md](INSTALL.md).
 | [uv](https://docs.astral.sh/uv/) and Python 3 | for the scripts |
 | An agent that can read files and run commands | see [HARNESSES.md](HARNESSES.md) |
 
-![A Little Rain](examples/a-little-rain/finished.jpg)
+![The Strongest Knight](examples/strongest-knight/finished.jpg)
 
 ## Make your first page
 
@@ -46,7 +46,7 @@ claude
 ```
 Read ~/mangaloft-local-kit/AGENTS.md and make a one-page manga with me.
 Suggest three stories that suit the model, and wait for me to choose.
-Show me the storyboard and the character sheet before you draw any panels.
+Show me the characters and the storyboard before you draw any panels.
 ```
 
 You approve each step: story, characters, storyboard, panels without words. Then you finish the page in MangaLoft.
@@ -79,8 +79,8 @@ Every picture also has a `.json` beside it with its exact recipe, so it can be d
 - **Change how the agent works:** edit `AGENTS.md`. It is plain text.
 - **Go your own way:** fork it.
 
-`examples/lighthouse-letter` is a page made with FLUX.2 klein, two people in six panels.
-`examples/a-little-rain` is a finished page. `examples/sneezing-witch` shows one
+`examples/strongest-knight` is the tutorial's page, and `examples/lighthouse-letter` another with two people; both were made with FLUX.2 klein.
+`examples/a-little-rain` and `examples/moon-rabbit` were made with Animagine. `examples/sneezing-witch` shows one
 story made twice: the version that failed, why, and the version that works.
 
 ## Licence
