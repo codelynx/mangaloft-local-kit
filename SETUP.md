@@ -17,7 +17,7 @@ Before 2026-12-30 the folder was `~/.mangaloft/local-kit`. If only the old one e
 
     mv -n ~/.mangaloft/local-kit ~/.mangaloft/local-production-kit
 
-If both exist, ask. A manga folder made before the change still names the old place in its `AGENTS.md`, and perhaps in its `scripts`: correct those paths when you open the manga, and change nothing else in them.
+If both exist, ask. A manga folder made before the change still names the old place in its `AGENTS.md`, and perhaps in its `scripts`: when you open the manga, replace only the old kit folder's path with the new one. Keep every other path, file name and line as it is, and ask if one is unclear.
 
 **To update the kit,** ask first, then:
 
