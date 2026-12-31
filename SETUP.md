@@ -13,20 +13,24 @@ Do the work yourself. Speak their language, in short plain sentences. Show resul
 ## The kit's own folder
 
 The kit belongs in `~/.mangaloft/local-production-kit`. If it is somewhere else and the person chose that place, leave it there and use that path below.
-Before 2026-12-30 the folder was `~/.mangaloft/local-kit`. If only the old one exists, tell the person, then rename it:
+Before 2026-12-30 the folder was `~/.mangaloft/local-kit`. If only the old one exists, tell the person, then rename it (if you are also updating a ZIP kit, skip this and follow the ZIP step below):
 
     mv -n ~/.mangaloft/local-kit ~/.mangaloft/local-production-kit
 
-If both exist, ask. A manga folder made before the change still names the old place in its `AGENTS.md`, and perhaps in its `scripts`: when you open the manga, replace only the old kit folder's path with the new one. Keep every other path, file name and line as it is, and ask if one is unclear.
+If both exist, ask. A manga folder made before the change still names the old place in its `AGENTS.md`, and perhaps in its `scripts`: its scripts stop working
+once the folder is renamed. Offer to correct them right away, or do it when you open the manga. Replace only the old kit folder's path with the new one, also where
+a script builds it from parts, such as `".mangaloft" / "local-kit"`. Keep every other path, file name and line as it is, and ask if one is unclear.
 
 **To update the kit,** ask first, then:
 
 - **It has a `.git` folder:** `git pull --ff-only` in it. If git refuses, because files were changed, show them which ones and ask.
 - **It came as a ZIP:** download the newest one, https://github.com/codelynx/mangaloft-local-kit/releases/latest/download/mangaloft-local-kit.zip, and
-  unpack it in a new temporary folder. Rename the old kit to `local-production-kit-old`, or another name if that is taken, and move the new one into its place.
-  Delete nothing. If the old kit has files of theirs, such as a model guide they wrote, tell them.
+  unpack it in a new temporary folder. Rename the old kit, whichever of the two names it has, to `local-production-kit-old`, or another name if that is taken,
+  and move the new one to `local-production-kit`, or to the place they chose. Delete nothing of theirs; your own temporary folder can go at the end.
+  If the old kit has files they added, such as a model guide, or kit files they changed, tell them and offer to copy their additions into the new kit.
 
-Then run `uv sync` and `kit check` in it. ComfyUI, the image models, the chosen model and their manga are outside the kit, so they stay.
+Then run `uv sync` (it may download about 31 MB, so name it when you ask) and `kit check` in it. If `kit check` says that no model is chosen yet, ask which of
+the installed ones to use and run `kit use NAME`; drawing stops without one. ComfyUI, the image models, the chosen model and their manga are outside the kit, so they stay.
 
 ## 1. Look
 
